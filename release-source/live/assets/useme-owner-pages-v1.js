@@ -1,0 +1,107 @@
+/* USE ME Owner Pages V1 — route-aware page shell, existing secure loaders retained */
+(function(){
+'use strict';
+const root=()=>document.getElementById('ownerControlPanel');
+const route={
+ overview:{path:'/owner',title:'Owner Dashboard',tab:'overview'},
+ orders:{path:'/owner/orders',title:'Orders Management',tab:'orders'},
+ shops:{path:'/owner/shops',title:'Shop Management',tab:'shops'},
+ catalogue:{path:'/owner/products',title:'Product Catalogue',tab:'catalogue'},
+ users:{path:'/owner/team',title:'Users & Staff',tab:'users'},
+ announcements:{path:'/owner/announcements',title:'Announcements',tab:'announcements'},
+ promotions:{path:'/owner/promotions',title:'Marketing & Promotions',tab:'promotions'},
+ finance:{path:'/owner/finance',title:'Finance & Accounts',tab:'finance'},
+ 'b2b-v8':{path:'/owner/b2b',title:'B2B Management',tab:'b2b-v8'},
+ 'delivery-v8':{path:'/owner/delivery',title:'Delivery Operations',tab:'delivery-v8'},
+ settings:{path:'/owner/settings',title:'Business Settings',tab:'settings'},
+ audit:{path:'/owner/security',title:'Security & Audit',tab:'audit'},
+ reports:{path:'/owner/reports',title:'Reports & Analytics',tab:'reports'}
+};
+const modules=[
+ ['orders','📦','Orders Management','Review, accept and track customer orders.'],
+ ['shops','🏪','Shop Management','Approve partners and manage shop status.'],
+ ['catalogue','🛍️','Product Catalogue','Review listings, prices and stock.'],
+ ['users','👥','Users & Staff','Manage staff roles and scoped permissions.'],
+ ['finance','💰','Finance & Accounts','Review recorded payments and finances.'],
+ ['delivery-v8','🛵','Delivery Operations','Manage delivery workflow and OTP controls.'],
+ ['b2b-v8','🏭','B2B Management','Handle business-to-business requests.'],
+ ['reports','📈','Reports & Analytics','Explore business performance reports.'],
+ ['promotions','🎟️','Marketing & Promotions','Manage campaigns, ads and offers.'],
+ ['announcements','📢','Announcements','Publish official customer updates.'],
+ ['audit','🛡️','Security & Audit','Review security events and access history.'],
+ ['settings','⚙️','Business Settings','Configure service and payment settings.']
+];
+function activeTab(){const path=location.pathname;return Object.keys(route).find(k=>route[k].path===path)||'overview'}
+function ensureShell(){
+ const panel=root();if(!panel||document.getElementById('ownerPageNav'))return;
+ const nav=document.createElement('div');nav.id='ownerPageNav';nav.hidden=true;
+ nav.innerHTML='<div class="owner-page-crumb"><span>USE ME</span><span aria-hidden="true">/</span><strong id="ownerPageCurrent">Owner Dashboard</strong></div><button class="owner-page-home" type="button" data-owner-home>← Dashboard Home</button>';
+ const toast=document.getElementById('usemeOwnerToast');
+ if(toast)toast.insertAdjacentElement('afterend',nav);else panel.prepend(nav);
+ const overview=panel.querySelector('[data-owner-content="overview"]');
+ if(overview&&!overview.querySelector('.owner-module-grid')){
+  const section=document.createElement('section');section.className='owner-module-launcher';section.innerHTML='<div class="owner-module-heading"><div><h2>Workspace Modules</h2><p>Choose a module to open its dedicated Owner workspace.</p></div></div><div class="owner-module-grid"></div>';
+  const grid=section.querySelector('.owner-module-grid');
+  modules.forEach(([key,icon,title,desc])=>{
+   const card=document.createElement('button');card.type='button';card.className='owner-module-card';card.dataset.ownerOpen=key;
+   const ic=document.createElement('span');ic.className='owner-module-icon';ic.textContent=icon;
+   const name=document.createElement('strong');name.textContent=title;
+   const detail=document.createElement('small');detail.textContent=desc;
+   const open=document.createElement('span');open.className='owner-module-open';open.textContent='Open module →';
+   card.append(ic,name,detail,open);grid.append(card);
+  });
+  overview.append(section);
+ }
+}
+function syncView(){
+ const panel=root();if(!panel)return;
+ const key=activeTab(),info=route[key]||route.overview;
+ panel.querySelectorAll('[data-owner-content]').forEach(section=>{
+  const show=section.dataset.ownerContent===info.tab;
+  section.classList.toggle('hidden',!show);section.hidden=!show;
+ });
+ panel.querySelectorAll('[data-owner-tab]').forEach(button=>{
+  const selected=button.dataset.ownerTab===info.tab;
+  button.classList.toggle('selected',selected);button.setAttribute('aria-selected',String(selected));
+ });
+ const nav=document.getElementById('ownerPageNav');
+ if(nav){nav.hidden=false;const label=document.getElementById('ownerPageCurrent');if(label)label.textContent=info.title;
+  const back=nav.querySelector('[data-owner-home]');if(back)back.hidden=key==='overview';
+ }
+ document.title=info.title+' | USE ME Owner';
+ const canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href=location.origin+info.path;
+ const og=document.querySelector('meta[property="og:url"]');if(og)og.content=location.origin+info.path;
+}
+function go(key){
+ if(!route[key])return;
+ const info=route[key];
+ if(location.pathname!==info.path)history.pushState({useme:'owner',tab:info.tab},'',info.path);
+ const original=window.__usemeOwnerTabV1;
+ if(original)original(info.tab);
+ syncView();window.scrollTo({top:0,behavior:'instant'});
+}
+function install(){
+ ensureShell();
+ const panel=root();if(!panel)return;
+ if(!window.__usemeOwnerTabV1&&typeof window.usemeOwnerTab==='function')window.__usemeOwnerTabV1=window.usemeOwnerTab;
+ window.usemeOwnerTab=function(tab){const key=Object.keys(route).find(k=>route[k].tab===tab)||tab;go(key)};
+ panel.addEventListener('click',event=>{
+  const card=event.target.closest('[data-owner-open]');
+  if(card){go(card.dataset.ownerOpen);return}
+  if(event.target.closest('[data-owner-home]'))go('overview');
+ });
+ window.addEventListener('popstate',()=>{
+  if(typeof window.usemeOwnerOpen==='function')window.usemeOwnerOpen().then(()=>{ensureShell();syncView()});
+  else syncView();
+ });
+ const originalOpen=window.usemeOwnerOpen;
+ if(originalOpen&&!originalOpen.__ownerPagesWrapped){
+  const wrapped=async function(){const result=await originalOpen.apply(this,arguments);ensureShell();if(window.myUsemeOwnerAccess!==false)syncView();return result};
+  wrapped.__ownerPagesWrapped=true;window.usemeOwnerOpen=wrapped;
+ }
+ if(location.pathname.startsWith('/owner')&&location.pathname!=='/owner'&&typeof window.usemeOwnerOpen==='function'){
+  window.usemeOwnerOpen().then(()=>{ensureShell();syncView()});
+ }else if(document.getElementById('ownerControlPanel')&&!document.getElementById('ownerAccessGate')?.classList.contains('hidden')){syncView()}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
+})();
