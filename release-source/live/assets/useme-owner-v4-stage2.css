@@ -79,3 +79,20 @@
 #owner .v4-legacy>p{font-size:11px;color:#8094ac;line-height:1.6}
 @media(max-width:540px){#owner .v4-subnav{grid-template-columns:repeat(2,minmax(0,1fr))}#owner .v4-fields,#owner .v4-search-controls{grid-template-columns:1fr}#owner .v4-intro{padding:13px}#owner .v4-intro h2{font-size:17px}#owner .v4-stats{gap:7px}#owner .v4-stats>div{padding:11px}}
 @media(max-width:350px){#owner .v4-intro{flex-direction:column}#owner .v4-facts{grid-template-columns:1fr}#owner .v4-person{gap:7px;padding:8px!important}}
+
+#owner .v4-customer-activity{margin:14px 0;padding:15px;border:1px solid #dce8f5;border-radius:16px;background:#f7fbff}
+#owner .v4-customer-activity-head h4{margin:0;color:#244765;font-size:15px}
+#owner .v4-customer-activity-head p{margin:5px 0 12px;color:#7b8da5;font-size:11px;line-height:1.5}
+#owner .v4-customer-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:11px}
+#owner .v4-customer-stat{display:grid;gap:5px;min-width:0;padding:10px;border:1px solid #e1eaf5;border-radius:12px;background:#fff}
+#owner .v4-customer-stat small{color:#7b8da5;font-size:10px;font-weight:750}
+#owner .v4-customer-stat strong{color:#234464;font-size:18px}
+#owner .v4-customer-orders{display:grid;gap:7px}
+#owner .v4-customer-order{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid #e1eaf5;border-radius:12px;background:#fff}
+#owner .v4-customer-order-main{display:grid;gap:4px;min-width:0}
+#owner .v4-customer-order-main strong{color:#315778;font-size:11px}
+#owner .v4-customer-order-main small{color:#7b8da5;font-size:10px}
+#owner .v4-customer-order-tags{display:flex;justify-content:flex-end;gap:5px;flex-wrap:wrap}
+#owner .v4-customer-order-tags .v4-chip{font-size:9px}
+@media(max-width:600px){#owner .v4-customer-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#owner .v4-customer-order{align-items:flex-start;flex-direction:column}#owner .v4-customer-order-tags{justify-content:flex-start}}
+@media(max-width:350px){#owner .v4-customer-stats{grid-template-columns:1fr}}
