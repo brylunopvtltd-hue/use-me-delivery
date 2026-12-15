@@ -17,6 +17,11 @@ The client calls `place_marketplace_order_once` with a request UUID. The databas
 
 This means reusing the same request UUID from a different account is rejected rather than returning another customer's order.
 
+### v1.1 client retry-key bug fixed
+The original browser retry fingerprint used one sessionStorage key per order type but did not include the signed-in customer ID. If a customer signed out and a different customer used the same tab with identical order details, the browser could reuse the previous UUID. The database correctly rejected the cross-account key, preventing order disclosure, but the second customer's checkout was blocked until a new key was generated.
+
+The release branch now includes the authenticated customer's ID in both marketplace and service-order retry fingerprints. This changes only the client-side fingerprint; the database continues to enforce request ownership. The release verification script checks both call sites, and the GitHub Actions source-reconstruction + integrity workflow passed after the patch.
+
 ### Server-side marketplace validation
 The underlying `place_marketplace_order` function was inspected. It:
 - Requires authentication and checks the Owner marketplace-enabled setting.
