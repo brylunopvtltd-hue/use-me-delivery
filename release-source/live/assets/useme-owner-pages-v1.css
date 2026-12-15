@@ -1,0 +1,30 @@
+/* USE ME Owner Pages V1 — distinct route views + dashboard module launcher */
+#owner #ownerPageNav{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:11px 14px;border:1px solid #e1e9ef;border-radius:13px;background:#fff}
+#owner #ownerPageNav[hidden]{display:none}
+#owner .owner-page-crumb{display:flex;align-items:center;gap:8px;color:#718198;font-size:12px;font-weight:700}
+#owner .owner-page-crumb strong{color:#193a57}
+#owner .owner-page-home{min-height:37px;padding:8px 12px;border:1px solid #cfe6e1;border-radius:9px;background:#edf8f5;color:#08766d;font-size:11px;font-weight:850}
+#owner .owner-module-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:25px 0 12px}
+#owner .owner-module-heading h2{margin:0;color:#193a57;font-size:19px;letter-spacing:-.4px}
+#owner .owner-module-heading p{margin:4px 0 0;color:#7b8b9b;font-size:11px}
+#owner .owner-module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#owner .owner-module-card{display:flex;min-width:0;min-height:135px;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;border:1px solid #e0e8ef;border-radius:15px;background:#fff;text-align:left;box-shadow:0 4px 15px #18365308;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+#owner .owner-module-card:hover{transform:translateY(-2px);border-color:#a9dcd2;box-shadow:0 8px 20px #18365310}
+#owner .owner-module-icon{display:grid;width:36px;height:36px;place-items:center;border-radius:11px;background:#eaf6f4;font-size:19px}
+#owner .owner-module-card strong{color:#1b3b58;font-size:13px}
+#owner .owner-module-card small{color:#7a8999;font-size:10px;line-height:1.45}
+#owner .owner-module-open{margin-top:auto;color:#087f79;font-size:10px;font-weight:850}
+#owner .owner-tab-panel[hidden]{display:none!important}
+@media(max-width:900px){#owner .owner-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+ #owner #ownerPageNav{position:relative;padding:9px 10px;margin-bottom:7px}
+ #owner .owner-page-crumb{font-size:10px}
+ #owner .owner-page-home{min-height:35px;font-size:10px}
+ #owner .owner-module-heading{margin:19px 0 10px}
+ #owner .owner-module-heading h2{font-size:17px}
+ #owner .owner-module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #owner .owner-module-card{min-height:126px;padding:12px;border-radius:12px}
+ #owner .owner-module-card strong{font-size:12px}
+ #owner .owner-module-card small{font-size:9px}
+}
+@media(max-width:350px){#owner .owner-module-grid{grid-template-columns:1fr}}
