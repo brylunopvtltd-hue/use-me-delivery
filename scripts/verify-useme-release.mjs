@@ -61,6 +61,18 @@ const core = await readFile(path.join(root, 'assets/useme-core-perf1.js'), 'utf8
 if (!/usemeCheckoutRequestId\('marketplace',\{\s*customer:checkoutUser\.id/.test(core)) {
   errors.push('Marketplace retry fingerprint is not scoped to the signed-in customer.');
 }
+if (!core.includes('resetPasswordForEmail(email,{redirectTo:window.location.origin+\'/profile\'})')) {
+  errors.push('Customer password reset request flow is missing.');
+}
+if (!core.includes("event==='PASSWORD_RECOVERY'") || !core.includes('usemeDb.auth.updateUser({password})')) {
+  errors.push('Password recovery event handling or password update flow is missing.');
+}
+if (!core.includes('async function usemeSignIn()') || !core.includes('Sign-in is temporarily unavailable')) {
+  errors.push('Hardened customer sign-in handler is missing.');
+}
+if (!html.includes('id="usemePasswordResetRequest"') || !html.includes('id="usemePasswordRecovery"') || !html.includes('id="loginButton"')) {
+  errors.push('Customer password recovery UI is incomplete.');
+}
 if (!/usemeCheckoutRequestId\('service',\{customer:user\.id/.test(core)) {
   errors.push('Service-order retry fingerprint is not scoped to the signed-in customer.');
 }
