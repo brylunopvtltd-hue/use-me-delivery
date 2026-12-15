@@ -43,3 +43,7 @@ Status: preparation branch only. Production Cloudflare Worker and Supabase data 
 - No production Worker deployment, database migration, storage deletion, user-data modification, credential export or secret embedding as part of preparation.
 - Never put Supabase service-role keys, private API keys, signing keys or passwords in the app bundle or public repository.
 - All release code changes should remain on this preparation branch until reviewed and tested.
+
+- Source reconstruction is now complete on the preparation branch: the archived 61-asset Worker map has been expanded into `release-source/live/`, with a SHA-256 manifest and reviewed release overlays preserved.
+- GitHub Actions workflow `.github/workflows/reconcile-useme-source.yml` performs the offline reconstruction and runs `scripts/verify-useme-release.mjs`; latest verification completed successfully.
+- This does not mean browser QA or Play Store release gates are complete. Production Worker and Supabase remain unchanged.
