@@ -21,15 +21,75 @@
 </div>
 <div class="v8-panel" id="v8RecommendationArea"><div class="v8-section-header"><h2>✨ Suggestions for You</h2><a class="v8-soft" href="/shop" onclick="go('buy');return false">Shop All →</a></div>
 <p class="v8-note">Actual approved shop products, prioritized using your recent product categories when available. No made-up ratings or offers.</p><div id="v8Personalized"></div></div></section>
-<section id="account" class="page"><div class="useme-auth-intro"><h1>Welcome to USE ME</h1><p>Sign in to manage your orders, deliveries and account.</p></div><div class="useme-auth-shell" id="usemeAuthShell"><p id="authStatus" class="auth-status useme-auth-status" role="status">Checking account...</p><div class="useme-auth-tabs" role="tablist" aria-label="Account access"><button type="button" id="authTabLogin" class="active" role="tab" aria-selected="true" aria-controls="authLoginPanel" onclick="usemeSetAuthMode('login')">Sign in</button><button type="button" id="authTabSignup" role="tab" aria-selected="false" aria-controls="authSignupPanel" onclick="usemeSetAuthMode('signup')">Create account</button></div><div id="authForms"><section id="authLoginPanel" class="useme-auth-panel" role="tabpanel" aria-labelledby="authTabLogin"><h2>Sign in to your account</h2><label class="field">Email address<input type="email" id="loginEmail" autocomplete="username" inputmode="email" placeholder="you@example.com"></label><label class="field">Password<span class="useme-auth-password"><input type="password" id="loginPassword" autocomplete="current-password" placeholder="Enter your password"><button type="button" onclick="usemeTogglePassword('loginPassword',this)" aria-label="Show password">Show</button></span></label><div class="useme-auth-forgot"><button type="button" onclick="usemeShowPasswordResetRequest()">Forgot password?</button></div><button class="btn useme-auth-primary" id="loginButton" onclick="usemeSignIn()">Sign in</button><div id="usemePasswordResetRequest" class="card hidden"><h3>Reset your password</h3><p>Enter your account email. If it is registered, we will send a secure reset link.</p><label class="field">Email address<input id="resetRequestEmail" type="email" autocomplete="email" placeholder="you@example.com"></label><button type="button" class="btn dark" id="resetRequestButton" onclick="usemeRequestPasswordReset()">Send reset link</button><p id="resetRequestStatus" role="status" aria-live="polite"></p></div><button type="button" class="useme-auth-secondary" onclick="document.getElementById('googleAuth').classList.toggle('hidden')">Use email login link instead</button><div id="googleAuth" class="card hidden"><h2>Email login link</h2><p>We will send a secure sign-in link to your email address.</p><label class="field">Email address<input id="magicEmail" type="email" autocomplete="email" placeholder="you@example.com"></label><button class="btn dark" id="magicButton" onclick="usemeMagicLink()">Send login link</button><p id="googleAuthStatus" role="status" aria-live="polite"></p></div><p class="useme-auth-note">Your account details are protected. Never share your password or verification link.</p><p class="useme-auth-inline">New to USE ME? <button type="button" onclick="usemeSetAuthMode('signup')">Create an account</button></p></section><section id="authSignupPanel" class="useme-auth-panel hidden" role="tabpanel" aria-labelledby="authTabSignup"><h2>Create your USE ME account</h2><label class="field">Your name<input id="registerName" autocomplete="name" placeholder="Enter your name"></label><label class="field">Email address<input type="email" id="registerEmail" autocomplete="email" inputmode="email" placeholder="you@example.com"></label><label class="field">Create password<span class="useme-auth-password"><input type="password" id="registerPassword" autocomplete="new-password" minlength="8" placeholder="At least 8 characters"><button type="button" onclick="usemeTogglePassword('registerPassword',this)" aria-label="Show password">Show</button></span></label><p class="useme-auth-note">Use at least 8 characters. You may need to verify your email before signing in.</p><button id="registerButton" class="btn useme-auth-primary" onclick="usemeSignUp()">Create account</button><p id="registerResult" role="status" aria-live="polite"></p><button id="resendConfirmationButton" type="button" class="useme-auth-secondary hidden" onclick="resendUsemeConfirmation()">Resend verification email</button><p class="useme-auth-inline">Already have an account? <button type="button" onclick="usemeSetAuthMode('login')">Sign in</button></p></section></div></div><div id="usemePasswordRecovery" class="card hidden" style="margin:14px 0"><h2>Create a new password</h2><p>Choose a new password for your USE ME account.</p><label class="field">New password<input id="recoveryNewPassword" type="password" autocomplete="new-password" minlength="8"></label><label class="field">Confirm new password<input id="recoveryConfirmPassword" type="password" autocomplete="new-password" minlength="8"></label><button type="button" class="btn dark" id="recoverySaveButton" onclick="usemeSaveNewPassword()">Update password</button><p id="recoveryStatus" role="status" aria-live="polite"></p></div><button id="signoutButton" class="btn soft hidden" onclick="usemeSignOut()">Sign out</button><div id="ownerAccountAccess" class="card owner-account-shortcut hidden"><h2>👑 USE ME Owner Control Center</h2><p>Manage all Orders, Shops, Products, Users, Staff Permissions, Announcements, Pricing and Security.</p><a href="/owner" class="btn dark" onclick="go('owner');return false">Open Private Owner Dashboard →</a></div><div class="card" id="shopApplyCard" style="margin:15px 0"><h2>🏪 Register your shop</h2><p>Apply to sell on USE ME. Applications require approval before products can go live.</p><label class="field">Shop name<input id="shopApplyName" maxlength="100" placeholder="Your registered shop name"></label><label class="field">Shop location / full address<input id="shopApplyAddress" maxlength="500" placeholder="Street, town, landmark — where USE ME picks up the products"></label><label class="field">Shop contact phone<input id="shopApplyPhone" type="tel" maxlength="30" placeholder="Shop contact for owner pickup"></label><label class="field">Pickup notes (optional)<textarea id="shopApplyNotes" maxlength="600" rows="2" placeholder="Opening hours, landmark or collection instructions"></textarea></label><div class="useme-gps-box">
-<strong>📍 Shop location — one-time GPS pin</strong>
-<p>✅ Your one-time USE ME saved location is reused automatically. Tap Change Location above only when the destination changes. A written address is still required for delivery.</p>
+<section id="account" class="page" aria-label="My account">
+<div class="useme-auth-intro"><h1>Welcome to USE ME</h1><p>Sign in or create your account.</p></div>
+<div class="useme-auth-shell" id="usemeAuthShell">
+<p id="authStatus" class="auth-status useme-auth-status" role="status">Checking account...</p>
+<div id="authForms">
+<div class="useme-auth-tabs" role="tablist" aria-label="Account access">
+<button type="button" id="authTabLogin" class="active" role="tab" aria-selected="true" aria-controls="authLoginPanel" onclick="usemeSetAuthMode('login')">Sign in</button>
+<button type="button" id="authTabSignup" role="tab" aria-selected="false" aria-controls="authSignupPanel" onclick="usemeSetAuthMode('signup')">Create account</button>
+</div>
+<section id="authLoginPanel" class="useme-auth-panel" role="tabpanel" aria-labelledby="authTabLogin">
+<h2>Sign in</h2>
+<label class="field">Email address<input type="email" id="loginEmail" autocomplete="username" inputmode="email" placeholder="you@example.com"></label>
+<label class="field">Password<span class="useme-auth-password"><input type="password" id="loginPassword" autocomplete="current-password" placeholder="Enter your password"><button type="button" onclick="usemeTogglePassword('loginPassword',this)" aria-label="Show password">Show</button></span></label>
+<div class="useme-auth-forgot"><button type="button" onclick="usemeShowPasswordResetRequest()">Forgot password?</button></div>
+<button class="btn useme-auth-primary" id="loginButton" onclick="usemeSignIn()">Sign in</button>
+<div id="usemePasswordResetRequest" class="card hidden">
+<h3>Reset password</h3>
+<label class="field">Email address<input id="resetRequestEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<button type="button" class="btn dark" id="resetRequestButton" onclick="usemeRequestPasswordReset()">Send reset link</button>
+<p id="resetRequestStatus" role="status" aria-live="polite"></p>
+</div>
+</section>
+<section id="authSignupPanel" class="useme-auth-panel hidden" role="tabpanel" aria-labelledby="authTabSignup">
+<h2>Create account</h2>
+<label class="field">Your name<input id="registerName" autocomplete="name" placeholder="Enter your name"></label>
+<label class="field">Email address<input type="email" id="registerEmail" autocomplete="email" inputmode="email" placeholder="you@example.com"></label>
+<label class="field">Password<span class="useme-auth-password"><input type="password" id="registerPassword" autocomplete="new-password" minlength="8" placeholder="At least 8 characters"><button type="button" onclick="usemeTogglePassword('registerPassword',this)" aria-label="Show password">Show</button></span></label>
+<p class="useme-auth-note">Use at least 8 characters. Verify your email to activate your account.</p>
+<button id="registerButton" class="btn useme-auth-primary" onclick="usemeSignUp()">Create account</button>
+<p id="registerResult" role="status" aria-live="polite"></p>
+<button id="resendConfirmationButton" type="button" class="useme-auth-secondary hidden" onclick="resendUsemeConfirmation()">Resend verification email</button>
+</section>
+</div>
+<div id="usemePasswordRecovery" class="card hidden" style="margin:14px 0">
+<h2>Create a new password</h2>
+<p>Choose a new password for your USE ME account.</p>
+<label class="field">New password<input id="recoveryNewPassword" type="password" autocomplete="new-password" minlength="8"></label>
+<label class="field">Confirm new password<input id="recoveryConfirmPassword" type="password" autocomplete="new-password" minlength="8"></label>
+<button type="button" class="btn dark" id="recoverySaveButton" onclick="usemeSaveNewPassword()">Update password</button>
+<p id="recoveryStatus" role="status" aria-live="polite"></p>
+</div>
+<button id="signoutButton" class="btn soft hidden" onclick="usemeSignOut()">Sign out</button>
+</div>
+</section>
+<section id="shopApply" class="page" aria-label="Register your shop">
+<div class="page-heading"><h1>Register your Shop</h1><p>Apply to become an approved USE ME shop partner.</p></div>
+<div class="card" id="shopApplyCard">
+<h2>Shop application</h2>
+<p>Share your shop and pickup details. Products become available only after USE ME Owner approval.</p>
+<label class="field">Shop name<input id="shopApplyName" maxlength="100" placeholder="Your registered shop name"></label>
+<label class="field">Shop location / full address<input id="shopApplyAddress" maxlength="500" placeholder="Street, town, landmark — where USE ME picks up the products"></label>
+<label class="field">Shop contact phone<input id="shopApplyPhone" type="tel" maxlength="30" placeholder="Shop contact for owner pickup"></label>
+<label class="field">Pickup notes (optional)<textarea id="shopApplyNotes" maxlength="600" rows="2" placeholder="Opening hours, landmark or collection instructions"></textarea></label>
+<div class="useme-gps-box">
+<strong>Shop location — one-time GPS pin</strong>
+<p>Your saved USE ME location can be reused. A written pickup address is still required.</p>
 <div class="useme-gps-buttons">
-<button type="button" class="btn soft" onclick="usemeCaptureLocation('register')">◎ Use my current location</button>
-<button type="button" class="btn soft" id="previewLocation_register" onclick="usemePreviewLocation('register')" disabled>🗺️ Preview on map</button>
+<button type="button" class="btn soft" onclick="usemeCaptureLocation('register')">Use my current location</button>
+<button type="button" class="btn soft" id="previewLocation_register" onclick="usemePreviewLocation('register')" disabled>Preview on map</button>
 <button type="button" class="btn soft" onclick="usemeForgetDraftLocation('register')">Clear selection</button>
-</div><p id="registerLocationStatus" class="useme-gps-status" role="status" aria-live="polite">No GPS location selected. Entering an address is enough.</p>
-</div><p class="muted">USE ME Owner uses these private details to visit your shop and collect customer orders. Shop owners do not deliver orders or access customer information.</p><button class="btn dark" onclick="applyUsemeShop()">Submit shop application</button><p id="shopApplyStatus" role="status"></p><div id="myShopApplications"></div></div><div id="teamAccountAccess" class="card owner-account-shortcut hidden"><h2>📝 USE ME Team Tools</h2><p>Access only the content and product review permissions assigned by Owner.</p><a href="/team" class="btn dark" onclick="go('team');return false">Open Team Workspace →</a></div><div class="card v3-seller-entry"><h2>🏪 Shop Products &amp; Owner Control</h2><p>Shop partners upload products, prices, availability and pickup details. USE ME Owner receives and manages all customer orders.</p><a href="/seller" class="btn dark" onclick="go('seller');return false">Open Seller Dashboard →</a></div></section>
+</div>
+<p id="registerLocationStatus" class="useme-gps-status" role="status" aria-live="polite">No GPS location selected. Entering an address is enough.</p>
+</div>
+<p class="muted">USE ME Owner uses these private details to arrange shop pickup. Shop partners do not receive customer private information.</p>
+<button class="btn dark" onclick="applyUsemeShop()">Submit shop application</button>
+<p id="shopApplyStatus" role="status" aria-live="polite"></p>
+<div id="myShopApplications"></div>
+</div>
+</section>
 <section id="team" class="page" aria-label="USE ME limited staff tools">
  <div class="owner-console-hero team-console-hero"><div>
  <span class="owner-hero-eyebrow">🔒 USE ME SCOPED PERMISSIONS</span>
