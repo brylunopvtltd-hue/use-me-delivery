@@ -104,8 +104,9 @@ const core = await readFile(path.join(root, 'assets/useme-core-perf1.js'), 'utf8
 if (!/usemeCheckoutRequestId\('marketplace',\{\s*customer:checkoutUser\.id/.test(core)) {
   errors.push('Marketplace retry fingerprint is not scoped to the signed-in customer.');
 }
-if (!core.includes('resetPasswordForEmail(email,{redirectTo:window.location.origin+\'/profile\'})')) {
-  errors.push('Customer password reset request flow is missing.');
+if (!core.includes("redirectTo:window.location.origin+(location.pathname.startsWith('/owner')?'/owner':'/profile')")) {
+  errors.push('Customer and Owner password reset request flow is missing.');
+
 }
 if (!core.includes("event==='PASSWORD_RECOVERY'") || !core.includes('usemeDb.auth.updateUser({password})')) {
   errors.push('Password recovery event handling or password update flow is missing.');
