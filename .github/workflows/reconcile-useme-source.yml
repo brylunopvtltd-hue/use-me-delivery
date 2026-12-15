@@ -7,6 +7,7 @@ on:
     paths:
       - release-source/deployed-worker-bundle.js
       - scripts/extract-worker-assets.mjs
+      - scripts/verify-useme-release.mjs
       - .github/workflows/reconcile-useme-source.yml
   workflow_dispatch:
 
@@ -59,6 +60,7 @@ jobs:
           node --check release-source/live/assets/useme-finance-workflows-v1.js
           node -e "const fs=require('fs');const m=JSON.parse(fs.readFileSync('release-source/live/asset-manifest.sha256.json','utf8'));if(m.assetCount!==61)throw new Error('Expected 61 deployed assets, got '+m.assetCount);console.log('Verified '+m.assetCount+' archived assets; '+m.totalBytes+' bytes')"
           grep -q 'useme-reports-scoped-v1.css' release-source/live/index.html
+          node scripts/verify-useme-release.mjs release-source/live
 
       - name: Commit reconstructed source files
         shell: bash
