@@ -42,14 +42,16 @@ The live HTML loads 31 CSS files. Repeated selectors include `.shell`, `.useme-h
 
 Action: do not delete whole stylesheets blindly. The next design pass should consolidate only after visual regression screenshots at phone, tablet and desktop widths. Preserve customer checkout, order, authentication, seller and owner interactions while reducing redundant overrides.
 
-### 4. Asset cleanup candidates
+### 4. Asset dependency verification
 
-The following assets are not referenced by the deployed HTML or other asset references found in the bundle:
-- `/assets/buy.svg`
-- `/assets/send.svg`
-- `/assets/useme-reference-complete-v1.css`
+A second pass parsed the archived Worker asset map directly:
+- Confirmed 61 asset entries: 21 JavaScript, 32 CSS, 4 SVG, 1 HTML, 1 webmanifest, 1 TXT and 1 XML.
+- Confirmed all 21 script references and all 31 original HTML stylesheet references resolve to archived assets; no missing local HTML references were found.
+- `/assets/buy.svg` and `/assets/send.svg` are referenced by `useme-promotions-v1.js`; do not remove them from the package.
+- `/assets/useme-reference.svg` is referenced by the HTML, service worker and promotions module; retain it.
+- `/assets/useme-reference-complete-v1.css` has no reference in the archived asset contents and is intentionally not loaded because it contains global selectors. It remains only a possible package-size cleanup candidate after browser regression checks.
 
-The two standalone SVGs appear superseded by sprite fragments in `useme-reference.svg`. The full reference CSS is intentionally not loaded because it has global selectors. They are candidates to omit from the final packaged app after a final dependency check; the archived production snapshot remains untouched.
+A reproducible offline extractor was added at `scripts/extract-worker-assets.mjs`. It reconstructs the archived static files and writes a SHA-256 manifest. It does not contact Cloudflare or deploy anything. The extractor still needs to be run in a local checkout and its output verified before the source-reconciliation gate can be marked complete.
 
 ### 5. Front-end checks
 
