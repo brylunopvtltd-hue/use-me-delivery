@@ -52,3 +52,15 @@ Record: build/commit SHA, environment, role, test data identifier (non-sensitive
 
 ## Release blockers
 Any duplicate order/payment, unauthorized data access, stock oversell, false payment/refund state, seller cross-tenant access, customer location disclosure, broken login, or irrecoverable checkout error blocks release until fixed and retested.
+
+
+## Additional notification-dispatch audit (2026-12-15)
+
+- Owner notification queue trigger exists and only enqueues order-linked notifications for profiles whose role is `owner` and who have an enabled push subscription.
+- The expected `useme_push_dispatch_config` row with `id=1` is absent.
+- Current read-only counts: 0 push jobs, 0 push subscriptions, 0 enabled subscriptions, 0 dispatch-config rows.
+- Four Supabase Edge Functions are listed; none is a push dispatcher. The deployed Worker asset inventory previously searched also had no references to the queue RPCs.
+- `pg_cron` is not installed; `pg_net` is installed in the public schema.
+- Push claim/complete RPCs are callable by `anon` but validate a server-only key hash. Do not bulk-revoke grants until the intended caller is located.
+- **Push delivery test status: BLOCKED / NOT RUN.** Locate the server-side dispatcher and provision/test its secret only in an isolated non-production environment before claiming push delivery works.
+- Detailed findings: `docs/USE-ME-PUSH-NOTIFICATION-AUDIT.md`.
