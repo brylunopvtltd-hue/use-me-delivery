@@ -13,7 +13,7 @@ const dt=x=>x?new Date(x).toLocaleString('en-LK'):'–';
 const uuid=s=>/^[0-9a-f-]{36}$/i.test(s||'');
 const normalizeError=e=>e?.message||String(e||'Unknown error');
 let userRole='guest',lastUser=null,ownerLoading=false,publicData=null;
-let allProfiles=[],staffGrants=new Map(),allProducts=[],allShops=[],shopLocations=new Map(),announcements=[];
+let allProfiles=[],staffGrants=new Map(),allProducts=[],allShops=[],shopLocations=new Map(),announcements=[],cataloguePage=0,catalogueTotal=0,cataloguePageSize=50,catalogueSearchTimer=null;
 let currentTab='overview';
 const defaults={min_delivery_lkr:250,reference_roundtrip_km:22,reference_delivery_lkr:750,marketplace_enabled:true,service_orders_enabled:true,owner_whatsapp:'94752351751',support_note:'USE ME confirms the total before payment.'};
 window.usemePublicSettings={...defaults};
@@ -140,18 +140,27 @@ async function changeShop(shopId,status){
 }
 async function loadOwnerCatalogue(){
  const node=$('ownerCatalogList');if(!node)return;
- msg('ownerCatalogList','Loading products','Approved and unpublished shop products...');
- const [products,shops]=await Promise.all([
-  db().from('products').select('id,shop_id,name,category,price_lkr,stock,active,image_path,created_at').order('created_at',{ascending:false}).limit(250),
-  db().from('shops').select('id,name').limit(250)
- ]);
+ const term=($('ownerProductFilter')?.value||'').trim().toLowerCase();
+ msg('ownerCatalogList','Loading products','Reading the selected page from the full product catalogue...');
+ const shops=await db().from('shops').select('id,name').order('name').limit(500);
+ if(shops.error){msg('ownerCatalogList','Could not load shop names',shops.error.message);return}
+ allShops=shops.data||[];
+ const safeTerm=term.replace(/[\\%_,()]/g,' ').replace(/\s+/g,' ').trim().slice(0,80);
+ let query=db().from('products').select('id,shop_id,name,category,price_lkr,stock,active,image_path,created_at',{count:'exact'}).order('created_at',{ascending:false});
+ if(safeTerm){
+  const conditions=[`name.ilike.%${safeTerm}%`,`category.ilike.%${safeTerm}%`];
+  const matchingShopIds=allShops.filter(s=>String(s.name||'').toLowerCase().includes(safeTerm)).map(s=>s.id);
+  if(matchingShopIds.length)conditions.push('shop_id.in.('+matchingShopIds.join(',')+')');
+  query=query.or(conditions.join(','));
+ }
+ const offset=cataloguePage*cataloguePageSize;
+ const products=await query.range(offset,offset+cataloguePageSize-1);
  if(products.error){msg('ownerCatalogList','Could not load products',products.error.message);return}
- allProducts=products.data||[];const names=new Map((shops.data||[]).map(x=>[x.id,x.name]));
- const term=($('ownerProductFilter')?.value||'').toLowerCase().trim();
+ allProducts=products.data||[];catalogueTotal=products.count??allProducts.length;
+ const names=new Map(allShops.map(x=>[x.id,x.name]));
  node.replaceChildren();
- const filtered=allProducts.filter(x=>!term||[x.name,x.category,names.get(x.shop_id)].join(' ').toLowerCase().includes(term));
- if(!filtered.length){msg('ownerCatalogList','No matching listings','No real products have been uploaded for this category or search.');return}
- for(const p of filtered){
+ if(!allProducts.length)msg('ownerCatalogList','No matching listings','No real products match this search. Try another product, category or shop name.');
+ for(const p of allProducts){
   const line=create('article','owner-record'),info=create('div','owner-record-body');
   info.append(create('h3','',p.name),create('small','owner-muted',(names.get(p.shop_id)||'Shop unknown')+' · '+(p.category||'General')));
   info.append(create('p','',formatLkr(p.price_lkr)+' · Stock '+p.stock+' · '+(p.active?'Published':'Unpublished')));
@@ -178,6 +187,11 @@ async function loadOwnerCatalogue(){
   const edit=create('div','owner-product-editor');edit.append(price,stock,save);
   actions.append(edit);line.append(info,actions);node.append(line);
  }
+ const info=$('ownerCatalogPageInfo'),prev=$('ownerCatalogPrev'),next=$('ownerCatalogNext');
+ const first=catalogueTotal?offset+1:0,last=Math.min(catalogueTotal,offset+allProducts.length);
+ if(info)info.textContent=first+'–'+last+' of '+catalogueTotal+' products';
+ if(prev)prev.disabled=cataloguePage<=0;
+ if(next)next.disabled=offset+allProducts.length>=catalogueTotal;
 }
 async function loadOwnerProfiles(){
  const panel=$('ownerUsersList');if(!panel)return;
@@ -412,7 +426,9 @@ function init(){
  const section=$('ownerControlPanel');if(!section)return;
  document.querySelectorAll('#ownerControlPanel [data-owner-tab]').forEach(b=>b.onclick=()=>window.usemeOwnerTab(b.dataset.ownerTab));
  $('ownerShopFilter')?.addEventListener('change',loadOwnerShops);
- $('ownerProductFilter')?.addEventListener('input',()=>{if(userRole==='owner')loadOwnerCatalogue()});
+ $('ownerProductFilter')?.addEventListener('input',()=>{if(userRole!=='owner')return;if(catalogueSearchTimer)clearTimeout(catalogueSearchTimer);catalogueSearchTimer=setTimeout(()=>{cataloguePage=0;loadOwnerCatalogue()},300)});
+ $('ownerCatalogPrev')?.addEventListener('click',()=>{if(cataloguePage>0){cataloguePage--;loadOwnerCatalogue()}});
+ $('ownerCatalogNext')?.addEventListener('click',()=>{if((cataloguePage+1)*cataloguePageSize<catalogueTotal){cataloguePage++;loadOwnerCatalogue()}});
  $('ownerUserSearch')?.addEventListener('input',()=>{if(userRole==='owner')renderProfiles()});
  window.usemeLoadPublicExperience().catch(()=>{});
  if(location.pathname==='/owner')window.usemeOwnerOpen();
