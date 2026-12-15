@@ -1,0 +1,20 @@
+{
+  "id": "/owner",
+  "name": "USE ME Owner Workspace",
+  "short_name": "USE ME Owner",
+  "description": "Private administration app for the USE ME platform",
+  "start_url": "/owner",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f6f9",
+  "theme_color": "#0b1d31",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
