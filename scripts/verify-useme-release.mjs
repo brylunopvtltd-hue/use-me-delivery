@@ -57,6 +57,13 @@ if (manifest.assetCount !== 61 || manifest.assets.length !== 61) {
 if (!html.includes('useme-reports-scoped-v1.css')) errors.push('Scoped Owner Reports CSS is not linked.');
 const finance = await readFile(path.join(root, 'assets/useme-finance-workflows-v1.js'), 'utf8');
 if (!finance.includes('(async () => {')) errors.push('Finance async IIFE fix is missing.');
+const core = await readFile(path.join(root, 'assets/useme-core-perf1.js'), 'utf8');
+if (!/usemeCheckoutRequestId\('marketplace',\{\s*customer:checkoutUser\.id/.test(core)) {
+  errors.push('Marketplace retry fingerprint is not scoped to the signed-in customer.');
+}
+if (!/usemeCheckoutRequestId\('service',\{customer:user\.id/.test(core)) {
+  errors.push('Service-order retry fingerprint is not scoped to the signed-in customer.');
+}
 
 const globalCss = await readFile(path.join(root, 'assets/useme-reports-scoped-v1.css'), 'utf8');
 if (/(^|[,}\s])(html|body|:root)(\s|[,:{.#[])/m.test(globalCss)) {
