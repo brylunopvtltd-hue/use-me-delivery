@@ -1,0 +1,28 @@
+/* USE ME — familiar, mobile-first authentication */
+.useme-auth-shell{max-width:480px;margin:18px auto 28px;padding:20px;background:#fff;border:1px solid #e7ebf1;border-radius:22px;box-shadow:0 12px 34px rgba(16,35,62,.08)}
+.useme-auth-intro{text-align:center;margin:0 auto 18px;max-width:360px}
+.useme-auth-intro h1{font-size:26px;line-height:1.2;margin:0 0 8px;color:#17243a}
+.useme-auth-intro p{margin:0;color:#64748b;font-size:14px;line-height:1.5}
+.useme-auth-status{display:block;margin:0 0 14px;padding:9px 11px;border-radius:10px;background:#f4f7fb;color:#36506b;font-size:13px}
+.useme-auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;margin:0 0 18px;background:#f1f4f8;border-radius:13px}
+.useme-auth-tabs button{min-height:42px;border:0;border-radius:10px;background:transparent;color:#526174;font-weight:750;font-size:14px}
+.useme-auth-tabs button.active{background:#fff;color:#153b69;box-shadow:0 2px 8px rgba(20,40,70,.1)}
+.useme-auth-panel h2{margin:0 0 16px;font-size:20px;color:#17243a}
+.useme-auth-panel .field{display:block;margin:0 0 13px;color:#34445a;font-size:13px;font-weight:700}
+.useme-auth-panel input{display:block;width:100%;min-height:48px;margin-top:6px;padding:12px 13px;border:1px solid #d8e0e9;border-radius:11px;background:#fff;color:#17243a;font:500 16px system-ui;box-sizing:border-box}
+.useme-auth-panel input:focus{outline:3px solid rgba(29,99,180,.14);border-color:#2869b2}
+.useme-auth-password{display:flex;gap:8px;align-items:center}
+.useme-auth-password input{flex:1;min-width:0}
+.useme-auth-password button{min-height:42px;padding:0 12px;border:1px solid #d8e0e9;border-radius:10px;background:#f7f9fc;color:#244b75;font-weight:700}
+.useme-auth-forgot{display:flex;justify-content:flex-end;margin:-3px 0 14px}
+.useme-auth-forgot button,.useme-auth-inline button{padding:4px 0;border:0;background:transparent;color:#1e62a5;font-weight:700}
+.useme-auth-primary{width:100%;min-height:49px;border:0;border-radius:12px;background:#155ca8;color:#fff;font-size:15px;font-weight:800}
+.useme-auth-secondary{width:100%;min-height:44px;margin-top:10px;border:1px solid #dce4ee;border-radius:12px;background:#fff;color:#34516f;font-weight:700}
+.useme-auth-inline{text-align:center;margin:16px 0 0;color:#68778a;font-size:13px}
+.useme-auth-note{margin:12px 0 0;color:#64748b;font-size:12px;line-height:1.5;text-align:center}
+.useme-auth-panel [role=status]{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#usemePasswordResetRequest{padding:14px;background:#f7f9fc;border:1px solid #e4eaf1;border-radius:14px}
+#usemePasswordResetRequest h3{margin:0 0 8px}
+#googleAuth{margin-top:12px!important;padding:14px;background:#f7f9fc;border:1px solid #e4eaf1}
+#googleAuth h2{font-size:16px}
+@media(max-width:600px){.useme-auth-shell{margin:12px 0 22px;padding:17px;border-radius:18px}.useme-auth-intro h1{font-size:24px}.useme-auth-panel input{font-size:16px}}
