@@ -3,6 +3,7 @@
  * Offline release-source integrity checks. No network calls and no production writes.
  * Usage: node scripts/verify-useme-release.mjs [release-source/live]
  */
+import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -51,8 +52,23 @@ const ids = [...html.matchAll(/\bid=["']([^"']+)["']/gi)].map(match => match[1])
 const duplicates = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
 if (duplicates.length) errors.push(`Duplicate HTML IDs: ${duplicates.join(', ')}`);
 
-if (manifest.assetCount !== 61 || manifest.assets.length !== 61) {
-  errors.push(`Expected 61 archived assets; manifest lists ${manifest.assetCount}/${manifest.assets.length}`);
+if (manifest.assetCount !== manifest.assets.length) {
+  errors.push(`Manifest count mismatch: ${manifest.assetCount}/${manifest.assets.length}`);
+}
+const assetFiles = files.filter(file => path.relative(root, file) !== 'asset-manifest.sha256.json');
+if (assetFiles.length !== manifest.assets.length) {
+  errors.push(`Static file count mismatch: found ${assetFiles.length}, manifest lists ${manifest.assets.length}`);
+}
+for (const item of manifest.assets) {
+  const target = path.resolve(root, item.file);
+  if (!target.startsWith(root + path.sep) || !files.includes(target)) {
+    errors.push(`Missing or unsafe manifest asset: ${item.file}`);
+    continue;
+  }
+  const bytes = await readFile(target);
+  const actualHash = createHash('sha256').update(bytes).digest('hex');
+  if (bytes.byteLength !== item.bytes) errors.push(`Asset byte count mismatch: ${item.file}`);
+  if (actualHash !== item.sha256) errors.push(`Asset checksum mismatch: ${item.file}`);
 }
 if (!html.includes('useme-reports-scoped-v1.css')) errors.push('Scoped Owner Reports CSS is not linked.');
 const finance = await readFile(path.join(root, 'assets/useme-finance-workflows-v1.js'), 'utf8');
