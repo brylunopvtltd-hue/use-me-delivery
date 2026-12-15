@@ -15,6 +15,7 @@ on:
 permissions:
   contents: write
 
+ # The checkout fingerprint patch is preserved and checked by the verifier.
 concurrency:
   group: useme-source-reconciliation
   cancel-in-progress: false
