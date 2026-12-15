@@ -71,6 +71,33 @@ for (const item of manifest.assets) {
   if (actualHash !== item.sha256) errors.push(`Asset checksum mismatch: ${item.file}`);
 }
 if (!html.includes('useme-reports-scoped-v1.css')) errors.push('Scoped Owner Reports CSS is not linked.');
+ // Standalone Owner Admin App must remain isolated from the public Website shell.
+const ownerAppPath = path.join(root, 'owner-app.html');
+const ownerApp = await readFile(ownerAppPath, 'utf8');
+const ownerManifest = JSON.parse(await readFile(path.join(root, 'owner-manifest.webmanifest'), 'utf8'));
+if (!ownerApp.includes('id="owner" class="page active"')) errors.push('Standalone Owner app root is missing or inactive.');
+if (ownerApp.includes('class="useme-header"') || ownerApp.includes('id="usemeGlobalLocationBar"') || ownerApp.includes('<main class="shell"')) {
+  errors.push('Standalone Owner app contains the public Website shell.');
+}
+if (!ownerApp.includes('ownerAppMenu') || !ownerApp.includes('owner-mobile-nav-open') || !ownerApp.includes('id="ownerLoginCard"')) {
+  errors.push('Standalone Owner app is missing its mobile navigation or secure login surface.');
+}
+if (ownerManifest.start_url !== '/owner' || ownerManifest.display !== 'standalone' || ownerManifest.id !== '/owner') {
+  errors.push('Owner PWA manifest is not isolated with standalone display and /owner start URL.');
+}
+const ownerRefs = [];
+for (const match of ownerApp.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)) ownerRefs.push(match[1]);
+for (const match of ownerApp.matchAll(/<link\b(?=[^>]*\brel=["']stylesheet["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/gi)) ownerRefs.push(match[1]);
+for (const ref of ownerRefs) {
+  if (/^(?:https?:)?\/\//i.test(ref) || ref.startsWith('data:')) continue;
+  const clean = ref.split(/[?#]/, 1)[0];
+  const target = path.resolve(root, '.' + (clean.startsWith('/') ? clean : '/' + clean));
+  if (!target.startsWith(root + path.sep) || !files.includes(target)) errors.push('Missing or unsafe Owner app reference: ' + ref);
+}
+const ownerIds = [...ownerApp.matchAll(/\bid=["']([^"']+)["']/gi)].map(match => match[1]);
+const ownerDuplicates = [...new Set(ownerIds.filter((id, i) => ownerIds.indexOf(id) !== i))];
+if (ownerDuplicates.length) errors.push('Duplicate Owner app HTML IDs: ' + ownerDuplicates.join(', '));
+
 const finance = await readFile(path.join(root, 'assets/useme-finance-workflows-v1.js'), 'utf8');
 if (!finance.includes('(async () => {')) errors.push('Finance async IIFE fix is missing.');
 const core = await readFile(path.join(root, 'assets/useme-core-perf1.js'), 'utf8');
@@ -92,7 +119,7 @@ if (!html.includes('id="usemePasswordResetRequest"') || !html.includes('id="usem
 if (!html.includes('id="authLoginPanel"') || !html.includes('id="authSignupPanel"') || !html.includes('id="authTabLogin"') || !html.includes('id="authTabSignup"')) {
   errors.push('Simple sign-in and create-account tabs are missing.');
 }
-if (!html.includes('useme-core-perf1.js?v=20261215-auth-simple-v5')) {
+if (!html.includes('useme-core-perf1.js?v=20261215-auth-fix-v1')) {
   errors.push('Authentication JavaScript cache key is stale.');
 }
 const accountStart = html.indexOf('<section id="account"');
@@ -137,9 +164,9 @@ if (html.includes('Use email login link instead') || html.includes('id="googleAu
   errors.push('Unrequested email-link login option remains on the account page.');
 }
 if (!html.includes('useme-auth-simple-v1.css?v=20261215-auth-simple-v2') ||
-    !html.includes('useme-phase4.js?v=20261215-page-isolation-v2') ||
+    !html.includes('useme-phase4.js?v=20261215-phase4-auth-guard-v1') ||
     !html.includes('useme-team.js?v=20261215-team-menu-v2') ||
-    !html.includes('useme-owner-center.js?v=20261215-owner-isolation-v3')) {
+    !html.includes('useme-owner-center.js?v=20261215-catalogue-pagination-v2')) {
   errors.push('Page-specific CSS/JavaScript cache keys are stale.');
 }
 const sellerStart = html.indexOf('<section id="seller"');
