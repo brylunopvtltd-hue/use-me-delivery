@@ -8,6 +8,7 @@ on:
       - release-source/deployed-worker-bundle.js
       - scripts/extract-worker-assets.mjs
       - scripts/verify-useme-release.mjs
+      - release-source/live/assets/useme-core-perf1.js
       - .github/workflows/reconcile-useme-source.yml
   workflow_dispatch:
 
@@ -39,6 +40,7 @@ jobs:
           mkdir -p /tmp/useme-release-overlays/assets
           cp release-source/live/index.html /tmp/useme-release-overlays/index.html
           cp release-source/live/assets/useme-finance-workflows-v1.js /tmp/useme-release-overlays/assets/useme-finance-workflows-v1.js
+          cp release-source/live/assets/useme-core-perf1.js /tmp/useme-release-overlays/assets/useme-core-perf1.js
           cp release-source/live/assets/useme-reports-scoped-v1.css /tmp/useme-release-overlays/assets/useme-reports-scoped-v1.css
 
       - name: Reconstruct exact deployed asset tree
@@ -52,6 +54,7 @@ jobs:
         run: |
           cp /tmp/useme-release-overlays/index.html release-source/live/index.html
           cp /tmp/useme-release-overlays/assets/useme-finance-workflows-v1.js release-source/live/assets/useme-finance-workflows-v1.js
+          cp /tmp/useme-release-overlays/assets/useme-core-perf1.js release-source/live/assets/useme-core-perf1.js
           cp /tmp/useme-release-overlays/assets/useme-reports-scoped-v1.css release-source/live/assets/useme-reports-scoped-v1.css
 
       - name: Verify reconstructed tree
