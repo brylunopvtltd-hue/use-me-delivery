@@ -43,6 +43,7 @@ jobs:
           cp release-source/live/assets/useme-finance-workflows-v1.js /tmp/useme-release-overlays/assets/useme-finance-workflows-v1.js
           cp release-source/live/assets/useme-core-perf1.js /tmp/useme-release-overlays/assets/useme-core-perf1.js
           cp release-source/live/assets/useme-reports-scoped-v1.css /tmp/useme-release-overlays/assets/useme-reports-scoped-v1.css
+          cp release-source/live/assets/useme-auth-simple-v1.css /tmp/useme-release-overlays/assets/useme-auth-simple-v1.css
 
       - name: Reconstruct exact deployed asset tree
         run: |
@@ -57,13 +58,16 @@ jobs:
           cp /tmp/useme-release-overlays/assets/useme-finance-workflows-v1.js release-source/live/assets/useme-finance-workflows-v1.js
           cp /tmp/useme-release-overlays/assets/useme-core-perf1.js release-source/live/assets/useme-core-perf1.js
           cp /tmp/useme-release-overlays/assets/useme-reports-scoped-v1.css release-source/live/assets/useme-reports-scoped-v1.css
+          cp /tmp/useme-release-overlays/assets/useme-auth-simple-v1.css release-source/live/assets/useme-auth-simple-v1.css
 
       - name: Verify reconstructed tree
         shell: bash
         run: |
           node --check release-source/live/assets/useme-finance-workflows-v1.js
+          node --check release-source/live/assets/useme-core-perf1.js
           node -e "const fs=require('fs');const m=JSON.parse(fs.readFileSync('release-source/live/asset-manifest.sha256.json','utf8'));if(m.assetCount!==61)throw new Error('Expected 61 deployed assets, got '+m.assetCount);console.log('Verified '+m.assetCount+' archived assets; '+m.totalBytes+' bytes')"
           grep -q 'useme-reports-scoped-v1.css' release-source/live/index.html
+          grep -q 'useme-auth-simple-v1.css' release-source/live/index.html
           node scripts/verify-useme-release.mjs release-source/live
 
       - name: Commit reconstructed source files
