@@ -78,7 +78,8 @@ function go(key){
  if(location.pathname!==info.path)history.pushState({useme:'owner',tab:info.tab},'',info.path);
  const original=window.__usemeOwnerTabV1;
  if(original)original(info.tab);
- syncView();window.scrollTo({top:0,behavior:'instant'});
+ if(location.pathname!==info.path)history.replaceState({useme:'owner',tab:info.tab},'',info.path);
+ syncView();window.scrollTo({top:0,behavior:'auto'});
 }
 function install(){
  ensureShell();
