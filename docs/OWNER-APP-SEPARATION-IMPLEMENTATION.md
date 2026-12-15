@@ -1,6 +1,6 @@
 # USE ME Owner Admin App — Standalone Separation
 
-Status: implemented in the pull-request branch; not yet deployed to Production.
+Status: deployed to Production on 2026-12-15.
 
 ## Architecture
 - `/owner` and every `/owner/*` route are served from the dedicated `/owner-app.html` entry point.
@@ -35,3 +35,14 @@ Overview, Orders, Shops, Products, Users & Staff, Announcements, Promotions, Fin
 - Verify desktop and mobile layout on real devices.
 - Verify deep links, back/forward navigation, sign-out and password recovery.
 - Deploy only after release review and explicit Production approval.
+
+## Production deployment
+- Cloudflare Worker: `use-me-superapp-web`
+- Active Worker Version: `163`
+- Version ID: `08072c91-b274-45f7-bdbc-62bfa4882782`
+- Deployment ID: `38fb5660-110b-44b4-9421-76f44052f6c9`
+- Traffic allocation: `100%`
+- Deployed: `2026-12-15T11:38:23.935449Z`
+- Existing `GMAIL_APP_PASSWORD` secret binding was verified still present after deployment.
+- The release used the content-only Worker upload endpoint; no Worker bindings or production Supabase database settings/data were changed.
+- Browser-authenticated Owner login and full desktop/mobile page-by-page E2E remain pending.
