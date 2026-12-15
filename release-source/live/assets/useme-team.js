@@ -80,7 +80,9 @@ window.usemeOpenTeam=async()=>{
 async function refresh(){
  if(!db())return;
  permission=await checkPermission();
- $('teamAccountAccess')?.classList.toggle('hidden',!(permission.announcements||permission.catalogue));
+ $('teamMenuAccess')?.classList.toggle('hidden',!(permission.announcements||permission.catalogue));
+ const workspaceLabel=$('usemeWorkspaceMenuLabel');
+ if(workspaceLabel)workspaceLabel.hidden=!['teamMenuAccess','ownerMenuAccess'].some(id=>{const node=$(id);return node&&!node.classList.contains('hidden')});
  if(location.pathname==='/team')window.usemeOpenTeam();
 }
 async function init(){
