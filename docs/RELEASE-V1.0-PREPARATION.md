@@ -6,7 +6,7 @@ Status: preparation branch only. Production Cloudflare Worker and Supabase data 
 - Customer-facing app name and Play Store display name: **USE ME**.
 - Use **USE ME** consistently for the launcher label, splash screen, app title, and customer-facing brand text.
 - Do not use “USE ME Delivery” as the main product name. Delivery is a service within USE ME, not the app name.
-- Permanent Android application ID is still pending explicit confirmation; do not generate a release build or publish until it is fixed.
+- Permanent Android application ID confirmed by the owner: `lk.useme.app`. Preserve this ID for all future releases.
 
 ## Current verified baseline
 - Production web app: https://use-me-superapp-web.bryluno-zunora.workers.dev/
@@ -15,7 +15,7 @@ Status: preparation branch only. Production Cloudflare Worker and Supabase data 
 - Deployed Worker bundle contains 61 static assets, including the current index.html, manifest.webmanifest, sw.js, customer storefront, owner dashboard, checkout, promotions, finance workflows, maps, delivery-fee and dispatch modules.
 - The deployed HTML currently references Supabase JS v2 from jsDelivr.
 - Existing deployed manifest identifies the app as "USE ME Super App".
-- GitHub source repo: brylunopvtltd-hue/use-me-delivery (35 tree entries on main; static HTML plus feature modules/docs).
+- GitHub source repo: brylunopvtltd-hue/use-me-delivery. The preparation branch currently contains a small legacy prototype and feature modules/docs; it is not yet a complete source mirror of the live 61-asset app.
 - Separate APK repo: brylunopvtltd-hue/use-me-delivery-apk (currently only index.html and manifest.json; this is an older small prototype and is not the release source of truth).
 
 ## Release architecture
@@ -28,8 +28,8 @@ Status: preparation branch only. Production Cloudflare Worker and Supabase data 
 
 ## Version 1.0 release gates
 - [ ] Confirm business/domain choice; current workers.dev URL can be used for the first release if no custom domain is available.
-- [ ] Identify and preserve the stable Android application ID before first Play upload.
-- [ ] Reconcile all 61 deployed assets with version-controlled source; record checksums and backup.
+- [x] Identify and preserve the stable Android application ID before first Play upload: `lk.useme.app`.
+- [ ] Reconcile all 61 deployed assets with version-controlled source; record checksums and backup. The current branch `index.html` is an older standalone prototype, not the live release app.
 - [ ] Review auth, owner/staff role checks, RLS policies and SECURITY DEFINER RPC grants; fix only after a documented review and backup.
 - [ ] Verify customer, seller, owner and staff journeys using test accounts.
 - [ ] Test order placement, order status updates, delivery fee quote, payment receipt upload, notifications, location permission and offline/error states.
