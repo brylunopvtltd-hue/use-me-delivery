@@ -22,7 +22,15 @@ const USEME_DB_URL='https://woytuayeuyfvucttvosw.supabase.co',USEME_PUBLIC_KEY='
   if(typeof loadShopPickupDetails==='function')await loadShopPickupDetails();
  }
  if(btn)btn.disabled=false;
-}async function loadMyShopApplications(){const box=document.getElementById('myShopApplications');if(!box||!usemeDb)return;const user=await currentUsemeUser();if(!user){box.textContent='';return}const {data,error}=await usemeDb.from('shops').select('name,status,created_at').eq('owner_id',user.id).order('created_at',{ascending:false}).limit(10);box.textContent=error?'Unable to load shop applications.':(data.length?'Your applications: '+data.map(x=>x.name+' ('+x.status+')').join(' · '):'No shop applications yet.')} 
+}async function loadMyShopApplications(){
+ const box=document.getElementById('myShopApplications'),form=document.getElementById('shopApplyForm'),gate=document.getElementById('shopApplyVisitorNotice');
+ if(!box||!usemeDb)return;
+ const user=await currentUsemeUser();
+ if(!user){form?.classList.add('hidden');gate?.classList.remove('hidden');box.textContent='';return}
+ form?.classList.remove('hidden');gate?.classList.add('hidden');
+ const {data,error}=await usemeDb.from('shops').select('name,status,created_at').eq('owner_id',user.id).order('created_at',{ascending:false}).limit(10);
+ box.textContent=error?'Unable to load shop applications.':(data.length?'Your applications: '+data.map(x=>x.name+' ('+x.status+')').join(' · '):'No shop applications yet.');
+} 
 
 async function loadShopPickupDetails(){
  const panel=document.getElementById('shopPickupPanel'),select=document.getElementById('pickupShopSelect'),status=document.getElementById('pickupShopStatus');
