@@ -1,7 +1,7 @@
 {
   "source": "release-source/deployed-worker-bundle.js",
   "assetCount": 68,
-  "totalBytes": 973624,
+  "totalBytes": 973726,
   "assets": [
     {
       "url": "/assets/buy.svg",
@@ -30,8 +30,8 @@
     {
       "url": "/assets/useme-core-perf1.js",
       "file": "assets/useme-core-perf1.js",
-      "bytes": 67421,
-      "sha256": "7e1680b8ef51747e819b36e681222f8d02cda5934f1aa5c26ddf721bcf7ce88a"
+      "bytes": 67471,
+      "sha256": "76db890a254b8e714c43ef75d820a83dcf2077a4fbedf00511cf720af0080f2a"
     },
     {
       "url": "/assets/useme-customer-first-v1.css",
@@ -384,14 +384,14 @@
     {
       "url": "/owner-app.html",
       "file": "owner-app.html",
-      "bytes": 34987,
-      "sha256": "59bb134658b85bb8a3e2836046f15558ae98d4592ebc54d92926a8cd153d8d4a"
+      "bytes": 35039,
+      "sha256": "45dd36b47e89e25d7854d9bc48e1ad2a740effaabfd81af1b08f3fccd9bc0f6e"
     },
     {
       "url": "/owner-manifest.webmanifest",
       "file": "owner-manifest.webmanifest",
       "bytes": 454,
-      "sha256": "0b2dce816120307811d617c15b4c6d3c7314cd7a3eda376d2c164351c82cb1c9"
+      "sha256": "6d170fedb28916e286e2cdf7fa59f88a0616f9c240a66583bd14f9d61574c920"
     },
     {
       "url": "/robots.txt",
@@ -409,7 +409,7 @@
       "url": "/sw.js",
       "file": "sw.js",
       "bytes": 2951,
-      "sha256": "f35a715afa9877414441d162e4dc84c3078bf72f56755a9e6adee1e99279597d"
+      "sha256": "6d6dd7b5a066d0097ac9fe3ed3f9c50f731c7cb7a8e32559082bb9d4466416c9"
     }
   ]
 }
