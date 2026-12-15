@@ -5,7 +5,7 @@
  const fmt=v=>'LKR '+Number(v||0).toLocaleString('en-LK',{maximumFractionDigits:2});
  const money=o=>Number(o.final_items_subtotal_lkr??o.items_subtotal_lkr??0)+Number(o.final_delivery_fee_lkr??o.delivery_fee_lkr??0);
  const status=(box,msg,bad=false)=>{box.textContent=msg;box.classList.toggle('error',!!bad)};
- const userRole=async()=>{const c=db();if(!c)return 'guest';const r=await c.rpc('my_useme_role');if(r.error)throw r.error;return r.data||'guest'};
+ const userRole=async()=>{const c=db();if(!c)return 'guest';const auth=await c.auth.getUser();if(auth.error||!auth.data?.user)return 'guest';const r=await c.rpc('my_useme_role');if(r.error)throw r.error;return r.data||'guest'};
  async function ownerFinance(){
   const c=db(),root=document.querySelector('[data-owner-content="finance"]');
   if(!c||!root)return;try{if(await userRole()!=='owner')return}catch(_roleError){return}
