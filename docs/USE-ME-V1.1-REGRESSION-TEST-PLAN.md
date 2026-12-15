@@ -152,3 +152,41 @@ Limitations and follow-up:
 - Bank transfer review currently does not branch on a cancelled order after submission. A real transfer may still need reconciliation, so define the cancelled-order payment/refund workflow before modifying the RPC. Current read-only count of bank transfers pending verification on closed orders is zero.
 
 Required isolated role and finance regression cases are listed in the detailed review. No production data, SQL, policies, grants, Auth settings or extensions were changed.
+
+
+## Authentication and session security regression (2026-12-15)
+
+Read-only review:
+`docs/USE-ME-V1.1-AUTHENTICATION-SESSION-SECURITY-REVIEW.md`
+
+Static review findings:
+- Signup trigger assigns the `customer` role server-side; user metadata does not choose a role.
+- Customer profile self-insert/update policies bind row ID to `auth.uid()` and require `role='customer'`; owner administration requires `is_owner()`.
+- All 3 current Auth users have profiles; no missing/orphan profile rows were found.
+- Current aggregate counts: 3 confirmed Auth users, 5 sessions, 0 enrolled MFA factors. No personal account/session details were collected.
+- Customer app supports password login/signup, signup confirmation resend, email magic-link login, sign-out and auth-state refresh.
+- No customer password-reset/update flow was found in the reviewed app source.
+- Password login handler lacks try/catch and pending-button protection.
+- Magic-link login permits account creation and can create a profile with an empty display name.
+- Supabase Security Advisor reports leaked-password protection disabled.
+- Auth dashboard settings (password policy, confirmation toggle, redirect allow-list, SMTP, rate limits/CAPTCHA, session lifetime/refresh behavior and MFA policy) could not be read through the available management connector.
+
+Required isolated tests:
+- Customer signup with valid/invalid email, short password, short display name and duplicate account.
+- Verify email confirmation and resend behavior; ensure messages do not reveal whether an email is registered.
+- Password login success, wrong password, malformed email, offline/network timeout, repeated taps and server error.
+- Magic-link login for existing user and new user; validate redirect allow-list and required profile completion.
+- Password recovery request, allowed redirect, valid/expired/reused recovery link, password update, sign-in with new password and rejection of old password.
+- Session persistence across refresh/reopen, token refresh, expired session, sign-out and attempted access to private pages after sign-out.
+- Customer attempts to change own profile role; must remain customer and be denied if role is changed.
+- Owner-only dashboard and RPC access attempted by customer; server must deny regardless of UI visibility.
+- Owner MFA enrollment and recovery policy after MFA is configured.
+
+Release actions still pending:
+- Add password recovery/update UI.
+- Harden login error handling and loading state.
+- Decide whether magic-link signup is allowed; require profile completion if it is.
+- Enable leaked-password protection after controlled compatibility testing.
+- Review Auth dashboard settings directly in Supabase Dashboard.
+
+No live Auth flow was executed. No Auth settings, accounts, sessions, profiles, triggers, policies, grants, secrets or production data were changed.
