@@ -103,12 +103,27 @@ if (!core.includes("shopApply:'/register-shop'") || !core.includes("shopApply:'R
 if (!html.includes('href="/register-shop"') || !html.includes("go('shopApply')")) {
   errors.push('Shop registration navigation link is missing.');
 }
+if (!html.includes('href="/seller"') || !html.includes("go('seller')") ||
+    !html.includes('id="teamMenuAccess" class="hidden"') ||
+    !html.includes('id="ownerMenuAccess" class="hidden"') ||
+    !html.includes('id="usemeWorkspaceMenuLabel"')) {
+  errors.push('Partner or role-specific workspace navigation is missing.');
+}
+const teamJs = await readFile(path.join(root, 'assets/useme-team.js'), 'utf8');
+const ownerJs = await readFile(path.join(root, 'assets/useme-owner-center.js'), 'utf8');
+if (!teamJs.includes("$('teamMenuAccess')?.classList.toggle('hidden',!(permission.announcements||permission.catalogue))")) {
+  errors.push('Team workspace navigation is not permission-gated.');
+}
+if (!ownerJs.includes("$('ownerMenuAccess')?.classList.toggle('hidden',r.role!=='owner')")) {
+  errors.push('Owner workspace navigation is not role-gated.');
+}
 if (html.includes('Use email login link instead') || html.includes('id="googleAuth"')) {
   errors.push('Unrequested email-link login option remains on the account page.');
 }
 if (!html.includes('useme-auth-simple-v1.css?v=20261215-auth-simple-v2') ||
     !html.includes('useme-phase4.js?v=20261215-page-isolation-v2') ||
-    !html.includes('useme-owner-center.js?v=20261215-owner-isolation-v2')) {
+    !html.includes('useme-team.js?v=20261215-team-menu-v2') ||
+    !html.includes('useme-owner-center.js?v=20261215-owner-isolation-v3')) {
   errors.push('Page-specific CSS/JavaScript cache keys are stale.');
 }
 const sellerStart = html.indexOf('<section id="seller"');
