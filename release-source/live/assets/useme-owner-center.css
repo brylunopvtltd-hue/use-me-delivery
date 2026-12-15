@@ -168,3 +168,8 @@
 #team .owner-muted{font-size:11px;color:#7e91a2}
 #team .owner-toast{font-size:12px;color:#245f59;margin:7px 0}
 @media(max-width:560px){#team.page{padding:2px 3px 25px}#team .owner-console-hero{padding:18px;border-radius:18px}#team .owner-console-hero h1{font-size:28px}#team .owner-hero-mark{font-size:47px}#team .owner-record{align-items:flex-start;flex-direction:column}#team .owner-hero-quick a{font-size:10px}}
+
+.owner-catalogue-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0;padding:10px 12px;border:1px solid #e2eaf3;border-radius:14px;background:#fff}
+.owner-catalogue-pager span{color:#6e8095;font-size:12px;font-weight:750;text-align:center}
+.owner-catalogue-pager button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:430px){.owner-catalogue-pager{gap:6px;padding:8px}.owner-catalogue-pager span{font-size:10px}.owner-catalogue-pager button{min-width:0;padding:8px 10px;font-size:11px}}

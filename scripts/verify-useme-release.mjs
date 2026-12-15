@@ -3,6 +3,7 @@
  * Offline release-source integrity checks. No network calls and no production writes.
  * Usage: node scripts/verify-useme-release.mjs [release-source/live]
  */
+import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -51,18 +52,61 @@ const ids = [...html.matchAll(/\bid=["']([^"']+)["']/gi)].map(match => match[1])
 const duplicates = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
 if (duplicates.length) errors.push(`Duplicate HTML IDs: ${duplicates.join(', ')}`);
 
-if (manifest.assetCount !== 61 || manifest.assets.length !== 61) {
-  errors.push(`Expected 61 archived assets; manifest lists ${manifest.assetCount}/${manifest.assets.length}`);
+if (manifest.assetCount !== manifest.assets.length) {
+  errors.push(`Manifest count mismatch: ${manifest.assetCount}/${manifest.assets.length}`);
+}
+const assetFiles = files.filter(file => path.relative(root, file) !== 'asset-manifest.sha256.json');
+if (assetFiles.length !== manifest.assets.length) {
+  errors.push(`Static file count mismatch: found ${assetFiles.length}, manifest lists ${manifest.assets.length}`);
+}
+for (const item of manifest.assets) {
+  const target = path.resolve(root, item.file);
+  if (!target.startsWith(root + path.sep) || !files.includes(target)) {
+    errors.push(`Missing or unsafe manifest asset: ${item.file}`);
+    continue;
+  }
+  const bytes = await readFile(target);
+  const actualHash = createHash('sha256').update(bytes).digest('hex');
+  if (bytes.byteLength !== item.bytes) errors.push(`Asset byte count mismatch: ${item.file}`);
+  if (actualHash !== item.sha256) errors.push(`Asset checksum mismatch: ${item.file}`);
 }
 if (!html.includes('useme-reports-scoped-v1.css')) errors.push('Scoped Owner Reports CSS is not linked.');
+ // Standalone Owner Admin App must remain isolated from the public Website shell.
+const ownerAppPath = path.join(root, 'owner-app.html');
+const ownerApp = await readFile(ownerAppPath, 'utf8');
+const ownerManifest = JSON.parse(await readFile(path.join(root, 'owner-manifest.webmanifest'), 'utf8'));
+if (!ownerApp.includes('id="owner" class="page active"')) errors.push('Standalone Owner app root is missing or inactive.');
+if (ownerApp.includes('class="useme-header"') || ownerApp.includes('id="usemeGlobalLocationBar"') || ownerApp.includes('<main class="shell"')) {
+  errors.push('Standalone Owner app contains the public Website shell.');
+}
+if (!ownerApp.includes('ownerAppMenu') || !ownerApp.includes('owner-mobile-nav-open') || !ownerApp.includes('id="ownerLoginCard"')) {
+  errors.push('Standalone Owner app is missing its mobile navigation or secure login surface.');
+}
+if (ownerManifest.start_url !== '/owner' || ownerManifest.display !== 'standalone' || ownerManifest.id !== '/owner') {
+  errors.push('Owner PWA manifest is not isolated with standalone display and /owner start URL.');
+}
+const ownerRefs = [];
+for (const match of ownerApp.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)) ownerRefs.push(match[1]);
+for (const match of ownerApp.matchAll(/<link\b(?=[^>]*\brel=["']stylesheet["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/gi)) ownerRefs.push(match[1]);
+for (const ref of ownerRefs) {
+  if (/^(?:https?:)?\/\//i.test(ref) || ref.startsWith('data:')) continue;
+  const clean = ref.split(/[?#]/, 1)[0];
+  const target = path.resolve(root, '.' + (clean.startsWith('/') ? clean : '/' + clean));
+  if (!target.startsWith(root + path.sep) || !files.includes(target)) errors.push('Missing or unsafe Owner app reference: ' + ref);
+}
+const ownerIds = [...ownerApp.matchAll(/\bid=["']([^"']+)["']/gi)].map(match => match[1]);
+const ownerDuplicates = [...new Set(ownerIds.filter((id, i) => ownerIds.indexOf(id) !== i))];
+if (ownerDuplicates.length) errors.push('Duplicate Owner app HTML IDs: ' + ownerDuplicates.join(', '));
+
 const finance = await readFile(path.join(root, 'assets/useme-finance-workflows-v1.js'), 'utf8');
 if (!finance.includes('(async () => {')) errors.push('Finance async IIFE fix is missing.');
 const core = await readFile(path.join(root, 'assets/useme-core-perf1.js'), 'utf8');
 if (!/usemeCheckoutRequestId\('marketplace',\{\s*customer:checkoutUser\.id/.test(core)) {
   errors.push('Marketplace retry fingerprint is not scoped to the signed-in customer.');
 }
-if (!core.includes('resetPasswordForEmail(email,{redirectTo:window.location.origin+\'/profile\'})')) {
-  errors.push('Customer password reset request flow is missing.');
+if (!core.includes("redirectTo:window.location.origin+(location.pathname.startsWith('/owner')?'/owner':'/profile')")) {
+  errors.push('Customer and Owner password reset request flow is missing.');
+
 }
 if (!core.includes("event==='PASSWORD_RECOVERY'") || !core.includes('usemeDb.auth.updateUser({password})')) {
   errors.push('Password recovery event handling or password update flow is missing.');
@@ -76,7 +120,7 @@ if (!html.includes('id="usemePasswordResetRequest"') || !html.includes('id="usem
 if (!html.includes('id="authLoginPanel"') || !html.includes('id="authSignupPanel"') || !html.includes('id="authTabLogin"') || !html.includes('id="authTabSignup"')) {
   errors.push('Simple sign-in and create-account tabs are missing.');
 }
-if (!html.includes('useme-core-perf1.js?v=20261215-auth-simple-v5')) {
+if (!html.includes('useme-core-perf1.js?v=20261215-auth-fix-v1')) {
   errors.push('Authentication JavaScript cache key is stale.');
 }
 const accountStart = html.indexOf('<section id="account"');
@@ -121,9 +165,9 @@ if (html.includes('Use email login link instead') || html.includes('id="googleAu
   errors.push('Unrequested email-link login option remains on the account page.');
 }
 if (!html.includes('useme-auth-simple-v1.css?v=20261215-auth-simple-v2') ||
-    !html.includes('useme-phase4.js?v=20261215-page-isolation-v2') ||
+    !html.includes('useme-phase4.js?v=20261215-phase4-auth-guard-v1') ||
     !html.includes('useme-team.js?v=20261215-team-menu-v2') ||
-    !html.includes('useme-owner-center.js?v=20261215-owner-isolation-v3')) {
+    !html.includes('useme-owner-center.js?v=20261215-catalogue-pagination-v2')) {
   errors.push('Page-specific CSS/JavaScript cache keys are stale.');
 }
 const sellerStart = html.indexOf('<section id="seller"');

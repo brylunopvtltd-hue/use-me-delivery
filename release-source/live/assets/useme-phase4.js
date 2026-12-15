@@ -516,7 +516,8 @@ window.loadNotifications=async function(){
   if(n.order_id){
    const open=el('button','btn soft','View order →');
    open.onclick=async()=>{
-    const role=await db().rpc('my_useme_role');
+    const auth=await db().auth.getUser();
+    const role=auth.error||!auth.data?.user?{error:true}:await db().rpc('my_useme_role');
     const canManage=!role.error&&role.data==='owner';
     if(canManage){
      go('owner',{url:'/owner?order='+encodeURIComponent(n.order_id)});

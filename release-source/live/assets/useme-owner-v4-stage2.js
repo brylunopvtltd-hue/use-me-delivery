@@ -36,6 +36,12 @@ function markup(){
   <section id="v4Details" class="v4-details hidden" aria-label="Account staff permissions">
    <div class="v4-detail-title"><div><span class="v4-eyebrow">ACCOUNT ACCESS</span><h3 id="v4DetailName">Account</h3><p id="v4DetailEmail"></p></div><button type="button" class="v4-action v4-ghost" id="v4CloseDetails">Close ✕</button></div>
    <div id="v4DetailFacts" class="v4-facts"></div>
+   <section id="v4CustomerActivity" class="v4-customer-activity hidden" aria-label="Customer order activity">
+    <div class="v4-customer-activity-head"><div><h4>Customer Activity & Order History</h4><p>Owner-only summary from verified order records.</p></div></div>
+    <div id="v4CustomerStats" class="v4-customer-stats"></div>
+    <div id="v4CustomerOrders" class="v4-customer-orders"></div>
+    <p id="v4CustomerActivityStatus" class="v4-help" role="status" aria-live="polite"></p>
+   </section>
    <div class="v4-protected hidden" id="v4Protected">👑 Protected Platform Owner: Staff membership and delegated roles cannot be assigned to this account.</div>
    <div id="v4Editors" class="v4-editors hidden">
     <article class="v4-editor"><h4>Staff Membership</h4><p class="v4-help">Activate, suspend or revoke access. Access is checked live by the server.</p>
@@ -132,6 +138,40 @@ function resName(scope){
  if(scope.scope_kind==='product')return p.products.find(x=>x.id===scope.resource_id)?.name||scope.resource_id.slice(0,8);
  return scope.resource_id.slice(0,8);
 }
+async function loadCustomerActivity(userId){
+ const panel=ID('v4CustomerActivity'),stats=ID('v4CustomerStats'),ordersBox=ID('v4CustomerOrders'),note=ID('v4CustomerActivityStatus');
+ if(!panel||!stats||!ordersBox||!note)return;
+ panel.classList.remove('hidden');stats.replaceChildren(blank('Loading customer activity…'));ordersBox.replaceChildren();note.textContent='Checking Owner access and reading order history…';
+ try{
+  await ownerOnly();
+  const [ordersRes,paidRes,deliveredRes,cancelledRes]=await Promise.all([
+   db().from('orders').select('id,status,payment_status,service_type,created_at',{count:'exact'}).eq('customer_id',userId).order('created_at',{ascending:false}).limit(100),
+   db().from('orders').select('id',{count:'exact',head:true}).eq('customer_id',userId).eq('payment_status','paid'),
+   db().from('orders').select('id',{count:'exact',head:true}).eq('customer_id',userId).eq('status','delivered'),
+   db().from('orders').select('id',{count:'exact',head:true}).eq('customer_id',userId).eq('status','cancelled')
+  ]);
+  for(const r of [ordersRes,paidRes,deliveredRes,cancelledRes])if(r.error)throw Error(r.error.message);
+  if(!p.selected||p.selected.id!==userId)return;
+  const rows=ordersRes.data||[],total=ordersRes.count??rows.length;
+  stats.replaceChildren();
+  [['All orders',total],['Paid orders',paidRes.count??'—'],['Delivered',deliveredRes.count??'—'],['Cancelled',cancelledRes.count??'—']].forEach(([label,value])=>{
+   const card=el('article','v4-customer-stat');card.append(el('small','',label),el('strong','',value));stats.append(card);
+  });
+  ordersBox.replaceChildren();
+  if(!rows.length)ordersBox.append(blank('No customer orders have been recorded yet.'));
+  else rows.slice(0,8).forEach(o=>{
+   const row=el('article','v4-customer-order'),main=el('div','v4-customer-order-main');
+   main.append(el('strong','','Order '+String(o.id).slice(0,8)),el('small','',fmt(o.created_at)));
+   const tags=el('div','v4-customer-order-tags');tags.append(chip(String(o.service_type||'service').replace(/_/g,' ').toUpperCase()),chip(String(o.status||'unknown').replace(/_/g,' ')),chip(String(o.payment_status||'unpaid').replace(/_/g,' ')));
+   row.append(main,tags);ordersBox.append(row);
+  });
+  note.textContent=total>rows.length?'Showing the latest '+rows.length+' of '+total+' orders. Summary counts are exact.':'Showing all '+total+' recorded customer order(s).';
+ }catch(err){
+  if(!p.selected||p.selected.id!==userId)return;
+  stats.replaceChildren();ordersBox.replaceChildren(blank('Customer activity could not be loaded.'));
+  note.textContent='Customer activity unavailable: '+(err.message||String(err));
+ }
+}
 async function chooseAccount(a){
  p.selected=a;
  setTab('accounts');
@@ -148,10 +188,12 @@ async function chooseAccount(a){
   fact('Created',fmt(a.created_at)),
   fact('V4 staff status',a.staff_status||'none')
  );
- const protectedOwner=a.base_role==='owner';
+ const protectedOwner=a.base_role==='owner',isCustomer=a.base_role==='customer';
  ID('v4Protected').classList.toggle('hidden',!protectedOwner);
  ID('v4Editors').classList.toggle('hidden',protectedOwner);
+ ID('v4CustomerActivity')?.classList.toggle('hidden',!isCustomer);
  if(!protectedOwner)await loadMember(a.id);
+ if(isCustomer)await loadCustomerActivity(a.id);
  ID('v4Details').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 async function loadMember(userId){

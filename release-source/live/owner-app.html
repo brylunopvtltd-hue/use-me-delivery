@@ -1,0 +1,227 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1d31"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Private USE ME Owner Admin App"><link rel="manifest" href="/owner-manifest.webmanifest?v=2"><link rel="icon" href="/icon.svg" type="image/svg+xml"><title>USE ME Owner Workspace</title><link rel="stylesheet" href="/assets/useme-core-perf1.css?v=20261215-launch-final-v1"><link rel="stylesheet" href="/assets/useme-phase4.css?v=20261215-phase4-auth-guard-v1"><link rel="stylesheet" href="/assets/useme-owner-center.css?v=20261215-catalogue-pagination-v1"><link rel="stylesheet" href="/assets/useme-owner-v4-stage2.css?v=20261215-customer-crm-v1"><link rel="stylesheet" href="/assets/useme-promotions-v1.css?v=20261215-launch-final-v1"><link rel="stylesheet" href="/assets/useme-finance-workflows-v1.css?v=20261215-finance-overview-v1"><link rel="stylesheet" href="/assets/useme-super-admin-emerald-v1.css?v=20261215-emerald-v1"><link rel="stylesheet" href="/assets/useme-super-admin-live-data-v1.css?v=20261215-executive-v2"><link rel="stylesheet" href="/assets/useme-owner-reference-v2.css?v=20261215-owner-ref-v2"><link rel="stylesheet" href="/assets/useme-owner-workspace-v1.css?v=20261215-owner-app-v4"><link rel="stylesheet" href="/assets/useme-owner-pages-v1.css?v=20261215-owner-app-v4"><link rel="stylesheet" href="/assets/useme-reports-scoped-v1.css?v=1.0.0">
+<style>
+:root{color-scheme:light;--oa-ink:#142a40;--oa-muted:#718397;--oa-line:#e2eaf0;--oa-accent:#087f79}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#f3f6f9;color:var(--oa-ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}body{padding:0!important}
+.owner-app-topbar{height:66px;position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:14px;padding:0 22px;background:#0b1d31;color:#fff;box-shadow:0 5px 22px #071a2d25}
+.owner-app-brand{display:flex;align-items:center;gap:10px;min-width:215px}.owner-app-mark{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,#16b7a2,#087f79);font-weight:950;font-size:20px}.owner-app-brand strong{display:block;font-size:13px;letter-spacing:.12em}.owner-app-brand small{display:block;margin-top:3px;color:#9db5c7;font-size:8px;font-weight:900;letter-spacing:.18em}
+.owner-app-title{font-size:13px;font-weight:800;color:#dce8f1}.owner-app-spacer{flex:1}.owner-app-status{display:inline-flex;align-items:center;gap:7px;color:#b6d8d0;font-size:10px;font-weight:800}.owner-app-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#28c79a;box-shadow:0 0 0 4px #28c79a22}
+.owner-app-topbar button{border:1px solid #ffffff30;background:#ffffff10;color:#fff;border-radius:9px;padding:8px 12px;font-size:11px;font-weight:800;cursor:pointer}.owner-app-menu{display:none}
+#owner.page{display:block!important;max-width:none;width:100%;min-height:calc(100vh - 66px);margin:0;padding:18px 22px 34px;background:#f3f6f9}
+#owner .owner-auth-gate{max-width:620px;margin:45px auto 14px;padding:28px;border-radius:18px;background:#fff;border:1px solid var(--oa-line);text-align:center}
+#owner .owner-login-card{max-width:460px;margin:14px auto 40px;padding:24px;border:1px solid var(--oa-line);border-radius:18px;background:#fff;box-shadow:0 12px 38px #15314b10}
+.owner-login-brand{display:flex;align-items:center;gap:10px;margin-bottom:20px}.owner-login-mark{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#e2f5f1;color:#087f79;font-weight:950;font-size:21px}.owner-login-brand strong{display:block;font-size:11px;letter-spacing:.12em}.owner-login-brand small{display:block;margin-top:3px;color:#8494a3;font-size:8px;letter-spacing:.14em;font-weight:900}
+#owner .owner-login-card h2{margin:0 0 7px;font-size:21px;color:#173550}#owner .owner-login-card>p{color:#728397;font-size:12px;line-height:1.6}
+#owner .owner-login-card label{display:flex;flex-direction:column;gap:6px;margin:13px 0;color:#405b72;font-size:11px;font-weight:800}
+#owner .owner-login-card input{width:100%;min-height:43px;padding:10px 12px;border:1px solid #dce5ec;border-radius:10px;background:#fbfcfd;color:#173550;font:inherit}
+#owner .owner-login-card button{min-height:42px;padding:9px 14px;border:1px solid #087f79;border-radius:10px;background:#087f79;color:#fff;font-size:11px;font-weight:850;cursor:pointer}
+#owner .owner-login-card .owner-login-link{margin-left:8px;border-color:transparent;background:transparent;color:#087f79}
+#owner #authStatus,#owner #resetRequestStatus,#owner #recoveryStatus{font-size:11px;color:#718397}
+#owner #ownerControlPanel{margin-top:0}
+#owner .owner-console-top{margin:0 0 12px;padding:5px 0 13px}
+#owner .owner-tab-strip{top:82px}
+#owner .owner-tab-panel{min-height:60vh}
+#owner .owner-page-crumb span:first-child{display:none}
+#owner .owner-page-crumb strong{font-size:13px}
+#owner .owner-page-home{display:none}
+#owner .owner-module-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:680px){
+ .owner-app-topbar{height:58px;padding:0 12px;gap:10px}.owner-app-brand{min-width:0}.owner-app-brand strong{font-size:11px}.owner-app-title{display:none}.owner-app-menu{display:inline-flex!important;align-items:center;justify-content:center;width:36px;height:36px;padding:0!important;font-size:18px!important}
+ .owner-app-status{font-size:9px}.owner-app-topbar button{padding:7px 9px;font-size:10px}
+ #owner.page{padding:12px 10px 26px;min-height:calc(100vh - 58px)}
+ #owner #ownerControlPanel{display:flex;flex-direction:column;gap:10px;margin-top:0}
+ #owner .owner-tab-strip{position:fixed;top:68px;left:10px;bottom:10px;z-index:80;width:min(285px,calc(100vw - 40px));max-height:none;display:flex;flex-direction:column;align-items:stretch;overflow-y:auto;overflow-x:hidden;padding:12px;border-radius:16px;background:#fff;box-shadow:0 20px 55px #061a2c40;transform:translateX(calc(-100% - 20px));transition:transform .2s ease}
+ #owner.owner-mobile-nav-open .owner-tab-strip{transform:translateX(0)}
+ #owner .owner-tab-strip:before{display:block}
+ #owner .owner-nav-brand{display:flex}
+ #owner .owner-nav-label{display:block}
+ #owner .owner-tab-strip button{width:100%;min-width:0;min-height:42px;justify-content:flex-start;font-size:11px}
+ #owner .owner-tab-panel{width:100%;padding:5px 0 20px}
+ #owner .owner-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:370px){#owner.page{padding-left:7px;padding-right:7px}.owner-app-brand small{font-size:7px}}
+</style></head><body>
+<header class="owner-app-topbar"><button class="owner-app-menu" id="ownerAppMenu" type="button" aria-label="Open dashboard navigation">☰</button><div class="owner-app-brand"><span class="owner-app-mark">U</span><span><strong>USE ME</strong><small>OWNER ADMIN APP</small></span></div><div class="owner-app-title">Platform Operations Workspace</div><div class="owner-app-spacer"></div><span class="owner-app-status">Secure workspace</span><button id="signoutButton" type="button" class="hidden" onclick="usemeSignOut()">Sign out</button></header>
+<section id="owner" class="page active" aria-label="USE ME private owner control centre">
+<div id="ownerAccessGate" class="owner-auth-gate">
+ <div class="owner-lock-icon">🔒</div><h3>Private Owner Area</h3>
+ <p>Checking Owner permissions. Only the verified USE ME platform owner can access these controls.</p>
+ <p class="owner-link">Sign in using the secure form below.</p>
+</div>
+<div id="ownerLoginCard" class="owner-login-card">
+ <div class="owner-login-brand"><span class="owner-login-mark">U</span><div><strong>USE ME OWNER</strong><small>SECURE ADMIN SIGN IN</small></div></div>
+ <h2>Sign in to Owner Workspace</h2><p>Use the verified Platform Owner account. Access is checked by Supabase before private data is shown.</p>
+ <div id="authForms">
+  <label>Email address<input id="loginEmail" type="email" autocomplete="username" placeholder="Owner email"></label>
+  <label>Password<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password"></label>
+  <button id="loginButton" type="button" onclick="usemeSignIn()">Sign in securely</button>
+  <button class="owner-login-link" type="button" onclick="usemeShowPasswordResetRequest()">Forgot password?</button>
+  <div id="usemePasswordResetRequest" class="hidden"><label>Email address<input id="resetRequestEmail" type="email" autocomplete="email"></label><button id="resetRequestButton" type="button" onclick="usemeRequestPasswordReset()">Send reset link</button><p id="resetRequestStatus" role="status"></p></div>
+ </div>
+ <div id="usemePasswordRecovery" class="hidden"><h3>Set a new password</h3><label>New password<input id="recoveryNewPassword" type="password" autocomplete="new-password"></label><label>Confirm password<input id="recoveryConfirmPassword" type="password" autocomplete="new-password"></label><button id="recoverySaveButton" type="button" onclick="usemeSaveNewPassword()">Update password</button><p id="recoveryStatus" role="status"></p></div>
+ <p id="authStatus" role="status" aria-live="polite">Sign in to continue.</p>
+</div>
+<div id="ownerControlPanel" class="hidden">
+ <div class="owner-console-top"><div><h2>Control Center</h2><p id="ownerGreeting">Verified owner access required</p></div><button type="button" class="owner-btn soft" onclick="usemeOwnerReload()">↻ Refresh this section</button></div>
+ <div id="usemeOwnerToast" role="status" aria-live="polite" class="owner-toast"></div>
+ <div class="owner-tab-strip" role="tablist" aria-label="Owner Control Sections">
+  <button data-owner-tab="overview" role="tab" aria-selected="true">📊 Overview</button>
+  <button data-owner-tab="orders" role="tab" aria-selected="false">📦 Orders</button>
+  <button data-owner-tab="shops" role="tab">🏪 Shops</button>
+  <button data-owner-tab="catalogue" role="tab">🛍️ Products</button>
+  <button data-owner-tab="users" role="tab">👥 Users & Permissions</button>
+  <button data-owner-tab="announcements" role="tab">📢 Announcements</button>
+  <button data-owner-tab="promotions" role="tab" aria-selected="false">🎟️ Ads & Offers</button><button data-owner-tab="finance" role="tab">💰 Finance V8</button><button data-owner-tab="b2b-v8" role="tab">🏭 B2B Requests</button><button data-owner-tab="delivery-v8" role="tab">🔐 Delivery OTP</button>
+  <button data-owner-tab="settings" role="tab">⚙️ Settings</button>
+  <button data-owner-tab="audit" role="tab">🛡️ Security & Audit</button><button data-owner-tab="reports" role="tab">📈 Reports & Analytics</button>
+ </div>
+ <section data-owner-content="overview" class="owner-tab-panel">
+  <div class="owner-section-head"><h2>Business Overview</h2><p>Owner-only data from USE ME Supabase, not demo metrics.</p></div>
+  <div id="ownerMetricGrid" class="owner-metric-grid"></div>
+  <p id="ownerOverviewMeta" class="owner-muted"></p>
+  
+ </section>
+ <section data-owner-content="orders" class="owner-tab-panel hidden" aria-label="Private Owner Order Command Center"><div class="v4-owner-orders-head"><h2>📦 Owner Order Command Center</h2><p>All customer orders, purchased products, shop pickup details, private delivery instructions, final quotes and delivery status — accessible only to the verified USE ME Owner.</p></div><div id="v4OwnerOrderStats" class="v4-owner-order-stats" aria-label="Owner order statistics"></div><div class="v4-owner-order-toolbar"><input id="v4OwnerOrderSearch" type="search" placeholder="Search Order ID, customer, phone or shop" aria-label="Search Owner orders" autocomplete="off"><select id="v4OwnerOrderFilter" aria-label="Filter Owner orders"><option value="all">All orders</option><option value="pending">Pending review</option><option value="accepted">Accepted</option><option value="preparing">Purchasing</option><option value="ready">Ready to deliver</option><option value="out_for_delivery">Out for delivery</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select><button id="v4OwnerOrderRefresh" type="button" onclick="loadManagedOrders()">↻ Refresh Orders</button></div><p class="v4-owner-order-help">New orders appear in Pending Review. Confirm product availability and the final quote before acceptance. Customer payments are not collected automatically.</p><div id="v4OwnerOrdersList" class="v4-owner-orders-list" role="region" aria-label="Customer orders for platform Owner"><p>Loading Owner orders…</p></div></section>
+ <section data-owner-content="shops" class="owner-tab-panel hidden">
+  <div class="owner-section-head"><h2>Shop Partner Administration</h2><p>Approve, suspend, review locations and control listing visibility. Only Owner may approve shops.</p></div>
+  <div class="owner-toolbar"><label for="ownerShopFilter">Shop status</label><select id="ownerShopFilter"><option value="all">All shops</option><option value="pending">Awaiting approval</option><option value="approved">Approved</option><option value="suspended">Suspended</option></select></div>
+  <div id="ownerShopsList"></div>
+ </section>
+ <section data-owner-content="catalogue" class="owner-tab-panel hidden">
+  <div class="owner-section-head"><h2>All Marketplace Products</h2><p>Search merchant listings, review publication and correct stock and price. Shops still upload their own products.</p></div>
+  <div class="owner-toolbar"><label for="ownerProductFilter">Find products</label><input id="ownerProductFilter" type="search" placeholder="Search product, category or shop"></div>
+  <div id="ownerCatalogList"></div>
+  <div class="owner-catalogue-pager"><button id="ownerCatalogPrev" class="btn soft" type="button" disabled>← Previous</button><span id="ownerCatalogPageInfo" role="status" aria-live="polite">0–0 of 0 products</span><button id="ownerCatalogNext" class="btn soft" type="button" disabled>Next →</button></div>
+ </section>
+ <section data-owner-content="users" class="owner-tab-panel hidden"><div class="owner-section-head"><h2>Users & Staff · V4</h2><p>Private Owner-controlled directory, role assignments, scoped permissions, expiry and audit.</p></div><div id="v4UsersRoot" class="v4-pane" aria-label="USE ME Owner Staff Access"></div><details id="v4LegacyStaffControls" class="v4-legacy"><summary>Legacy Staff Permissions (original controls)</summary><p>Existing announcement and catalogue review toggles are independent of the new V4 roles. Review access carefully.</p>
+  <div class="owner-section-head"><h2>Users & Scoped Permissions</h2><p>You are the only full platform Owner. Grant content-related permissions without giving access to orders, customer locations or finances.</p></div>
+  <div class="owner-permission-summary">
+   <div><strong>👑 USE ME Owner</strong><span>All orders, customers, shops, final quotes, website settings, reports and staff grants</span></div>
+   <div><strong>🏪 Shop Partners</strong><span>Their own products, stock and shop pickup details only</span></div>
+   <div><strong>📝 Limited Staff</strong><span>Announcement publishing and/or product review only, if you explicitly grant it</span></div>
+   <div><strong>🛍️ Customers</strong><span>Their own orders and delivery GPS only</span></div>
+  </div>
+  <div class="owner-toolbar"><label for="ownerUserSearch">Search accounts</label><input id="ownerUserSearch" type="search" placeholder="Name, phone, account ID or role"></div>
+  <div id="ownerUsersList"></div>
+ </details></section>
+ 
+<section data-owner-content="promotions" class="owner-tab-panel hidden" aria-label="USE ME promotions and advertising studio">
+<div id="usemeCampaignManager">
+ <div class="useme-promotions-owner-intro"><h2>🎟️ Ads, Offers & Banner Studio</h2>
+ <p>Create real homepage slides, sponsored ads, countdown deals, vouchers, category collections and one-time promotional pop-ups. Only the verified USE ME Owner can publish these campaigns.</p></div>
+ <div class="useme-admin-stats"><strong id="usemeCampaignStats">Checking campaigns...</strong><button id="usemeCampaignRefresh" type="button">↻ Refresh campaigns</button></div>
+ <form id="usemeCampaignForm" autocomplete="off">
+ <h3>Create or edit a promotion</h3>
+ <div class="useme-campaign-form-grid">
+  <label>Campaign type<select id="usemeCampaignKind" required><option value="banner">Auto-slide banner</option><option value="ad">Sponsored advertisement</option><option value="ticker">Scrolling announcements</option><option value="flash">Flash countdown product</option><option value="coupon">Collectable coupon</option><option value="collection">Offer / category collection</option><option value="popup">One-time pop-up</option></select></label>
+  <label>Title<input id="usemeCampaignTitle" maxlength="110" required placeholder="e.g. Beauty Week · USE ME"></label>
+  <label class="useme-full">Short description<textarea id="usemeCampaignSubtitle" maxlength="260" rows="2" placeholder="Accurate offer terms — no unapproved discounts"></textarea></label>
+  <label>Small badge<input id="usemeCampaignBadge" maxlength="45" placeholder="NEW · LIMITED TIME"></label>
+  <label>Button label<input id="usemeCampaignCTA" maxlength="45" value="Explore now" required></label>
+  <label id="usemeCampaignSponsorFields" hidden>Advertiser / sponsor name<input id="usemeCampaignSponsor" maxlength="90" placeholder="Paid promotion must disclose sponsor"></label>
+  <label>Target page<input id="usemeCampaignLink" maxlength="160" value="/shop" required placeholder="/shop?category=Beauty"></label>
+  <label id="usemeCampaignProductLabel" hidden>Associated published product<select id="usemeCampaignProduct"><option value="">No linked product</option></select></label>
+  <label class="useme-full">Banner photo (optional, JPG / PNG / WebP, max 5MB)<input id="usemeCampaignFile" type="file" accept="image/jpeg,image/png,image/webp"><small>Upload your original artwork; existing artwork is kept unless replaced.</small></label>
+  <div class="useme-full useme-campaign-special-fields" id="usemeCampaignCouponFields" hidden>
+    <div class="useme-campaign-form-grid">
+      <label>Voucher code<input id="usemeCampaignCode" maxlength="24" placeholder="USEME200" autocapitalize="characters"></label>
+      <label>Discount type<select id="usemeCampaignDiscountType"><option value="fixed">Fixed LKR amount</option><option value="percent">Percentage</option><option value="delivery">Delivery saving (owner-confirmed)</option></select></label>
+      <label>Discount value<input id="usemeCampaignDiscount" type="number" min="0" max="100000" step="0.01"></label>
+      <label>Minimum order value (LKR)<input id="usemeCampaignMinOrder" type="number" min="0" value="0"></label>
+      <label>Maximum claims (optional)<input id="usemeCampaignMaxClaims" type="number" min="1" max="1000000"></label>
+    </div>
+    <p class="useme-owner-disclaimer">Voucher claims are stored securely. Actual discounts require confirmation by USE ME Owner before payment; checkout totals are not automatically reduced.</p>
+  </div>
+  <label>Start date / time<input id="usemeCampaignStart" type="datetime-local"></label>
+  <label>End date / time<input id="usemeCampaignEnd" type="datetime-local"></label>
+  <label>Display priority (0 first)<input id="usemeCampaignPriority" type="number" min="0" max="1000" value="50"></label>
+ </div>
+ <div class="useme-campaign-checks" role="group" aria-label="Placement and animation">
+   <label><input type="checkbox" name="usemeCampaignSlot" value="home" checked> Homepage</label>
+   <label><input type="checkbox" name="usemeCampaignSlot" value="shop" checked> Shop</label>
+   <label><input type="checkbox" name="usemeCampaignSlot" value="offers"> Offers</label>
+   <label><input id="usemeCampaignActive" type="checkbox" checked> Publish / Active</label>
+   <label><input id="usemeCampaignAnimate" type="checkbox" checked> Auto-slide / Animation</label>
+ </div>
+ <div id="usemeCampaignPreview" aria-label="Promotion preview"></div>
+ <div class="useme-campaign-form-actions"><button id="usemeCampaignSave" type="submit">Publish / Save Campaign</button><button id="usemeCampaignCancel" type="button" hidden>Cancel editing</button></div>
+ </form>
+ <p id="usemeCampaignStatus" role="status" aria-live="polite"></p>
+ <h3>📢 Your campaigns</h3><div id="usemeCampaignList" aria-label="Campaign list"></div>
+ <p class="useme-owner-disclaimer">Only campaigns with Active status and a valid start/end window display to customers. Sponsored content is labeled. Real product prices and existing order workflows are not changed by promotional banners.</p>
+</div>
+</section><section data-owner-content="announcements" class="owner-tab-panel hidden">
+  <div class="owner-section-head"><h2>Website Announcements</h2><p>Create news, delivery updates, shop promotions, or important notices. Published notices appear on public service pages, not on the approved Homepage design.</p></div>
+  <div class="owner-form-panel"><h3>Write an announcement</h3>
+   <input type="hidden" id="ownerAnnouncementId">
+   <label>Title<input id="ownerAnnouncementTitle" maxlength="120" placeholder="e.g. Weekend Delivery Update"></label>
+   <label>Message<textarea id="ownerAnnouncementBody" maxlength="1200" rows="4" placeholder="Details customers should know"></textarea></label>
+   <label class="owner-checkbox"><input type="checkbox" id="ownerAnnouncementActive"> Publish on public pages</label>
+   <div class="owner-actions"><button type="button" class="owner-btn primary" onclick="usemeOwnerSaveAnnouncement()">Save Announcement</button><button type="button" class="owner-btn soft" onclick="usemeOwnerResetAnnouncement()">Clear Form</button></div>
+  </div><div id="ownerAnnouncementsList"></div>
+ </section>
+ 
+<section data-owner-content="finance" class="owner-tab-panel hidden">
+<div class="v8-panel">
+ <div class="v8-section-header"><h2>💰 Private Business Finance V8</h2><button id="v8OwnerFinanceRefresh" type="button" class="v8-soft">↻ Refresh</button></div>
+ <div class="v8-finance-stats" id="v8FinanceStats"></div><p id="v8FinanceNote" class="v8-note"></p>
+ <div class="v8-grid-2">
+  <form id="v8ReceiptForm" class="v8-form"><h3>Record Actually Received Cash</h3>
+    <label>Received LKR<input id="v8ReceiptAmount" type="number" step="0.01" min="0.01" required></label>
+    <label>Payment method<select id="v8ReceiptMethod"><option value="cash">Cash</option><option value="bank">Bank</option><option value="other">Other</option></select></label>
+    <label>Order UUID (optional)<input id="v8ReceiptOrder" placeholder="Full UUID or leave blank"></label>
+    <label>Private memo<input id="v8ReceiptNote" maxlength="350" placeholder="Actual receipt only"></label>
+    <button class="v8-btn" type="submit">Save Cash Received</button>
+  </form>
+  <form id="v8ExpenseForm" class="v8-form"><h3>Record Actual Expense</h3>
+    <label>Expense LKR<input id="v8ExpenseAmount" type="number" step="0.01" min="0.01" required></label>
+    <label>Cost category<select id="v8ExpenseKind"><option value="purchase">Product purchase</option><option value="fuel">Fuel</option><option value="packaging">Packaging</option><option value="labour">Labour</option><option value="maintenance">Maintenance</option><option value="other">Other</option></select></label>
+    <label>Order UUID (optional)<input id="v8ExpenseOrder" placeholder="Full UUID or leave blank"></label>
+    <label>Private memo<input id="v8ExpenseNote" maxlength="350"></label>
+    <button class="v8-btn" type="submit">Save Expense</button>
+  </form>
+ </div>
+ <p id="v8FinanceSaveStatus" class="v8-finance-save" role="status"></p><h3>Recent Recorded Transactions</h3><div id="v8FinanceHistory"></div>
+</div>
+<div class="v8-panel"><h3>🪙 Loyalty Controls</h3><p class="v8-note">Control future Coin earning and referral bonuses. Existing earned balances are not erased when switches are disabled.</p>
+ <form id="v8RewardSettingsForm" class="v8-form"><div class="v8-reward-settings">
+ <label><input id="v8RewardOn" type="checkbox"> Earn coins on qualifying deliveries</label>
+ <label><input id="v8ReferralOn" type="checkbox"> Enable referral bonuses</label></div><button type="submit" class="v8-primary">Save Reward Settings</button></form>
+ <p id="v8RewardSettingsStatus" role="status"></p>
+</div>
+</section><section data-owner-content="b2b-v8" class="owner-tab-panel hidden"><div class="v8-panel"><div class="v8-section-header"><h2>🏭 Real B2B Requests — Owner Only</h2><button id="v8OwnerB2BRefresh" type="button" class="v8-soft">Refresh</button></div><p class="v8-note">Review requests, prepare private quotes, change status, and notify the requesting customer. Shop partners cannot access these records.</p><p id="v8OwnerB2BStatus" role="status"></p><div id="v8OwnerB2BList"></div></div></section><section data-owner-content="delivery-v8" class="owner-tab-panel hidden"><div class="v8-panel"><div class="v8-section-header"><h2>🔐 Customer Delivery Verification</h2><button id="v8OwnerDeliveryRefresh" type="button" class="v8-soft">Refresh orders</button></div><p class="v8-note">Customer issues a one-hour six-digit code during an active order. Verify directly with the customer at drop-off. Five incorrect attempts require a newly issued code. Verification does not automatically mark an order delivered.</p><form id="v8OwnerVerifyPin" class="v8-form"><label>Active accepted order<select id="v8OwnerDeliveryOrder"><option>Select order</option></select></label><label>Customer's code<input id="v8OwnerPinInput" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="Six digits"></label><button class="v8-btn" type="submit">Verify Delivery PIN</button></form><p id="v8OwnerDeliveryMsg" role="status"></p></div></section><section data-owner-content="settings" class="owner-tab-panel hidden">
+  <div class="owner-section-head"><h2>Pricing & Platform Settings</h2><p>These settings are stored in Supabase. New customer orders use the Server-side rates, not browser-only estimates.</p></div>
+  <div class="owner-form-panel">
+   <h3>Delivery Price Control <small>(Sri Lankan rupees)</small></h3>
+   <div class="owner-settings-grid">
+    <label>Minimum delivery fee (LKR)<input id="ownerSettingMinimum" type="number" min="250" max="10000" step="1"></label>
+    <label>Reference round-trip distance (km)<input id="ownerSettingReferenceKm" type="number" min="1" max="500" step=".1"></label>
+    <label>Fee for reference round trip (LKR)<input id="ownerSettingBaseFee" type="number" min="250" max="100000" step="1"></label>
+    <label>Owner WhatsApp number (international format)<input id="ownerSettingWhatsApp" type="tel" maxlength="15" placeholder="94752351751"></label>
+   </div>
+   <h3>New Orders — Service Availability</h3>
+   <label class="owner-switch"><input type="checkbox" id="ownerSettingMarketplace"><span><b>Accept Marketplace Orders</b><small>Disable new shop product checkout; existing Orders remain visible.</small></span></label>
+   <label class="owner-switch"><input type="checkbox" id="ownerSettingServices"><span><b>Accept Service & Parcel Orders</b><small>Disable new service requests; existing Orders are unaffected.</small></span></label>
+   <label>Public support note<textarea id="ownerSettingSupport" maxlength="250" rows="2" placeholder="Customer-facing order guidance"></textarea></label>
+   <div class="owner-form-panel" style="margin-top:16px"><h3>Customer Payment &amp; Bank Details</h3><p class="owner-muted">Only you can change these details. Customers can view them at checkout after you enable bank transfer.</p><div class="owner-settings-grid"><label>Bank name<input id="ownerPayBankName" maxlength="100"></label><label>Account holder name<input id="ownerPayAccountName" maxlength="120"></label><label>Account number<input id="ownerPayAccountNumber" maxlength="40" inputmode="numeric"></label><label>Branch<input id="ownerPayBranch" maxlength="120"></label><label>Merchant QR image URL<input id="ownerPayQrUrl" maxlength="1000" placeholder="https://..."></label></div><label class="owner-switch"><input type="checkbox" id="ownerPayBankEnabled"><span><b>Enable bank transfer</b><small>Customer submits transfer reference; you verify it.</small></span></label><label class="owner-switch"><input type="checkbox" id="ownerPayCodEnabled"><span><b>Enable Cash on Delivery</b></span></label><label>Customer payment instructions<textarea id="ownerPayInstructions" maxlength="500" rows="3"></textarea></label><p id="ownerPayUpdated" class="owner-muted" role="status"></p><button type="button" class="owner-btn primary" onclick="usemeOwnerSavePaymentSettings()">Save Bank &amp; Payment Settings</button></div>
+   <p id="ownerSettingUpdated" class="owner-muted">Not loaded yet.</p>
+   <div class="owner-setting-warning">Changes only affect new requests. Confirmed customer orders are not repriced. Automatic WhatsApp messages will still require Meta Cloud API credentials.</div>
+   <button type="button" class="owner-btn primary" onclick="usemeOwnerSaveSettings()">Save Platform Settings</button>
+  </div>
+ 
+ </section>
+ <section data-owner-content="audit" class="owner-tab-panel hidden">
+  <div class="owner-section-head"><h2>Security, Audit & Accountability</h2><p>Private history for Owner Settings, Shop Approval, Product Reviews, limited staff grants and order status changes.</p></div>
+  <div class="owner-security-grid">
+   <article><h3>🔒 Owner-only Operations</h3><p>Shop approvals, customer orders, final delivery quotes, platform fee controls and customer GPS stay restricted to Owner.</p><span class="owner-security-ok">Protected by Supabase RLS + server functions</span></article>
+   <article><h3>👥 Staff Delegation</h3><p>Staff can only create announcements or review product visibility after your explicit permission. Staff cannot manage orders.</p><span class="owner-security-ok">Two separate capability grants</span></article>
+   <article><h3>💬 WhatsApp Business API</h3><p>Your WhatsApp number is saved, but automatic notifications are not connected. Prefilled manual links remain available.</p><span class="owner-security-pending">Setup required before automatic sending</span></article>
+   <article><h3>🛡️ Login & Data Protection</h3><p>Leaked-password protection and per-function security review remain separate Supabase Auth administration tasks.</p><span class="owner-security-pending">Security checklist required</span></article>
+  </div>
+  <div id="ownerAuditList"></div>
+ </section>
+<section data-owner-content="reports" class="owner-tab-panel hidden"><div class="owner-section-head"><h2>📈 Reports & Analytics</h2><p>Actual USE ME records from Supabase. No demo values, forecasts or fabricated growth rates.</p></div><div class="um-report-toolbar"><label>Report period <select id="umReportPeriod"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 3 months</option><option value="365">Last 1 year</option></select></label><div class="um-report-actions"><button id="umReportRefresh" type="button">↻ Refresh</button><button id="umReportExport" type="button" class="primary">Download Orders CSV</button></div></div><div id="umReportKpis" class="um-report-grid"><p class="um-report-note">Waiting for verified Owner access…</p></div><div class="um-report-columns"><section class="um-report-panel"><h3>Last 7 days · order activity</h3><div id="umReportBars" class="um-report-bars"></div></section><section class="um-report-panel"><h3>Order status breakdown</h3><div id="umReportStatusBreakdown" class="um-report-list"></div></section></div><div class="um-report-columns"><section class="um-report-panel"><h3>Product categories</h3><div id="umReportCategories" class="um-report-list"></div></section><section class="um-report-panel"><h3>Recent orders</h3><div style="overflow-x:auto"><table class="um-report-table"><thead><tr><th>Order</th><th>Date</th><th>Service</th><th>Status</th><th>Payment</th></tr></thead><tbody id="umReportRecent"></tbody></table></div></section></div><p id="umReportStatus" class="um-report-note" role="status" aria-live="polite">Reports load only after verified Owner access.</p><p class="um-report-note">Financial note: paid order value is not USE ME net profit. Profit requires verified cost, commission, refund and expense reconciliation. Profile counts reflect public.profiles only.</p></section></div></section>
+<div id="ownerMobileOverlay" hidden style="position:fixed;inset:58px 0 0;z-index:70;background:#071a2d55"></div>
+<script  src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script defer src="/assets/useme-core-perf1.js?v=20261215-auth-fix-v1"></script><script defer src="/assets/useme-phase4.js?v=20261215-phase4-auth-guard-v1"></script><script defer src="/assets/useme-owner-center.js?v=20261215-catalogue-pagination-v2"></script><script defer src="/assets/useme-owner-v4-stage2.js?v=20261215-customer-crm-v1"></script><script defer src="/assets/useme-promotions-v1.js?v=20261215-launch-final-v1"></script><script defer src="/assets/useme-v8-new-features.js?v=20261215-launch-final-v1"></script><script defer src="/assets/useme-v9-maps.js?v=20261215-launch-final-v1"></script><script defer src="/assets/useme-v9-auto-dispatch.js?v=20261215-launch-final-v1"></script><script defer src="/assets/useme-v9-commerce-support.js?v=20261215-launch-final-v1"></script><script defer src="/assets/useme-v9-road-fee.js?v=20261215-launch-final-v1"></script><script defer src="/assets/useme-v9-unified-location.js?v=20261215-launch-final-v1"></script><script defer src="/assets/useme-finance-workflows-v1.js?v=20261215-finance-overview-v1"></script><script defer src="/assets/useme-super-admin-live-data-v1.js?v=20261215-realtime-v2"></script><script defer src="/assets/useme-reference-complete-v1.js?v=20261215-report-accuracy-v3"></script><script defer src="/assets/useme-owner-pages-v1.js?v=20261215-owner-app-v4"></script>
+<script>
+(function(){const root=document.getElementById('owner');const menu=document.getElementById('ownerAppMenu');const overlay=document.getElementById('ownerMobileOverlay');function close(){root?.classList.remove('owner-mobile-nav-open');if(overlay)overlay.hidden=true}menu?.addEventListener('click',()=>{root?.classList.toggle('owner-mobile-nav-open');if(overlay)overlay.hidden=!root.classList.contains('owner-mobile-nav-open')});overlay?.addEventListener('click',close);document.addEventListener('click',e=>{if(e.target.closest('[data-owner-tab],[data-owner-open]'))close()});document.addEventListener('DOMContentLoaded',()=>{const db=typeof usemeDb!=='undefined'?usemeDb:null;if(!db?.auth)return;const syncLoginCard=session=>{const card=document.getElementById('ownerLoginCard');if(card)card.hidden=!!session?.user};db.auth.onAuthStateChange((_event,session)=>{syncLoginCard(session);setTimeout(()=>window.usemeOwnerOpen?.(),0)});db.auth.getSession().then(({data,error})=>{if(error){console.error('Owner session check failed',error);return}syncLoginCard(data?.session);window.usemeOwnerOpen?.()}).catch(error=>console.error('Owner session check failed',error))})})();
+</script></body></html>

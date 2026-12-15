@@ -5,14 +5,83 @@
  const fmt=v=>'LKR '+Number(v||0).toLocaleString('en-LK',{maximumFractionDigits:2});
  const money=o=>Number(o.final_items_subtotal_lkr??o.items_subtotal_lkr??0)+Number(o.final_delivery_fee_lkr??o.delivery_fee_lkr??0);
  const status=(box,msg,bad=false)=>{box.textContent=msg;box.classList.toggle('error',!!bad)};
- const userRole=async()=>{const c=db();if(!c)return 'guest';const r=await c.rpc('my_useme_role');if(r.error)throw r.error;return r.data||'guest'};
+ const userRole=async()=>{const c=db();if(!c)return 'guest';const auth=await c.auth.getUser();if(auth.error||!auth.data?.user)return 'guest';const r=await c.rpc('my_useme_role');if(r.error)throw r.error;return r.data||'guest'};
  async function ownerFinance(){
   const c=db(),root=document.querySelector('[data-owner-content="finance"]');
   if(!c||!root)return;try{if(await userRole()!=='owner')return}catch(_roleError){return}
+  const localYmd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  async function loadFinanceOverview(){
+   const grid=document.getElementById('usemeFinanceMetrics'),note=document.getElementById('usemeFinanceOverviewStatus');
+   const from=document.getElementById('usemeFinanceFrom'),to=document.getElementById('usemeFinanceTo');
+   if(!grid||!note||!from||!to)return;
+   if(!from.value||!to.value||from.value>to.value){status(note,'Choose a valid date range.',true);return}
+   const startDate=new Date(from.value+'T00:00:00'),endDate=new Date(to.value+'T23:59:59.999');
+   const startIso=startDate.toISOString(),endIso=endDate.toISOString();
+   grid.replaceChildren(el('p','useme-money-note','Loading verified finance records…'));status(note,'Reading payment-verified orders and actual payout records…');
+   try{
+    const [ordersRes,settlementsRes,refundsRes,missingVerifiedRes,itemsRes]=await Promise.all([
+     c.from('orders').select('id,status,final_items_subtotal_lkr,final_delivery_fee_lkr,items_subtotal_lkr,delivery_fee_lkr,payment_verified_at',{count:'exact'}).eq('payment_status','paid').gte('payment_verified_at',startIso).lte('payment_verified_at',endIso).order('payment_verified_at',{ascending:false}).limit(5000),
+     c.from('useme_seller_settlements').select('payable_lkr,paid_at',{count:'exact'}).eq('status','paid').gte('paid_at',startIso).lte('paid_at',endIso).limit(5000),
+     c.from('useme_refund_requests').select('decision_amount_lkr,refund_paid_at',{count:'exact'}).not('refund_paid_at','is',null).gte('refund_paid_at',startIso).lte('refund_paid_at',endIso).limit(5000),
+     c.from('orders').select('id',{count:'exact',head:true}).eq('payment_status','paid').is('payment_verified_at',null),
+     c.from('order_items').select('order_id,source_snapshot,commission_amount_snapshot_lkr,seller_payable_snapshot_lkr',{count:'exact'}).limit(10000)
+    ]);
+    if(ordersRes.error)throw ordersRes.error;
+    const orders=ordersRes.data||[],paidCount=ordersRes.count??orders.length,ordersLimited=paidCount>orders.length;
+    const ids=new Set(orders.map(o=>o.id)),deliveredIds=new Set(orders.filter(o=>o.status==='delivered').map(o=>o.id));
+    const items=itemsRes.error?[]:(itemsRes.data||[]);
+    const partnerItems=items.filter(x=>ids.has(x.order_id)&&deliveredIds.has(x.order_id)&&x.source_snapshot==='partner');
+    const itemsLimited=!itemsRes.error&&(itemsRes.count??items.length)>items.length;
+    const missingSnapshots=partnerItems.filter(x=>x.commission_amount_snapshot_lkr==null||x.seller_payable_snapshot_lkr==null).length;
+    const gross=orders.reduce((sum,o)=>sum+money(o),0);
+    const delivery=orders.reduce((sum,o)=>sum+Number(o.final_delivery_fee_lkr??o.delivery_fee_lkr??0),0);
+    const commission=partnerItems.reduce((sum,x)=>sum+Number(x.commission_amount_snapshot_lkr||0),0);
+    const sellerPayable=partnerItems.reduce((sum,x)=>sum+Number(x.seller_payable_snapshot_lkr||0),0);
+    const settlements=settlementsRes.data||[],refunds=refundsRes.data||[];
+    const settlementTotal=settlements.reduce((sum,x)=>sum+Number(x.payable_lkr||0),0);
+    const refundTotal=refunds.reduce((sum,x)=>sum+Number(x.decision_amount_lkr||0),0);
+    const incompleteOrders=ordersLimited,commissionUnavailable=!!itemsRes.error||itemsLimited||missingSnapshots>0;
+    const payoutUnavailable=!!settlementsRes.error||(settlementsRes.count??settlements.length)>settlements.length;
+    const refundUnavailable=!!refundsRes.error||(refundsRes.count??refunds.length)>refunds.length;
+    const metrics=[
+     ['Verified paid orders',paidCount,'Payment verified in the selected period'],
+     ['Gross amount collected',incompleteOrders?'Incomplete':fmt(gross),'Items + delivery fee · not net revenue'],
+     ['Delivery fees collected',incompleteOrders?'Incomplete':fmt(delivery),'Paid orders only'],
+     ['Partner commission',commissionUnavailable?'Unavailable':fmt(commission),commissionUnavailable?(itemsRes.error?'Order items could not be read':missingSnapshots+' missing snapshot(s) or result limit reached'):'Delivered partner items · saved commission snapshots'],
+     ['Partner seller payable',commissionUnavailable?'Unavailable':fmt(sellerPayable),'Delivered partner items · before payout'],
+     ['Seller payouts actually paid',payoutUnavailable?'Unavailable':fmt(settlementTotal),'Settlement records marked paid'],
+     ['Refunds actually paid',refundUnavailable?'Unavailable':fmt(refundTotal),'Refund records with a recorded payout date'],
+     ['Business expenses','Not tracked','No verified expense ledger exists yet'],
+     ['Net profit / loss','Not available','Requires expense records and cost reconciliation']
+    ];
+    grid.replaceChildren();
+    metrics.forEach(([label,value,sub])=>{const card=el('article','useme-finance-metric');card.append(el('small','',label),el('strong','',value),el('span','',sub));grid.append(card)});
+    const warnings=[];
+    if(missingVerifiedRes.error)warnings.push('Could not check for paid orders missing verification timestamps.');
+    else if(Number(missingVerifiedRes.count||0)>0)warnings.push(missingVerifiedRes.count+' paid order(s) have no payment verification timestamp and are excluded from this date range.');
+    if(incompleteOrders)warnings.push('Paid order totals exceed the 5,000-row detail limit; monetary totals are withheld to avoid showing partial figures.');
+    if(commissionUnavailable)warnings.push('Partner commission totals are withheld because snapshots are incomplete or unavailable.');
+    if(payoutUnavailable)warnings.push('Seller payout query was incomplete or unavailable.');
+    if(refundUnavailable)warnings.push('Refund payout query was incomplete or unavailable.');
+    status(note,'Updated '+new Date().toLocaleString('en-LK')+' · '+(warnings.length?warnings.join(' '):'All displayed amounts are based on recorded payment and payout rows. Net profit is intentionally not estimated.'));
+   }catch(err){grid.replaceChildren(el('p','useme-money-status error','Finance summary unavailable: '+(err.message||String(err))));status(note,'Could not verify finance records. Retry after checking Owner access.',true)}
+  }
   let panel=document.getElementById('usemeOwnerMoneyWorkflow');
   if(!panel){
    panel=el('section','useme-money-workflow');panel.id='usemeOwnerMoneyWorkflow';
    const head=el('div','useme-money-head');head.append(el('h2','','Payment, Refunds & Seller Settlements'),el('p','','Record actual cash collection, review refund requests and prepare seller payouts from verified order snapshots.'));
+   const overview=el('section','useme-finance-overview');
+   const overviewHead=el('div','useme-finance-overview-head');overviewHead.append(el('strong','','Verified Finance Overview'),el('p','','Recorded collections, commission snapshots, actual payouts and refunds. No estimated profit.'));
+   const filters=el('div','useme-finance-filters');
+   const from=el('input');from.type='date';from.id='usemeFinanceFrom';from.setAttribute('aria-label','Finance period start');
+   const to=el('input');to.type='date';to.id='usemeFinanceTo';to.setAttribute('aria-label','Finance period end');
+   const refresh=el('button','btn soft','↻ Refresh summary');refresh.type='button';refresh.addEventListener('click',loadFinanceOverview);
+   const financeToday=new Date();to.value=localYmd(financeToday);from.value=localYmd(new Date(financeToday.getFullYear(),financeToday.getMonth(),1));
+   filters.append(el('label','','From'),from,el('label','','To'),to,refresh);
+   const metrics=el('div','useme-finance-metrics');metrics.id='usemeFinanceMetrics';
+   const overviewStatus=el('p','useme-money-status','');overviewStatus.id='usemeFinanceOverviewStatus';overviewStatus.setAttribute('role','status');overviewStatus.setAttribute('aria-live','polite');
+   from.addEventListener('change',loadFinanceOverview);to.addEventListener('change',loadFinanceOverview);
+   overview.append(overviewHead,filters,metrics,overviewStatus);
    const bank=el('div','useme-money-card');bank.append(el('h3','','Bank Transfers — awaiting verification'),el('p','useme-money-note','Open the uploaded receipt and compare the transfer with your actual bank account before approving.'),el('div','',''));bank.lastChild.id='usemeBankTransferReviewList';
    const cod=el('div','useme-money-card');cod.append(el('h3','','Cash on Delivery — awaiting collection'),el('p','useme-money-note','Only mark an order as collected after the full cash amount has physically been received.'),el('div','', ''));cod.lastChild.id='usemeCodCollectionList';
    const refunds=el('div','useme-money-card');refunds.append(el('h3','','Customer Refund Requests'),el('p','useme-money-note','Owner approval records the decision only. Actual bank/cash refund must be paid separately and documented.'),el('div','',''));refunds.lastChild.id='usemeRefundReviewList';
@@ -44,7 +113,7 @@
    settle.append(form);
    const list=el('div','');list.id='usemeSettlementList';settle.append(el('h3','','Recent Seller Settlements'),list);
    const topStatus=el('p','useme-money-status','');topStatus.id='usemeMoneyStatus';
-   panel.append(head,bank,cod,refunds,payouts,commission,settle,topStatus);
+   panel.append(head,overview,bank,cod,refunds,payouts,commission,settle,topStatus);
    root.append(panel);
    const today=new Date(),ymd=d=>d.toISOString().slice(0,10);
    end.value=ymd(today);start.value=ymd(new Date(today.getFullYear(),today.getMonth(),1));
@@ -149,7 +218,7 @@
    (r.data||[]).forEach(x=>shop.append(new Option(x.name,x.id)));
    if(!shop.options.length)shop.append(new Option('No approved shops',''));
   }
-  panel._load=async()=>{try{await Promise.all([loadBankTransfers(),loadCod(),loadRefunds(),loadRefundPayouts(),loadCommissionProducts(),loadShops(),loadSettlements()]);
+  panel._load=async()=>{try{await Promise.all([loadFinanceOverview(),loadBankTransfers(),loadCod(),loadRefunds(),loadRefundPayouts(),loadCommissionProducts(),loadShops(),loadSettlements()]);
    const pcount=await c.from('products').select('id',{count:'exact',head:true}).eq('active',true).eq('commission_value',0);
    if(pcount.count>0)status(document.getElementById('usemeMoneyStatus'),pcount.count+' active products currently have 0 commission. Configure product commissions before seller payouts.');
   }catch(err){status(document.getElementById('usemeMoneyStatus'),err.message||'Owner finance workflow unavailable',true)}};

@@ -1,7 +1,7 @@
 {
   "source": "release-source/deployed-worker-bundle.js",
-  "assetCount": 61,
-  "totalBytes": 877202,
+  "assetCount": 68,
+  "totalBytes": 973895,
   "assets": [
     {
       "url": "/assets/buy.svg",
@@ -16,6 +16,12 @@
       "sha256": "5a5f9ab0719de1e3be7b8fdefe6d95303f60daad03f45a15a8fb1fe33454d54f"
     },
     {
+      "url": "/assets/useme-auth-simple-v1.css",
+      "file": "assets/useme-auth-simple-v1.css",
+      "bytes": 3291,
+      "sha256": "d7cf7f2b6850468ae480c0aad71ea1c93292d0b141b5d06674ad5a887ca2e110"
+    },
+    {
       "url": "/assets/useme-core-perf1.css",
       "file": "assets/useme-core-perf1.css",
       "bytes": 41504,
@@ -24,8 +30,8 @@
     {
       "url": "/assets/useme-core-perf1.js",
       "file": "assets/useme-core-perf1.js",
-      "bytes": 62797,
-      "sha256": "a8c6ef60fa44eb651d8cd6fad13e454d122262014aed667e00cae9bec868a576"
+      "bytes": 67471,
+      "sha256": "76db890a254b8e714c43ef75d820a83dcf2077a4fbedf00511cf720af0080f2a"
     },
     {
       "url": "/assets/useme-customer-first-v1.css",
@@ -54,14 +60,14 @@
     {
       "url": "/assets/useme-finance-workflows-v1.css",
       "file": "assets/useme-finance-workflows-v1.css",
-      "bytes": 1888,
-      "sha256": "06c5f64203df4383fb46191e37c52ecc96973515305748e805ebd6423d8c5a4b"
+      "bytes": 3427,
+      "sha256": "5eb54979531d1e9d753ffa1a206bee93639cb1b348a9cd1c320b9ab6f6c9e0c0"
     },
     {
       "url": "/assets/useme-finance-workflows-v1.js",
       "file": "assets/useme-finance-workflows-v1.js",
-      "bytes": 27744,
-      "sha256": "fa5803f2684e5bb9a48cecb7ce6fbbb9e528436a5babab05917a839fc54c3548"
+      "bytes": 35446,
+      "sha256": "f2746e8c13284f4f0d6b0dda6db06176913ad69bb85f4c2804c35278955c8967"
     },
     {
       "url": "/assets/useme-guided-checkout-v1.css",
@@ -126,14 +132,26 @@
     {
       "url": "/assets/useme-owner-center.css",
       "file": "assets/useme-owner-center.css",
-      "bytes": 16602,
-      "sha256": "83eb22106dc3048cda0eda79c81da1b0254aebacac14d86ef2b1d0d56ef9c9a8"
+      "bytes": 17139,
+      "sha256": "e113db82ec44271424e074b575261cda3e36551a11615632124db0717e9eff70"
     },
     {
       "url": "/assets/useme-owner-center.js",
       "file": "assets/useme-owner-center.js",
-      "bytes": 31631,
-      "sha256": "8fad0777d6f521b44a82d95b1993783341d4eb83903ffffbcf55058537aedd43"
+      "bytes": 32988,
+      "sha256": "27918ff4630d5b5d047e863f64ee323e444d388c6ed60614b95a7c2c2e83a431"
+    },
+    {
+      "url": "/assets/useme-owner-pages-v1.css",
+      "file": "assets/useme-owner-pages-v1.css",
+      "bytes": 2617,
+      "sha256": "008ed614346a27a8272c0076bc3ceb814fb429d4134ee71f6088eb94c1768692"
+    },
+    {
+      "url": "/assets/useme-owner-pages-v1.js",
+      "file": "assets/useme-owner-pages-v1.js",
+      "bytes": 8553,
+      "sha256": "67a9648ddfdf465545be3b44add97060335790cef02a8a39a9b2048eb825e268"
     },
     {
       "url": "/assets/useme-owner-reference-v2.css",
@@ -144,14 +162,20 @@
     {
       "url": "/assets/useme-owner-v4-stage2.css",
       "file": "assets/useme-owner-v4-stage2.css",
-      "bytes": 8929,
-      "sha256": "d2ad115d20b3f7155d243475deb4b8c93ed388f6c71008cd921604c00e429e6c"
+      "bytes": 10483,
+      "sha256": "8728785f6c9952947ec0dfa304e508a99c3a9a979788f5fe49c56a1c7e7c2d85"
     },
     {
       "url": "/assets/useme-owner-v4-stage2.js",
       "file": "assets/useme-owner-v4-stage2.js",
-      "bytes": 28292,
-      "sha256": "f02867675ef0e6629bc436204248a9484873deb66a003ab35f69d0ba872eb2e6"
+      "bytes": 31600,
+      "sha256": "6dc7bac3197cbceb4c434d50ac8bdf93df469fe970e7fa996e9483bf28df0252"
+    },
+    {
+      "url": "/assets/useme-owner-workspace-v1.css",
+      "file": "assets/useme-owner-workspace-v1.css",
+      "bytes": 13126,
+      "sha256": "c90d33d1e76e6db7a73916456403558b5bb1a977acaf9401855fcd091e28235d"
     },
     {
       "url": "/assets/useme-payment-receipt-v1.css",
@@ -168,8 +192,8 @@
     {
       "url": "/assets/useme-phase4.js",
       "file": "assets/useme-phase4.js",
-      "bytes": 41965,
-      "sha256": "8d51a5b2dbbde63a4f99c9ccf99684d1ae2c0e37cfd9230b90d6d1811ff68d56"
+      "bytes": 42079,
+      "sha256": "5c5971f900e908e863e3070f67bd314bdbb7aad8bc0d0cabed6fe663132e7320"
     },
     {
       "url": "/assets/useme-policy-pages-v1.css",
@@ -210,14 +234,20 @@
     {
       "url": "/assets/useme-reference-complete-v1.js",
       "file": "assets/useme-reference-complete-v1.js",
-      "bytes": 6952,
-      "sha256": "c43c8f54478850898a50e854fe04c57837a20a16b7fde13df7281e578ca3b089"
+      "bytes": 8978,
+      "sha256": "5f23eee39e159c35fa7c4af62a44cc6576a3d5c208c993b10ad02b059c9c275a"
     },
     {
       "url": "/assets/useme-reference.svg",
       "file": "assets/useme-reference.svg",
       "bytes": 87148,
       "sha256": "6a70dee709bbc6e67078511761a762470991a32ce91c48021c9221c775f35b56"
+    },
+    {
+      "url": "/assets/useme-reports-scoped-v1.css",
+      "file": "assets/useme-reports-scoped-v1.css",
+      "bytes": 3071,
+      "sha256": "8cfd6fc9c9f279f906310a1edb8a1db7453f1ec3facbd384d6559cde88247d8e"
     },
     {
       "url": "/assets/useme-side-menu-v1.css",
@@ -246,20 +276,20 @@
     {
       "url": "/assets/useme-super-admin-live-data-v1.css",
       "file": "assets/useme-super-admin-live-data-v1.css",
-      "bytes": 3935,
-      "sha256": "ce89f407a40b3b746189b89b782ce6c4f889b6c6bbd03d4f72fa90d956023e82"
+      "bytes": 8055,
+      "sha256": "aa911ba81012494c7ca5568ee220c2f138df63469ae1ee066149a79117dedb58"
     },
     {
       "url": "/assets/useme-super-admin-live-data-v1.js",
       "file": "assets/useme-super-admin-live-data-v1.js",
-      "bytes": 13758,
-      "sha256": "d6b314f2699d470b9c44285ddb4480f53c81d885be9934ab9a2949b4cd4cc8a5"
+      "bytes": 23467,
+      "sha256": "daefd6704344875ef9c52f97fbb16a5c501a94c10d1e086785da7d1185a90c6a"
     },
     {
       "url": "/assets/useme-team.js",
       "file": "assets/useme-team.js",
-      "bytes": 4935,
-      "sha256": "ecb54340ae798ea04d47e380ee4402e000b4914200dd177528f5a5a028157e2a"
+      "bytes": 5141,
+      "sha256": "826153f5bee377796d3aa0e8afd68044c990e973182ff696ca000553b19db26a"
     },
     {
       "url": "/assets/useme-v8-new-features.css",
@@ -342,14 +372,26 @@
     {
       "url": "/index.html",
       "file": "index.html",
-      "bytes": 122442,
-      "sha256": "d0545fc98860a99b77936ffe12b54fbb204abf17d92507e9b0d48b6450aa489d"
+      "bytes": 115794,
+      "sha256": "e8d2da00d24cf148bd11510daf9d95d4eff7aeadceaf5cf9a83798814fad09fd"
     },
     {
       "url": "/manifest.webmanifest",
       "file": "manifest.webmanifest",
       "bytes": 302,
       "sha256": "d3c6ce5a1248c5521c326e26290e7ae90d0e176fe16a6b4841d3290aee6d7057"
+    },
+    {
+      "url": "/owner-app.html",
+      "file": "owner-app.html",
+      "bytes": 35203,
+      "sha256": "79fb5babaa2872e73ba5f91b04705c0afd94aaf1c4eac7b305b4cec51420b8a6"
+    },
+    {
+      "url": "/owner-manifest.webmanifest",
+      "file": "owner-manifest.webmanifest",
+      "bytes": 459,
+      "sha256": "f1010744157c819ed12bc80c29920e0c321b086f766486fdd516ca3b4e600964"
     },
     {
       "url": "/robots.txt",
@@ -366,8 +408,8 @@
     {
       "url": "/sw.js",
       "file": "sw.js",
-      "bytes": 2776,
-      "sha256": "dbff130c0701fc48d14e1e860256f51ed18b1d18f6f337b9a9ad3028c69adc8f"
+      "bytes": 2951,
+      "sha256": "6d6dd7b5a066d0097ac9fe3ed3f9c50f731c7cb7a8e32559082bb9d4466416c9"
     }
   ]
 }
