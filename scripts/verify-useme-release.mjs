@@ -76,6 +76,9 @@ if (!html.includes('id="usemePasswordResetRequest"') || !html.includes('id="usem
 if (!html.includes('id="authLoginPanel"') || !html.includes('id="authSignupPanel"') || !html.includes('id="authTabLogin"') || !html.includes('id="authTabSignup"')) {
   errors.push('Simple sign-in and create-account tabs are missing.');
 }
+if (!html.includes('useme-core-perf1.js?v=20261215-auth-simple-v2')) {
+  errors.push('Authentication JavaScript cache key is stale.');
+}
 if (!html.includes('id="resendConfirmationButton" type="button" class="useme-auth-secondary hidden"')) {
   errors.push('Verification resend action must remain hidden until registration requests email confirmation.');
 }
