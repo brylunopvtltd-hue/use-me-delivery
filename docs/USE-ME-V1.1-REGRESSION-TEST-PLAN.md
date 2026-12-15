@@ -64,3 +64,24 @@ Any duplicate order/payment, unauthorized data access, stock oversell, false pay
 - Push claim/complete RPCs are callable by `anon` but validate a server-only key hash. Do not bulk-revoke grants until the intended caller is located.
 - **Push delivery test status: BLOCKED / NOT RUN.** Locate the server-side dispatcher and provision/test its secret only in an isolated non-production environment before claiming push delivery works.
 - Detailed findings: `docs/USE-ME-PUSH-NOTIFICATION-AUDIT.md`.
+
+
+## Additional refund tenant-isolation regression (2026-12-15)
+
+A policy-level cross-seller visibility defect was identified: the original customer INSERT policy checked ownership of the order but did not require the refund row's `shop_id` to match the order's `shop_id`. Because sellers read refund rows scoped by `shop_id`, a mismatched reference could expose a refund request to an unrelated seller.
+
+Prepared, but **not applied**, SQL correction:
+`release-source/migrations/20261215_v11_refund_shop_scope.sql`
+
+Review:
+`docs/USE-ME-V1.1-REFUND-TENANT-ISOLATION-REVIEW.md`
+
+Required tests in a non-production environment:
+- Correct customer/order/shop insert allowed.
+- Same customer's order with another shop_id denied.
+- Another customer's order denied.
+- NULL shop_id denied.
+- Seller cannot read another shop's refund request.
+- Customer refund RPC, seller recommendation and owner decision flows remain functional.
+
+No exploit was executed and no production data or policy was changed.
