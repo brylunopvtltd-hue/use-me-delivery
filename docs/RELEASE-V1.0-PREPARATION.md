@@ -16,6 +16,8 @@ Status: preparation branch only. Production Cloudflare Worker and Supabase data 
 - The deployed HTML currently references Supabase JS v2 from jsDelivr.
 - Existing deployed manifest identifies the app as "USE ME Super App".
 - GitHub source repo: brylunopvtltd-hue/use-me-delivery. The preparation branch currently contains a small legacy prototype and feature modules/docs; it is not yet a complete source mirror of the live 61-asset app.
+- A reproducible offline extractor is now committed at `scripts/extract-worker-assets.mjs`; it can reconstruct the 61-file static asset tree and SHA-256 manifest from the archived Worker bundle. The extracted tree has not yet been generated and verified.
+- The roadmap for v1.1, v1.2 and v2.0 is tracked in `docs/USE-ME-PRODUCT-ROADMAP-V1.1-V1.2-V2.0.md`; v1.1 regression coverage is tracked in `docs/USE-ME-V1.1-REGRESSION-TEST-PLAN.md`.
 - Separate APK repo: brylunopvtltd-hue/use-me-delivery-apk (currently only index.html and manifest.json; this is an older small prototype and is not the release source of truth).
 
 ## Release architecture
