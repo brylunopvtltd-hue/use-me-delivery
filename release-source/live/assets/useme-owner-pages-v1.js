@@ -17,6 +17,7 @@ const route={
  audit:{path:'/owner/security',title:'Security & Audit',tab:'audit'},
  reports:{path:'/owner/reports',title:'Reports & Analytics',tab:'reports'}
 };
+let nativeTabClick=false;
 const modules=[
  ['orders','📦','Orders Management','Review, accept and track customer orders.'],
  ['shops','🏪','Shop Management','Approve partners and manage shop status.'],
@@ -34,7 +35,7 @@ const modules=[
 function activeTab(){const path=location.pathname;if(path==='/owner/overview')return 'overview';return Object.keys(route).find(k=>route[k].path===path)||null}
 function isOwnerRoute(){return activeTab()!==null}
 function notifyTab(tab){
- if(!['promotions','b2b-v8','delivery-v8'].includes(tab))return;
+ if(nativeTabClick||!['promotions','b2b-v8','delivery-v8'].includes(tab))return;
  const panel=root();if(!panel)return;
  const button=[...panel.querySelectorAll('[data-owner-tab]')].find(x=>x.dataset.ownerTab===tab);if(!button)return;
  const handler=button.onclick;button.onclick=null;
@@ -95,6 +96,9 @@ function go(key){
 function install(){
  ensureShell();
  const panel=root();if(!panel)return;
+ panel.addEventListener('click',event=>{
+  if(event.target.closest('[data-owner-tab]')){nativeTabClick=true;queueMicrotask(()=>{nativeTabClick=false})}
+ },true);
  if(!window.__usemeOwnerTabV1&&typeof window.usemeOwnerTab==='function')window.__usemeOwnerTabV1=window.usemeOwnerTab;
  window.usemeOwnerTab=function(tab){const key=Object.keys(route).find(k=>route[k].tab===tab)||tab;go(key)};
  panel.addEventListener('click',event=>{
@@ -104,7 +108,7 @@ function install(){
  });
  window.addEventListener('popstate',()=>{
   if(!isOwnerRoute())return;
-  if(typeof window.usemeOwnerOpen==='function')window.usemeOwnerOpen().then(()=>{ensureShell();syncView();notifyTab(activeTab())});
+  if(typeof window.usemeOwnerOpen==='function')window.usemeOwnerOpen();
   else{syncView();notifyTab(activeTab())}
  });
  const originalOpen=window.usemeOwnerOpen;
@@ -113,7 +117,7 @@ function install(){
   wrapped.__ownerPagesWrapped=true;window.usemeOwnerOpen=wrapped;
  }
  if(isOwnerRoute()&&typeof window.usemeOwnerOpen==='function'){
-  window.usemeOwnerOpen().then(()=>{ensureShell();syncView();notifyTab(activeTab())});
+  window.usemeOwnerOpen();
  }else if(document.getElementById('ownerControlPanel')&&!document.getElementById('ownerAccessGate')?.classList.contains('hidden')){syncView()}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
