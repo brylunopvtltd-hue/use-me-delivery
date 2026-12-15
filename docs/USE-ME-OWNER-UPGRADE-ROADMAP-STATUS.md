@@ -57,7 +57,7 @@ After the feature work: Data Accuracy Verification, Production Deployment, then 
 ## Required boundaries
 
 - No production database rows, schema, RLS policies, Auth settings, grants or secrets were changed.
-- No production Cloudflare Worker deployment was performed for this upgrade batch.
+- The current Phase 1–10 branch snapshot and Owner App shell were deployed to the production Cloudflare Worker on 2026-12-15 11:23 UTC (Version 162).
 - PR #3 has not been merged.
 - Bike Ride and Three Wheeler remain **Coming Soon**.
 - Do not claim browser/device E2E or live staff-role testing until dedicated Owner/Staff test identities and a suitable test environment exist.
@@ -67,7 +67,7 @@ After the feature work: Data Accuracy Verification, Production Deployment, then 
 1. Complete Phase 3 expense ledger design and implement it only in an isolated/test database before any production migration.
 2. Complete the Phase 7 security remediation decisions and obtain test identities for staff RBAC.
 3. Build and verify the Phase 8 dispatcher only after its provider credentials and secure server-side secret are available.
-4. Finish Phases 9–10, then perform Data Accuracy Verification and Production Deployment.
+4. Continue remaining Phase 3/7/8/9/10 work and Data Accuracy Verification; deploy further changes only after validation and explicit approval.
 5. Run the complete Phase 11 page-by-page quality gate after all feature work is complete.
 
 
