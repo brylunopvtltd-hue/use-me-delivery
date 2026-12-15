@@ -1,10 +1,10 @@
 {
-  "id": "/owner/",
+  "id": "/owner",
   "name": "USE ME Owner Workspace",
   "short_name": "USE ME Owner",
   "description": "Private administration app for the USE ME platform",
-  "start_url": "/owner/",
-  "scope": "/owner/",
+  "start_url": "/owner",
+  "scope": "/owner",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#f3f6f9",
