@@ -9,6 +9,13 @@ on:
       - scripts/extract-worker-assets.mjs
       - scripts/verify-useme-release.mjs
       - release-source/live/assets/useme-core-perf1.js
+      - release-source/live/owner-app.html
+      - release-source/live/owner-manifest.webmanifest
+      - release-source/live/sw.js
+      - release-source/live/asset-manifest.sha256.json
+      - release-source/live/assets/useme-owner-pages-v1.js
+      - release-source/live/assets/useme-owner-pages-v1.css
+      - release-source/live/assets/useme-owner-workspace-v1.css
       - release-source/live/assets/useme-phase4.js
       - release-source/live/assets/useme-owner-center.js
       - release-source/live/assets/useme-team.js
@@ -78,7 +85,7 @@ jobs:
           node --check release-source/live/assets/useme-phase4.js
           node --check release-source/live/assets/useme-owner-center.js
           node --check release-source/live/assets/useme-team.js
-          node -e "const fs=require('fs');const m=JSON.parse(fs.readFileSync('release-source/live/asset-manifest.sha256.json','utf8'));if(m.assetCount!==61)throw new Error('Expected 61 deployed assets, got '+m.assetCount);console.log('Verified '+m.assetCount+' archived assets; '+m.totalBytes+' bytes')"
+          node -e "const fs=require('fs');const m=JSON.parse(fs.readFileSync('release-source/live/asset-manifest.sha256.json','utf8'));if(m.assetCount!==68)throw new Error('Expected 68 deployed assets, got '+m.assetCount);console.log('Verified '+m.assetCount+' archived assets; '+m.totalBytes+' bytes')"
           grep -q 'useme-reports-scoped-v1.css' release-source/live/index.html
           grep -q 'useme-auth-simple-v1.css' release-source/live/index.html
           node scripts/verify-useme-release.mjs release-source/live
