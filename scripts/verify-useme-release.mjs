@@ -76,7 +76,7 @@ if (!html.includes('id="usemePasswordResetRequest"') || !html.includes('id="usem
 if (!html.includes('id="authLoginPanel"') || !html.includes('id="authSignupPanel"') || !html.includes('id="authTabLogin"') || !html.includes('id="authTabSignup"')) {
   errors.push('Simple sign-in and create-account tabs are missing.');
 }
-if (!html.includes('useme-core-perf1.js?v=20261215-auth-simple-v2')) {
+if (!html.includes('useme-core-perf1.js?v=20261215-auth-simple-v3')) {
   errors.push('Authentication JavaScript cache key is stale.');
 }
 const accountStart = html.indexOf('<section id="account"');
@@ -102,6 +102,40 @@ if (!html.includes('href="/register-shop"') || !html.includes("go('shopApply')")
 }
 if (html.includes('Use email login link instead') || html.includes('id="googleAuth"')) {
   errors.push('Unrequested email-link login option remains on the account page.');
+}
+if (!html.includes('useme-auth-simple-v1.css?v=20261215-auth-simple-v2') ||
+    !html.includes('useme-phase4.js?v=20261215-page-isolation-v2') ||
+    !html.includes('useme-owner-center.js?v=20261215-owner-isolation-v2')) {
+  errors.push('Page-specific CSS/JavaScript cache keys are stale.');
+}
+const sellerStart = html.indexOf('<section id="seller"');
+const ordersStart = html.indexOf('<section id="orders"');
+const offersStart = html.indexOf('<section id="offers"');
+const mapStart = html.indexOf('<section id="map"');
+if (sellerStart < 0 || ordersStart < 0 || offersStart < 0 || mapStart < 0) {
+  errors.push('Seller or Offers page boundaries are missing.');
+} else {
+  const sellerPage = html.slice(sellerStart, ordersStart);
+  const offersPage = html.slice(offersStart, mapStart);
+  for (const unwanted of ['id="managementPanel"', 'id="shopApprovalPanel"', 'id="managedOrders"', 'id="ownerSellerAccess']) {
+    if (sellerPage.includes(unwanted)) errors.push(`Seller page contains Owner-only content: ${unwanted}`);
+  }
+  for (const placeholder of ['Fresh Dosa Combo', 'Skin Care Combo', 'Colombo Fashion Shopping', 'id="realKm"', 'id="realRoad"']) {
+    if (offersPage.includes(placeholder)) errors.push(`Offers page contains hard-coded sample content: ${placeholder}`);
+  }
+  for (const required of ['usemePromoOffersCarousel', 'usemePromoOffersFlash', 'usemeOffersNews']) {
+    if (!offersPage.includes(required)) errors.push(`Offers page is missing live campaign content: ${required}`);
+  }
+}
+if (!html.includes('id="v4OwnerOrdersList"') || !html.includes('id="ownerShopsList"')) {
+  errors.push('Owner order and shop administration pages are missing their dedicated containers.');
+}
+const phase4 = await readFile(path.join(root, 'assets/useme-phase4.js'), 'utf8');
+if (!phase4.includes("ownerList=$('v4OwnerOrdersList')") || !phase4.includes('if(!ownerList||!db())return')) {
+  errors.push('Owner order loader still depends on the legacy Seller page container.');
+}
+if (!phase4.includes("$('v4ManagerMetrics')||$('v4OwnerOrderStats')")) {
+  errors.push('Owner order statistics are not connected to the dedicated Owner page.');
 }
 if (!html.includes('id="resendConfirmationButton" type="button" class="useme-auth-secondary hidden"')) {
   errors.push('Verification resend action must remain hidden until registration requests email confirmation.');
