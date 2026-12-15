@@ -404,6 +404,10 @@ window.usemeLoadPublicExperience=async function(){
  }
  if(a.status==='fulfilled'&&!a.value.error)renderPublicAnnouncements(a.value.data);
 };
+function syncWorkspaceMenuLabel(){
+ const label=$('usemeWorkspaceMenuLabel');if(!label)return;
+ label.hidden=!['teamMenuAccess','ownerMenuAccess'].some(id=>{const node=$(id);return node&&!node.classList.contains('hidden')});
+}
 function init(){
  const section=$('ownerControlPanel');if(!section)return;
  document.querySelectorAll('#ownerControlPanel [data-owner-tab]').forEach(b=>b.onclick=()=>window.usemeOwnerTab(b.dataset.ownerTab));
@@ -412,8 +416,18 @@ function init(){
  $('ownerUserSearch')?.addEventListener('input',()=>{if(userRole==='owner')renderProfiles()});
  window.usemeLoadPublicExperience().catch(()=>{});
  if(location.pathname==='/owner')window.usemeOwnerOpen();
+ roleInfo().then(r=>{
+  $('ownerMenuAccess')?.classList.toggle('hidden',r.role!=='owner');
+  syncWorkspaceMenuLabel();
+ }).catch(()=>{});
  db()?.auth.onAuthStateChange(()=>{
-  setTimeout(()=>{if(location.pathname==='/owner')window.usemeOwnerOpen();},0);
+  setTimeout(()=>{
+   roleInfo().then(r=>{
+    $('ownerMenuAccess')?.classList.toggle('hidden',r.role!=='owner');
+    syncWorkspaceMenuLabel();
+   }).catch(()=>{});
+   if(location.pathname==='/owner')window.usemeOwnerOpen();
+  },0);
  });
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
