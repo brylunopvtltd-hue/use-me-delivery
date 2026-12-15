@@ -1,0 +1,74 @@
+name: Reconcile deployed USE ME source assets
+
+on:
+  push:
+    branches:
+      - release/v1.0-preparation
+    paths:
+      - release-source/deployed-worker-bundle.js
+      - scripts/extract-worker-assets.mjs
+      - .github/workflows/reconcile-useme-source.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: useme-source-reconciliation
+  cancel-in-progress: false
+
+jobs:
+  reconstruct:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out release preparation branch
+        uses: actions/checkout@v4
+        with:
+          ref: release/v1.0-preparation
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Preserve reviewed release overlays
+        shell: bash
+        run: |
+          mkdir -p /tmp/useme-release-overlays/assets
+          cp release-source/live/index.html /tmp/useme-release-overlays/index.html
+          cp release-source/live/assets/useme-finance-workflows-v1.js /tmp/useme-release-overlays/assets/useme-finance-workflows-v1.js
+          cp release-source/live/assets/useme-reports-scoped-v1.css /tmp/useme-release-overlays/assets/useme-reports-scoped-v1.css
+
+      - name: Reconstruct exact deployed asset tree
+        run: |
+          node scripts/extract-worker-assets.mjs release-source/deployed-worker-bundle.js /tmp/useme-deployed-assets
+          mkdir -p release-source/live
+          cp -a /tmp/useme-deployed-assets/. release-source/live/
+
+      - name: Restore reviewed release overlays
+        shell: bash
+        run: |
+          cp /tmp/useme-release-overlays/index.html release-source/live/index.html
+          cp /tmp/useme-release-overlays/assets/useme-finance-workflows-v1.js release-source/live/assets/useme-finance-workflows-v1.js
+          cp /tmp/useme-release-overlays/assets/useme-reports-scoped-v1.css release-source/live/assets/useme-reports-scoped-v1.css
+
+      - name: Verify reconstructed tree
+        shell: bash
+        run: |
+          node --check release-source/live/assets/useme-finance-workflows-v1.js
+          node -e "const fs=require('fs');const m=JSON.parse(fs.readFileSync('release-source/live/asset-manifest.sha256.json','utf8'));if(m.assetCount!==61)throw new Error('Expected 61 deployed assets, got '+m.assetCount);console.log('Verified '+m.assetCount+' archived assets; '+m.totalBytes+' bytes')"
+          grep -q 'useme-reports-scoped-v1.css' release-source/live/index.html
+
+      - name: Commit reconstructed source files
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add release-source/live
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+            exit 0
+          fi
+          git commit -m "build: reconstruct deployed USE ME source asset tree"
+          git push origin HEAD:release/v1.0-preparation
