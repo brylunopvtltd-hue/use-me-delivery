@@ -98,3 +98,23 @@ The email magic-link flow uses the current origin and pathname plus `#account` a
 - No dedicated test accounts or isolated Auth environment were available.
 - Supabase dashboard Auth settings were not available through the connected management tools.
 - No Auth settings, users, sessions, profiles, triggers, policies, grants, secrets or production data were changed.
+
+
+## Release-branch implementation update (2026-12-15)
+
+Implemented on `release/v1.0-preparation` only:
+
+- Added a customer-facing **Forgot password?** entry from the existing sign-in form.
+- Added reset request email input and calls `auth.resetPasswordForEmail(email, { redirectTo: origin + '/profile' })`.
+- Added a password recovery panel that is shown only after the Supabase `PASSWORD_RECOVERY` auth event.
+- Added new-password and confirmation fields; validates minimum 8 characters and matching values before calling `auth.updateUser({ password })`.
+- Uses a neutral reset-request confirmation message to avoid revealing whether an email is registered.
+- Hardened password sign-in with email/password validation, disabled/loading button state, try/catch/finally, and a generic credential failure message rather than exposing raw Auth errors.
+- Updated the core asset cache-busting query string.
+
+### Deployment prerequisites and limitations
+
+- Supabase Auth **Redirect URLs** must allow the exact production origin's `/profile` URL (and any intended staging URL) before the reset email can complete. This setting was not changed because dashboard configuration is not available through the current connector.
+- The implementation is committed to the release branch but is **not deployed** to the production Cloudflare Worker.
+- No password reset email was sent and no user password/session was changed.
+- Browser/device testing, expired/reused-link tests, and confirmation of the actual redirect allow-list remain pending.
