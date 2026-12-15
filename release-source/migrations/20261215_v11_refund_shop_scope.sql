@@ -1,69 +1,52 @@
--- USE ME v1.1: enforce refund-request shop/order tenant consistency.
--- Prepared on 2026-12-15 from a read-only policy/grant audit.
--- NOT APPLIED to production. Review and test in an isolated Supabase project first.
+-- USE ME v1.1: close direct refund-table INSERT bypass.
+-- Prepared 2026-12-15 from read-only production catalog/source inspection.
+-- NOT APPLIED to production. Review and test in an isolated Supabase project.
 --
--- Finding:
--- The previous INSERT policy checked customer_id = auth.uid() and that the
--- order belonged to the customer, but did not require refund_requests.shop_id
--- to equal orders.shop_id. Authenticated users have INSERT on this table.
--- Sellers can SELECT refund rows whose shop_id belongs to their shop.
+-- Evidence:
+-- * Deployed customer UI calls public.useme_customer_request_refund(...).
+-- * No direct .insert() against useme_refund_requests was found in the deployed
+--   Worker bundle.
+-- * The RPC is SECURITY DEFINER, owned by postgres, and EXECUTE is granted to
+--   authenticated. It verifies customer/order ownership, delivered status,
+--   paid status, marketplace shop, amount bounds and existing pending requests;
+--   it writes the order's actual shop_id.
+-- * The table currently grants INSERT to anon and authenticated. The INSERT RLS
+--   policy does not enforce the full RPC validation, and permits a caller to
+--   supply unrelated shop_id / forged decision and payment fields.
 --
--- Expected behavior:
--- A customer may insert a refund request only for their own order and only
--- with the exact non-NULL shop_id attached to that order.
+-- Correction: make the validated RPC the only customer-facing insert path.
+-- Keep seller/owner/customer SELECT policies and the RPC itself unchanged.
 
 begin;
+
+revoke insert on table public.useme_refund_requests from anon, authenticated;
 
 drop policy if exists useme_refunds_customer_insert
   on public.useme_refund_requests;
 
-create policy useme_refunds_customer_insert
-  on public.useme_refund_requests
-  for insert
-  to authenticated
-  with check (
-    customer_id = (select auth.uid())
-    and shop_id is not null
-    and exists (
-      select 1
-      from public.orders as o
-      where o.id = useme_refund_requests.order_id
-        and o.customer_id = (select auth.uid())
-        and o.shop_id = useme_refund_requests.shop_id
-        and o.shop_id is not null
-    )
-  );
-
 commit;
 
--- Post-apply verification (read-only):
--- select policyname, roles, cmd, with_check
--- from pg_policies
--- where schemaname = 'public'
---   and tablename = 'useme_refund_requests'
---   and policyname = 'useme_refunds_customer_insert';
+-- Read-only verification after applying in a non-production environment:
+-- select has_table_privilege('authenticated',
+--   'public.useme_refund_requests','INSERT') as authenticated_can_insert,
+--   has_table_privilege('anon',
+--   'public.useme_refund_requests','INSERT') as anon_can_insert,
+--   has_function_privilege('authenticated',
+--   'public.useme_customer_request_refund(uuid,text,numeric)','EXECUTE')
+--   as authenticated_can_call_rpc;
+--
+-- Expected: authenticated_can_insert=false, anon_can_insert=false,
+-- authenticated_can_call_rpc=true.
 --
 -- Required isolated tests:
--- 1. Customer A inserts refund for A's own order with the correct shop_id: allow.
--- 2. Customer A inserts refund for A's own order with another shop_id: deny.
--- 3. Customer A inserts refund for Customer B's order: deny.
--- 4. Customer A inserts refund with NULL shop_id: deny.
--- 5. Seller B cannot see a refund request for Shop A's order.
--- 6. Existing customer-request-refund RPC still succeeds and records the order's
---    actual shop_id.
+-- 1. Customer UI refund request succeeds through the RPC for own delivered,
+--    paid marketplace order.
+-- 2. RPC rejects another customer's order, non-delivered order, unpaid order,
+--    non-marketplace order, invalid amount and too-short reason.
+-- 3. Direct INSERT as authenticated and anon is denied.
+-- 4. Seller A can see only refund requests for Seller A's shop.
+-- 5. Seller recommendation and Owner decision/payout review remain functional.
 --
--- Rollback (only if the original policy must be restored after review):
--- drop policy if exists useme_refunds_customer_insert
---   on public.useme_refund_requests;
--- create policy useme_refunds_customer_insert
---   on public.useme_refund_requests
---   for insert
---   to authenticated
---   with check (
---     customer_id = auth.uid()
---     and exists (
---       select 1 from public.orders o
---       where o.id = useme_refund_requests.order_id
---         and o.customer_id = auth.uid()
---     )
---   );
+-- This migration is intentionally not paired with an insecure rollback that
+-- restores direct table INSERT. If application behavior differs from the
+-- deployed bundle, stop and redesign before production rollout.
