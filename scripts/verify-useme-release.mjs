@@ -76,7 +76,7 @@ if (!html.includes('id="usemePasswordResetRequest"') || !html.includes('id="usem
 if (!html.includes('id="authLoginPanel"') || !html.includes('id="authSignupPanel"') || !html.includes('id="authTabLogin"') || !html.includes('id="authTabSignup"')) {
   errors.push('Simple sign-in and create-account tabs are missing.');
 }
-if (!html.includes('useme-core-perf1.js?v=20261215-auth-simple-v3')) {
+if (!html.includes('useme-core-perf1.js?v=20261215-auth-simple-v4')) {
   errors.push('Authentication JavaScript cache key is stale.');
 }
 const accountStart = html.indexOf('<section id="account"');
@@ -92,6 +92,9 @@ if (accountStart < 0 || shopApplyStart < 0 || teamStart < 0 || !(accountStart < 
   }
   for (const required of ['shopApplyName', 'shopApplyAddress', 'shopApplyPhone', 'shopApplyNotes', 'shopApplyStatus', 'myShopApplications']) {
     if (!shopApplyPage.includes(required)) errors.push(`Dedicated shop registration page is missing: ${required}`);
+  }
+  for (const required of ['shopApplyVisitorNotice', 'shopApplyForm']) {
+    if (!shopApplyPage.includes(required)) errors.push(`Shop application sign-in gate is missing: ${required}`);
   }
 }
 if (!core.includes("shopApply:'/register-shop'") || !core.includes("shopApply:'Register Shop'")) {
