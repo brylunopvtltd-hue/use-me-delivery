@@ -1,4 +1,4 @@
-/* USE ME — familiar, mobile-first authentication */
+/* USE ME — focused, mobile-first account and partner pages */
 .useme-auth-shell{max-width:480px;margin:18px auto 28px;padding:20px;background:#fff;border:1px solid #e7ebf1;border-radius:22px;box-shadow:0 12px 34px rgba(16,35,62,.08)}
 .useme-auth-intro{text-align:center;margin:0 auto 18px;max-width:360px}
 .useme-auth-intro h1{font-size:26px;line-height:1.2;margin:0 0 8px;color:#17243a}
@@ -26,3 +26,9 @@
 #googleAuth{margin-top:12px!important;padding:14px;background:#f7f9fc;border:1px solid #e4eaf1}
 #googleAuth h2{font-size:16px}
 @media(max-width:600px){.useme-auth-shell{margin:12px 0 22px;padding:17px;border-radius:18px}.useme-auth-intro h1{font-size:24px}.useme-auth-panel input{font-size:16px}}
+
+.useme-page-intro{max-width:760px;margin:12px auto 18px;padding:4px 2px}
+.useme-page-intro h1{margin:0 0 7px;color:#17243a;font-size:25px;line-height:1.2}
+.useme-page-intro p{margin:0;color:#64748b;font-size:14px;line-height:1.5}
+#googleAuth{display:none!important}
+@media(max-width:600px){.useme-page-intro{margin:10px 0 14px}.useme-page-intro h1{font-size:22px}}
