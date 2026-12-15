@@ -73,6 +73,19 @@ if (!core.includes('async function usemeSignIn()') || !core.includes('Sign-in is
 if (!html.includes('id="usemePasswordResetRequest"') || !html.includes('id="usemePasswordRecovery"') || !html.includes('id="loginButton"')) {
   errors.push('Customer password recovery UI is incomplete.');
 }
+if (!html.includes('id="authLoginPanel"') || !html.includes('id="authSignupPanel"') || !html.includes('id="authTabLogin"') || !html.includes('id="authTabSignup"')) {
+  errors.push('Simple sign-in and create-account tabs are missing.');
+}
+if (!html.includes('id="resendConfirmationButton" type="button" class="useme-auth-secondary hidden"')) {
+  errors.push('Verification resend action must remain hidden until registration requests email confirmation.');
+}
+if (!core.includes('function usemeSetAuthMode(mode)') || !core.includes('function usemeTogglePassword(id,button)')) {
+  errors.push('Authentication tabs or show/hide password controls are missing.');
+}
+const authCss = await readFile(path.join(root, 'assets/useme-auth-simple-v1.css'), 'utf8');
+if (!authCss.includes('.useme-auth-tabs') || !authCss.includes('.useme-auth-primary')) {
+  errors.push('Mobile-first authentication styles are missing.');
+}
 if (!/usemeCheckoutRequestId\('service',\{customer:user\.id/.test(core)) {
   errors.push('Service-order retry fingerprint is not scoped to the signed-in customer.');
 }
