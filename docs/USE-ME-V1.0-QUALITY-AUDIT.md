@@ -113,3 +113,15 @@ Important: SECURITY DEFINER is intentionally used by many guarded RPC workflows.
 - [ ] Complete privacy policy, terms, support and Play Store Data Safety declarations.
 - [ ] Produce signed AAB and pass Play internal testing.
 
+
+
+## Source reconciliation — completed on the preparation branch
+
+- Reconstructed the archived Worker asset map into `release-source/live/` using the committed extractor and GitHub Actions workflow.
+- The generated SHA-256 manifest records 61 archived assets and 877,202 UTF-8 bytes.
+- The complete extracted tree includes the 61 deployed assets plus the reviewed release overlays: finance async-wrapper fix, scoped Owner Reports CSS and the linked release index.
+- Both source-reconciliation workflow runs completed successfully.
+- Added `scripts/verify-useme-release.mjs`; the successful workflow checked JavaScript syntax across the extracted tree, local HTML script/stylesheet references, duplicate HTML IDs, manifest count, finance wrapper and scoped CSS.
+- No Cloudflare Worker deployment, Supabase migration, production data write or customer-data change was performed.
+
+This closes the archive-to-source extraction gate only. Browser-based customer/seller/owner/staff journey tests, visual QA, security review of individual RPC bodies, Android packaging and Play Store acceptance remain open.
