@@ -2,6 +2,12 @@
 
 Status: preparation branch only. Production Cloudflare Worker and Supabase data have not been changed.
 
+## Confirmed product branding
+- Customer-facing app name and Play Store display name: **USE ME**.
+- Use **USE ME** consistently for the launcher label, splash screen, app title, and customer-facing brand text.
+- Do not use “USE ME Delivery” as the main product name. Delivery is a service within USE ME, not the app name.
+- Permanent Android application ID is still pending explicit confirmation; do not generate a release build or publish until it is fixed.
+
 ## Current verified baseline
 - Production web app: https://use-me-superapp-web.bryluno-zunora.workers.dev/
 - Production Cloudflare Worker: use-me-superapp-web
