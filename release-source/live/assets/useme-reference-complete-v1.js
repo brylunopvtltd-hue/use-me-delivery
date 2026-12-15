@@ -20,8 +20,9 @@ function renderBars(days){
  days.forEach(d=>{const col=safe('div','um-report-bar');const value=safe('b','',d.count);const bar=safe('i');bar.style.height=Math.max(3,d.count/max*112)+'px';bar.title=d.label+': '+d.count+' orders';col.append(value,bar,safe('small','',d.short));box.append(col)});
 }
 async function load(){
- if(busy)return;const panel=root(),client=db();if(!panel||!client)return;busy=true;setStatus('Loading verified database records…');
+ if(busy)return;const panel=root(),client=db();if(!panel||!client||!document.getElementById('owner')?.classList.contains('active'))return;busy=true;setStatus('Loading verified database records…');
  try{
+  const auth=await client.auth.getUser();if(auth.error||!auth.data?.user){panel.classList.add('hidden');return}
   const role=await client.rpc('my_useme_role');if(role.error||role.data!=='owner'){panel.classList.add('hidden');return}
   const days=Number($('umReportPeriod')?.value||30),start=new Date();start.setDate(start.getDate()-days+1);start.setHours(0,0,0,0);
   const [ordersRes,productsRes,shopsRes,usersRes]=await Promise.all([
