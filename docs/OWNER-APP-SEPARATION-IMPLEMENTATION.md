@@ -46,3 +46,17 @@ Overview, Orders, Shops, Products, Users & Staff, Announcements, Promotions, Fin
 - Existing `GMAIL_APP_PASSWORD` secret binding was verified still present after deployment.
 - The release used the content-only Worker upload endpoint; no Worker bindings or production Supabase database settings/data were changed.
 - Browser-authenticated Owner login and full desktop/mobile page-by-page E2E remain pending.
+
+
+## Follow-up fixes and Production deployment — Version 164
+- Fixed Owner auth bootstrap to read the top-level lexical `usemeDb` client rather than `window.usemeDb`.
+- Initial session state is read with `auth.getSession()`; sign-in and sign-out changes synchronize the Owner login card through `auth.onAuthStateChange`.
+- Restricted the Owner PWA manifest `id`, `start_url`, and `scope` to `/owner`.
+- Refreshed the archived Worker asset bundle and SHA-256 manifest; all 68 asset entries remain aligned.
+- Production deployment completed with explicit approval on 2026-12-15.
+- Active Worker Version: `164`; Version ID: `149bdfa9-602b-4b3f-9805-f86cac1ffe13`.
+- Deployment ID: `94010258-9e92-4cbe-991f-f0333ff68a72`; traffic allocation: `100%`.
+- Confirmed the deployed Worker source contains the login fix and Owner-only manifest scope.
+- Confirmed the `GMAIL_APP_PASSWORD` secret binding remains present after upload.
+- Production Supabase schema, data, RLS, Auth settings and secrets were not modified.
+- Authenticated Owner sign-in/action E2E and full 13-module page-by-page QA remain pending; this deployment does not mark Phase 11 complete.
