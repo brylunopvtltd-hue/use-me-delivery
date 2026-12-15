@@ -13,7 +13,7 @@ const dt=x=>x?new Date(x).toLocaleString('en-LK'):'–';
 const uuid=s=>/^[0-9a-f-]{36}$/i.test(s||'');
 const normalizeError=e=>e?.message||String(e||'Unknown error');
 let userRole='guest',lastUser=null,ownerLoading=false,publicData=null;
-let allProfiles=[],staffGrants=new Map(),allProducts=[],allShops=[],shopLocations=new Map(),announcements=[],cataloguePage=0,catalogueTotal=0,cataloguePageSize=50,catalogueSearchTimer=null;
+let allProfiles=[],staffGrants=new Map(),allProducts=[],allShops=[],shopLocations=new Map(),announcements=[],cataloguePage=0,catalogueTotal=0,cataloguePageSize=50,catalogueSearchTimer=null,catalogueRequest=0;
 let currentTab='overview';
 const defaults={min_delivery_lkr:250,reference_roundtrip_km:22,reference_delivery_lkr:750,marketplace_enabled:true,service_orders_enabled:true,owner_whatsapp:'94752351751',support_note:'USE ME confirms the total before payment.'};
 window.usemePublicSettings={...defaults};
@@ -140,10 +140,12 @@ async function changeShop(shopId,status){
 }
 async function loadOwnerCatalogue(){
  const node=$('ownerCatalogList');if(!node)return;
+ const request=++catalogueRequest;
  const term=($('ownerProductFilter')?.value||'').trim().toLowerCase();
  msg('ownerCatalogList','Loading products','Reading the selected page from the full product catalogue...');
  const shops=await db().from('shops').select('id,name').order('name').limit(500);
  if(shops.error){msg('ownerCatalogList','Could not load shop names',shops.error.message);return}
+ if(request!==catalogueRequest)return;
  allShops=shops.data||[];
  const safeTerm=term.replace(/[\\%_,()]/g,' ').replace(/\s+/g,' ').trim().slice(0,80);
  let query=db().from('products').select('id,shop_id,name,category,price_lkr,stock,active,image_path,created_at',{count:'exact'}).order('created_at',{ascending:false});
@@ -155,6 +157,7 @@ async function loadOwnerCatalogue(){
  }
  const offset=cataloguePage*cataloguePageSize;
  const products=await query.range(offset,offset+cataloguePageSize-1);
+ if(request!==catalogueRequest)return;
  if(products.error){msg('ownerCatalogList','Could not load products',products.error.message);return}
  allProducts=products.data||[];catalogueTotal=products.count??allProducts.length;
  const names=new Map(allShops.map(x=>[x.id,x.name]));
