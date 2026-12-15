@@ -100,7 +100,7 @@ function install(){
   const wrapped=async function(){const result=await originalOpen.apply(this,arguments);ensureShell();const panel=root();if(panel&&!panel.classList.contains('hidden'))syncView();return result};
   wrapped.__ownerPagesWrapped=true;window.usemeOwnerOpen=wrapped;
  }
- if(location.pathname.startsWith('/owner')&&location.pathname!=='/owner'&&typeof window.usemeOwnerOpen==='function'){
+ if(location.pathname.startsWith('/owner')&&typeof window.usemeOwnerOpen==='function'){
   window.usemeOwnerOpen().then(()=>{ensureShell();syncView()});
  }else if(document.getElementById('ownerControlPanel')&&!document.getElementById('ownerAccessGate')?.classList.contains('hidden')){syncView()}
 }
