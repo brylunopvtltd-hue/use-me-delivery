@@ -143,7 +143,7 @@ async function fullLoad(force){
    countQuery(c,'orders',q=>q.eq('payment_status','paid')),
    countQuery(c,'shops',q=>q.eq('status','approved')),
    countQuery(c,'products',q=>q.eq('active',true)),
-   countQuery(c,'profiles'),
+   countQuery(c,'profiles',q=>q.eq('role','customer')),
    countQuery(c,'products',q=>q.eq('active',true).gt('stock',0).lte('stock',5)),
    countQuery(c,'products',q=>q.eq('active',true).lte('stock',0)),
    countQuery(c,'notifications',q=>q.is('read_at',null))
