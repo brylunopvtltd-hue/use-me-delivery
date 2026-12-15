@@ -79,6 +79,30 @@ if (!html.includes('id="authLoginPanel"') || !html.includes('id="authSignupPanel
 if (!html.includes('useme-core-perf1.js?v=20261215-auth-simple-v2')) {
   errors.push('Authentication JavaScript cache key is stale.');
 }
+const accountStart = html.indexOf('<section id="account"');
+const shopApplyStart = html.indexOf('<section id="shopApply"');
+const teamStart = html.indexOf('<section id="team"');
+if (accountStart < 0 || shopApplyStart < 0 || teamStart < 0 || !(accountStart < shopApplyStart && shopApplyStart < teamStart)) {
+  errors.push('Account, shop registration, and team pages are not separated in the expected order.');
+} else {
+  const accountPage = html.slice(accountStart, shopApplyStart);
+  const shopApplyPage = html.slice(shopApplyStart, teamStart);
+  for (const unwanted of ['shopApplyName', 'ownerAccountAccess', 'teamAccountAccess', 'v3-seller-entry', 'magicEmail', 'googleAuth']) {
+    if (accountPage.includes(unwanted)) errors.push(`Account page contains unrelated content: ${unwanted}`);
+  }
+  for (const required of ['shopApplyName', 'shopApplyAddress', 'shopApplyPhone', 'shopApplyNotes', 'shopApplyStatus', 'myShopApplications']) {
+    if (!shopApplyPage.includes(required)) errors.push(`Dedicated shop registration page is missing: ${required}`);
+  }
+}
+if (!core.includes("shopApply:'/register-shop'") || !core.includes("shopApply:'Register Shop'")) {
+  errors.push('Dedicated shop registration route or title is missing.');
+}
+if (!html.includes('href="/register-shop"') || !html.includes("go('shopApply')")) {
+  errors.push('Shop registration navigation link is missing.');
+}
+if (html.includes('Use email login link instead') || html.includes('id="googleAuth"')) {
+  errors.push('Unrequested email-link login option remains on the account page.');
+}
 if (!html.includes('id="resendConfirmationButton" type="button" class="useme-auth-secondary hidden"')) {
   errors.push('Verification resend action must remain hidden until registration requests email confirmation.');
 }
