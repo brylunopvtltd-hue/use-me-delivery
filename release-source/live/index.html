@@ -67,7 +67,12 @@
 </section>
 <section id="shopApply" class="page" aria-label="Register your shop">
 <div class="useme-page-intro"><h1>Register your Shop</h1><p>Apply to become an approved USE ME shop partner.</p></div>
-<div class="card" id="shopApplyCard">
+<div id="shopApplyVisitorNotice" class="card">
+<h2>Sign in required</h2>
+<p>Sign in to your USE ME account before submitting a shop application.</p>
+<a href="/profile" class="btn dark" onclick="go('account');return false">Sign in to continue</a>
+</div>
+<div class="card hidden" id="shopApplyForm">
 <h2>Shop application</h2>
 <p>Share your shop and pickup details. Products become available only after USE ME Owner approval.</p>
 <label class="field">Shop name<input id="shopApplyName" maxlength="100" placeholder="Your registered shop name"></label>
