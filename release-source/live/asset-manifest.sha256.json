@@ -1,7 +1,7 @@
 {
   "source": "release-source/deployed-worker-bundle.js",
   "assetCount": 66,
-  "totalBytes": 916690,
+  "totalBytes": 925846,
   "assets": [
     {
       "url": "/assets/buy.svg",
@@ -60,14 +60,14 @@
     {
       "url": "/assets/useme-finance-workflows-v1.css",
       "file": "assets/useme-finance-workflows-v1.css",
-      "bytes": 1888,
-      "sha256": "06c5f64203df4383fb46191e37c52ecc96973515305748e805ebd6423d8c5a4b"
+      "bytes": 3427,
+      "sha256": "5eb54979531d1e9d753ffa1a206bee93639cb1b348a9cd1c320b9ab6f6c9e0c0"
     },
     {
       "url": "/assets/useme-finance-workflows-v1.js",
       "file": "assets/useme-finance-workflows-v1.js",
-      "bytes": 27831,
-      "sha256": "9d40d19c25d3706932041ca45c97d13a8faca42a92a887ef243bd802f5fd960c"
+      "bytes": 35446,
+      "sha256": "f2746e8c13284f4f0d6b0dda6db06176913ad69bb85f4c2804c35278955c8967"
     },
     {
       "url": "/assets/useme-guided-checkout-v1.css",
@@ -372,8 +372,8 @@
     {
       "url": "/index.html",
       "file": "index.html",
-      "bytes": 115460,
-      "sha256": "fae2b0e21e5968ecab7a032f67099e141597c075c7de25f2fb4ebaa32d901add"
+      "bytes": 115462,
+      "sha256": "35faec026d40f4cbdec90ff5cc6da0ebef8b66aa559e2bb03d22f6ec90ffaf03"
     },
     {
       "url": "/manifest.webmanifest",
