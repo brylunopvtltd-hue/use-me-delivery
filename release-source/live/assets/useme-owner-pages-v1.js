@@ -97,7 +97,7 @@ function install(){
  });
  const originalOpen=window.usemeOwnerOpen;
  if(originalOpen&&!originalOpen.__ownerPagesWrapped){
-  const wrapped=async function(){const result=await originalOpen.apply(this,arguments);ensureShell();if(window.myUsemeOwnerAccess!==false)syncView();return result};
+  const wrapped=async function(){const result=await originalOpen.apply(this,arguments);ensureShell();const panel=root();if(panel&&!panel.classList.contains('hidden'))syncView();return result};
   wrapped.__ownerPagesWrapped=true;window.usemeOwnerOpen=wrapped;
  }
  if(location.pathname.startsWith('/owner')&&location.pathname!=='/owner'&&typeof window.usemeOwnerOpen==='function'){
