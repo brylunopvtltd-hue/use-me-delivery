@@ -1,7 +1,7 @@
 {
   "source": "release-source/deployed-worker-bundle.js",
   "assetCount": 68,
-  "totalBytes": 973898,
+  "totalBytes": 973895,
   "assets": [
     {
       "url": "/assets/buy.svg",
@@ -390,8 +390,8 @@
     {
       "url": "/owner-manifest.webmanifest",
       "file": "owner-manifest.webmanifest",
-      "bytes": 462,
-      "sha256": "8424da70f8d43478c270bd4e200c8dfd8714872ab6eb62af55cbcd0f6619ddb1"
+      "bytes": 459,
+      "sha256": "f1010744157c819ed12bc80c29920e0c321b086f766486fdd516ca3b4e600964"
     },
     {
       "url": "/robots.txt",
