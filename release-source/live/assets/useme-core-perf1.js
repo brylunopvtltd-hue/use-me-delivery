@@ -611,7 +611,7 @@ function go(page,opts={}){
  const canonicalUrl=new URL(path,location.origin);canonicalUrl.search='';canonicalUrl.hash='';
  const canonical=document.querySelector('link[rel=\"canonical\"]');if(canonical)canonical.href=canonicalUrl.href;
  const ogUrl=document.querySelector('meta[property=\"og:url\"]');if(ogUrl)ogUrl.content=canonicalUrl.href;
- const robots=document.querySelector('meta[name=\"robots\"]');if(robots)robots.content=['account','team','owner','seller','orders','notifications','placeorder','map','ownerMap','tracking','searchV9','ownerSupport','cart','saved','activity'].includes(page)?'noindex,nofollow':'index,follow';
+ const robots=document.querySelector('meta[name=\"robots\"]');if(robots)robots.content=['account','team','owner','seller','shopApply','orders','notifications','placeorder','map','ownerMap','tracking','searchV9','ownerSupport','cart','saved','activity'].includes(page)?'noindex,nofollow':'index,follow';
  if(!opts.noUrl){
   const method=opts.replace?'replaceState':'pushState';
   if(location.pathname+location.search!==path)history[method]({useme:page},'',path);
