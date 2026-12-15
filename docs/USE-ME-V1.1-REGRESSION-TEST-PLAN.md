@@ -1,0 +1,54 @@
+# USE ME v1.1 — Regression Test Plan
+
+Status: test plan created; execution requires dedicated test accounts and a non-production test environment. Do not use real customer accounts or production money movements as test data.
+
+## Test roles
+- Guest (signed out)
+- Customer
+- Seller applicant (pending approval)
+- Approved seller
+- Staff with limited permissions
+- Owner
+
+## Critical journey matrix
+
+| Area | Test cases | Pass condition |
+|---|---|---|
+| Authentication | Register, login, invalid credentials, expired session, refresh, sign out | Correct validation and session state; no private page/data leaks |
+| Seller onboarding | Apply, pending state, owner approve/reject, approved seller access | Only owner can approve; pending seller cannot publish |
+| Product management | Create/edit product, invalid price, image upload failure, stock update | Seller can manage only their own shop; invalid data rejected server-side |
+| Marketplace | Browse approved shops, unavailable product, stock race, price change | Only approved/available listings shown; server revalidates current price and stock |
+| Cart/checkout | Empty cart, one-shop rule, address missing, double tap, network retry | No duplicate order; explicit validation and final confirmation |
+| Order lifecycle | Accept, prepare, dispatch, complete, cancel, refund request | Only allowed transitions; timestamps and history are accurate |
+| Parcel request | Save draft, submit, owner quote, customer accept/decline, cancel | Draft is not an order; final fee is explicit; each transition is auditable |
+| Payment | COD, receipt upload, invalid receipt, bank verification, refund decision | UI distinguishes submitted, verified, collected, refunded and pending states |
+| Finance | Commission snapshot, seller settlement, report totals | Totals reconcile to verified source records; existing orders are not silently repriced |
+| Notifications | New order event, read/unread, retry, preference opt-out | Only intended recipient sees message; unread count remains consistent |
+| Location | Deny permission, approximate pin, GPS unavailable, revoke consent | No forced page-load permission; user can continue with supported manual entry |
+| Support | Create request, reply, close/reopen | Customer sees only own ticket; staff scope is enforced |
+| Owner/staff RBAC | Attempt each sensitive action with every role | Server denies unauthorized calls even if client UI is manipulated |
+
+## Mobile and accessibility checks
+- 320px, 360px, 390px and 430px viewport widths.
+- Android keyboard open on login, address, search, checkout and support forms.
+- No horizontal page overflow or controls hidden behind bottom navigation.
+- Buttons and inputs have accessible names and visible focus states.
+- Color contrast, text zoom, reduced motion and screen-reader labels.
+- Slow 3G, offline, reconnect, timeout and server-error behavior.
+- No fake live location, fabricated ratings, demo inventory or success messages before server confirmation.
+
+## Evidence required per test
+Record: build/commit SHA, environment, role, test data identifier (non-sensitive), steps, expected result, actual result, screenshot or log reference, pass/fail, defect ID.
+
+## Current known release-branch evidence
+- Finance workflow IIFE parse issue corrected and parse-checked.
+- Owner reports styling restored through a scoped stylesheet.
+- 20 local JavaScript files passed classic-script syntax validation in the previous static audit.
+- Duplicate HTML IDs: none found in the previous static audit.
+- Asset references: 21 JS and 31 CSS references in archived HTML all resolve to the 61-file asset map.
+- Full real-browser journey tests: not yet executed.
+- Role-based live tests: not yet executed.
+- Production database changes: none.
+
+## Release blockers
+Any duplicate order/payment, unauthorized data access, stock oversell, false payment/refund state, seller cross-tenant access, customer location disclosure, broken login, or irrecoverable checkout error blocks release until fixed and retested.
