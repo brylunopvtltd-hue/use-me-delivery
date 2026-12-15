@@ -100,7 +100,7 @@ function initUi(){
  }
 }
 function metricsUpdate(orders,role){
- const node=$('v4ManagerMetrics')||$('v4OwnerOrderStats');if(!node)return;
+ const node=$('v4ManagerMetrics');if(!node)return;
  node.replaceChildren();
  const pending=orders.filter(x=>x.status==='pending').length;
  const active=orders.filter(x=>!closed(x.status)).length;
@@ -300,20 +300,20 @@ function renderManagerOrders(){
  }
 }
 window.loadManagedOrders=async function(){
- const panel=$('managementPanel'),list=$('managedOrders'),ownerList=$('v4OwnerOrdersList');
- if(!ownerList||!db())return;
+ const panel=$('managementPanel'),list=$('managedOrders');
+ if(!panel||!list||!db())return;
  const user=await currentUsemeUser();
- if(!user){panel?.classList.add('hidden');managerOrders=[];for(const box of [list,ownerList].filter(Boolean))box.replaceChildren();return}
+ if(!user){panel.classList.add('hidden');managerOrders=[];for(const box of [$('managedOrders'),$('v4OwnerOrdersList')].filter(Boolean))box.replaceChildren();return}
  const roleResult=await db().rpc('my_useme_role');
- if(roleResult.error){panel?.classList.add('hidden');textStatus('v4OwnerOrdersList','Unable to verify Owner access. Refresh and try again.');return}
+ if(roleResult.error){panel.classList.add('hidden');return}
  usemeRole=roleResult.data||'guest';
- if(usemeRole!=='owner'){panel?.classList.add('hidden');managerOrders=[];for(const box of [list,ownerList].filter(Boolean))box.replaceChildren();return}
- panel?.classList.remove('hidden');
+ if(usemeRole!=='owner'){panel.classList.add('hidden');managerOrders=[];for(const box of [$('managedOrders'),$('v4OwnerOrdersList')].filter(Boolean))box.replaceChildren();return}
+ panel.classList.remove('hidden');
  initUi();
  textStatus('managementRoleNote','Only USE ME Owner handles orders. Pick up from listed shops, purchase items and deliver. Shop partners never see customer order details.');
  const query=db().from('orders').select('id,customer_id,shop_id,service_type,status,recipient_name,recipient_phone,delivery_address,order_notes,created_at,updated_at,delivery_distance_km,delivery_latitude,delivery_longitude,delivery_location_accuracy_m,delivery_location_shared_at,delivery_fee_lkr,items_subtotal_lkr,final_items_subtotal_lkr,final_delivery_fee_lkr,quote_confirmed_at,payment_method,payment_status,payment_reference,payment_verified_at').order('created_at',{ascending:false}).limit(100);
  const {data,error}=await query;
- if(error){for(const box of [list,ownerList].filter(Boolean))box.textContent='Could not load Orders: '+error.message+' · Refresh or sign in again.';return}
+ if(error){for(const box of [$('managedOrders'),$('v4OwnerOrdersList')].filter(Boolean))box.textContent='Could not load Orders: '+error.message+' · Refresh or sign in again.';return}
  managerOrders=data||[];
  const pickupIds=[...new Set(managerOrders.map(o=>o.shop_id).filter(Boolean))];
  managerShops=new Map();managerPickups=new Map();
@@ -330,6 +330,7 @@ window.loadManagedOrders=async function(){
  await collectDetails(managerOrders);
  metricsUpdate(managerOrders,usemeRole);
  renderManagerOrders();
+ await window.loadShopApprovals();
 };
 window.loadShopApprovals=async function(){
  const panel=$('shopApprovalPanel'),box=$('shopApprovalList');
