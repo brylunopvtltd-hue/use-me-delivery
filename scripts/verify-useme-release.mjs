@@ -76,7 +76,7 @@ if (!html.includes('id="usemePasswordResetRequest"') || !html.includes('id="usem
 if (!html.includes('id="authLoginPanel"') || !html.includes('id="authSignupPanel"') || !html.includes('id="authTabLogin"') || !html.includes('id="authTabSignup"')) {
   errors.push('Simple sign-in and create-account tabs are missing.');
 }
-if (!html.includes('useme-core-perf1.js?v=20261215-auth-simple-v4')) {
+if (!html.includes('useme-core-perf1.js?v=20261215-auth-simple-v5')) {
   errors.push('Authentication JavaScript cache key is stale.');
 }
 const accountStart = html.indexOf('<section id="account"');
@@ -136,6 +136,10 @@ if (!html.includes('id="v4OwnerOrdersList"') || !html.includes('id="ownerShopsLi
 const phase4 = await readFile(path.join(root, 'assets/useme-phase4.js'), 'utf8');
 if (!phase4.includes("ownerList=$('v4OwnerOrdersList')") || !phase4.includes('if(!ownerList||!db())return')) {
   errors.push('Owner order loader still depends on the legacy Seller page container.');
+}
+if (!core.includes("if(!panel||!box||!usemeDb||usemeRole!=='owner')return") ||
+    !core.includes("if(!panel||!box||!usemeDb||!await currentUsemeUser())return")) {
+  errors.push('Legacy Owner panel fallbacks are not guarded after page separation.');
 }
 if (!phase4.includes("$('v4ManagerMetrics')||$('v4OwnerOrderStats')")) {
   errors.push('Owner order statistics are not connected to the dedicated Owner page.');
