@@ -69,3 +69,11 @@ After the feature work: Data Accuracy Verification, Production Deployment, then 
 3. Build and verify the Phase 8 dispatcher only after its provider credentials and secure server-side secret are available.
 4. Finish Phases 9–10, then perform Data Accuracy Verification and Production Deployment.
 5. Run the complete Phase 11 page-by-page quality gate after all feature work is complete.
+
+
+## Production deployment
+
+- Owner App shell refresh and current Phase 1–10 branch bundle deployed 2026-12-15 11:23 UTC.
+- Active Worker Version 162 (`925e858d-3ee6-4033-8e69-409cc3e27f4a`), 100% traffic; deployment ID `35362a28-9151-4f0c-9b1e-d1907af0eaed`.
+- Preserved `GMAIL_APP_PASSWORD`; verified 66 assets, route references, navigation CSS/JS, and cache version markers.
+- Visual/authenticated page-by-page Phase 11 QA remains pending.
