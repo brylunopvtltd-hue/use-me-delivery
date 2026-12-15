@@ -1,7 +1,7 @@
 {
   "source": "release-source/deployed-worker-bundle.js",
   "assetCount": 66,
-  "totalBytes": 934882,
+  "totalBytes": 935006,
   "assets": [
     {
       "url": "/assets/buy.svg",
@@ -234,8 +234,8 @@
     {
       "url": "/assets/useme-reference-complete-v1.js",
       "file": "assets/useme-reference-complete-v1.js",
-      "bytes": 8854,
-      "sha256": "839586586e29b80eae71ad90b4fa2f1494e6a6fc2e90d514f56ae17f77ddf121"
+      "bytes": 8978,
+      "sha256": "5f23eee39e159c35fa7c4af62a44cc6576a3d5c208c993b10ad02b059c9c275a"
     },
     {
       "url": "/assets/useme-reference.svg",
@@ -373,7 +373,7 @@
       "url": "/index.html",
       "file": "index.html",
       "bytes": 115786,
-      "sha256": "91195c5c4f44a9c219ec8ae94dc7324b1f179cad60e29d27ed2d0d870baf2702"
+      "sha256": "61b6968090a77d128e191bd019e8e855a7cd2882d0e12a4fad2358e8e0dff27d"
     },
     {
       "url": "/manifest.webmanifest",
