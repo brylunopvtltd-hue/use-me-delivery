@@ -1,0 +1,114 @@
+
+/* USE ME — iOS Settings visual system, 2026-10-17.
+   Presentation only: keep orders, authentication, role permissions and handlers unchanged. */
+:root{--ios-blue:#007aff;--ios-green:#34c759;--ios-red:#ff3b30;--ios-label:#1c1c1e;--ios-secondary:#6c6c70;--ios-bg:#f2f2f7;--ios-separator:#d1d1d6;--ios-group:#fff;--bg:var(--ios-bg);--line:#e5e5ea;--muted:var(--ios-secondary);--ink:var(--ios-label);--shadow:0 3px 20px #22232909}
+html{color-scheme:light;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;background:var(--ios-bg);color:var(--ios-label);letter-spacing:-.15px}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button{transition:background .16s ease,opacity .16s ease,transform .16s ease}
+button:hover{transform:none}
+button:active,a:active{opacity:.78}
+button:disabled{opacity:.45!important;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #007aff80;outline-offset:2px}
+header{background:#f9f9fbde;border-color:#d1d1d664;backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);box-shadow:none}
+header .round{border-radius:50%;background:#e9e9ed;color:#007aff;display:grid;place-items:center}
+header .round:hover{background:#dedee4}
+.brand img{border-radius:13px}
+.shell{max-width:1180px}
+.page h1{letter-spacing:-1px;font-weight:800}
+.page h2{font-weight:750}
+.section-head h2{font-size:19px}
+.card,.shop-card,.v3-product-card,.v3-cart-row,.v3-cart-empty,.v3-empty-market{border-radius:20px;background:#fff;border:1px solid #e5e5eb;box-shadow:0 2px 12px #20212b08}
+.card:hover,.shop-card:hover{box-shadow:0 4px 14px #2223290d}
+.btn,button.btn,.v3-add-cart,.v3-cart-empty button,.v3-empty-market button{background:#007aff;color:#fff;border:0;border-radius:13px;min-height:44px;padding:11px 17px;font-weight:700;box-shadow:none}
+.btn.dark,button.btn.dark{background:#1c1c1e;color:#fff}
+.btn.soft,button.btn.soft{background:#e9e9ee;color:#007aff}
+.btn:hover,.v3-add-cart:hover{box-shadow:none;filter:brightness(.97)}
+.btn:disabled,.v3-add-cart:disabled{filter:grayscale(.4)}
+a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.tabs{background:#e6e6eb;padding:4px;border-radius:12px;gap:3px;margin:12px 0;scrollbar-width:none}
+.tabs button{border:0;border-radius:9px;background:transparent;box-shadow:none;color:#53535b;min-height:36px;padding:9px 15px;font-weight:650}
+.tabs button.selected{background:#fff;color:#1c1c1e;box-shadow:0 1px 4px #14151d1d}
+.pill,.tag{border-radius:100px;font-weight:650;letter-spacing:0}
+.field :is(input,textarea,select),.form :is(input,textarea,select),.card :is(input:not([type=checkbox]):not([type=radio]),textarea,select){border-radius:12px;border:1px solid #d7d7df;background:#fafafc;min-height:44px;padding:10px 12px}
+:is(input,textarea,select):focus{border-color:#007aff!important;outline:3px solid #007aff20}
+:is(input[type=checkbox],input[type=radio]){accent-color:#34c759}
+.action{border-radius:17px;background:#fff;border:1px solid #e5e5eb;box-shadow:none;padding:17px 18px}
+.action:after{content:"›";font-family:inherit;font-size:28px;color:#c7c7cc;right:18px;top:50%;transform:translateY(-50%)}
+.action .emoji{border-radius:13px;box-shadow:none}
+.action small{color:#8e8e93;font-size:12px}
+#profile .grid{display:flex;flex-direction:column;gap:0;border-radius:17px;overflow:hidden;background:#fff;border:1px solid #e5e5eb}
+#profile .grid .action{border-radius:0;border:0;box-shadow:none;display:grid;grid-template-columns:48px minmax(0,1fr) 18px;align-items:center;gap:0 14px;padding:13px 18px;min-height:70px;font-size:15px}
+#profile .grid .action+.action{border-top:1px solid #e5e5eb}
+#profile .grid .action .emoji{width:42px;height:42px;font-size:22px;margin:0;grid-row:span 2}
+#profile .grid .action small{margin:2px 0 0;grid-column:2;line-height:1.35}
+#profile .grid .action:after{grid-column:3;grid-row:1/span 2;position:static;transform:none;justify-self:end}
+#profile .grid .action:active{background:#f2f2f7}
+#profile .section-head{margin:29px 0 10px}
+#profile .section-head h2{font-size:13px;text-transform:uppercase;letter-spacing:.7px;color:#73737a;font-weight:650}
+#profile .card{box-shadow:none}
+.ref3-services .ref3-service{border-radius:19px;box-shadow:0 3px 13px #101f300c}
+.ref3-service-body i{color:#007aff}
+.v3-product-card .v3-add-cart{border-radius:11px}
+.v3-cart-controls button{background:#e9e9ee;color:#007aff;border-radius:9px}
+.v3-cart-controls .v3-cart-remove{background:#fff0ef;color:#ff3b30}
+#liveCartSummary{background:#f2f2f7;color:#1c1c1e;border:1px solid #e5e5eb;border-radius:15px}
+nav.bottom,nav.ref3-bottom{background:#ffffffdf!important;backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border-top:1px solid #c7c7cc66!important;box-shadow:0 -5px 20px #0f17300b!important;padding-bottom:max(env(safe-area-inset-bottom),6px)!important}
+nav.bottom a,nav.ref3-bottom a{color:#8e8e93}
+nav.bottom a.active,nav.ref3-bottom a.active{color:#007aff!important}
+nav.bottom a strong,nav.ref3-bottom a strong{transition:transform .15s ease}
+nav.bottom a:active strong,nav.ref3-bottom a:active strong{transform:scale(.93)}
+/* iPhone Settings: grouped controls in Owner Console */
+#owner .owner-console-top h2,#owner .owner-section-head h2{color:#1c1c1e;letter-spacing:-.65px;font-weight:800}
+#owner .owner-console-top p,#owner .owner-section-head p{color:#6c6c70}
+#owner .owner-tab-strip{background:#e4e4e9;border-radius:13px;padding:4px;gap:3px;margin-bottom:15px;scrollbar-width:none}
+#owner .owner-tab-strip button{background:transparent;color:#64646c;box-shadow:none;border:0;border-radius:9px;min-height:40px;padding:10px 12px;font-weight:650}
+#owner .owner-tab-strip button.selected{background:white;color:#007aff;border:0;box-shadow:0 1px 4px #17182221}
+#owner .owner-tab-panel{background:transparent}
+#owner .owner-form-panel{background:#fff;border:1px solid #e5e5ea;box-shadow:none;border-radius:19px;padding:20px}
+#owner .owner-form-panel h3{color:#1c1c1e;font-size:17px;font-weight:750}
+#owner .owner-form-panel h3:not(:first-child){margin-top:24px}
+#owner .owner-form-panel label:not(.owner-checkbox):not(.owner-switch){color:#3a3a3c;font-size:13px;font-weight:650}
+#owner :is(.owner-toolbar,.owner-form-panel) :is(input:not([type=checkbox]),select,textarea){background:#f7f7fa;color:#1c1c1e;border-color:#d1d1d6;border-radius:12px;min-height:44px}
+#owner .owner-settings-grid{gap:10px 14px}
+#owner .owner-switch{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:15px;min-height:68px;background:#fff;padding:12px 14px;margin:0;border:0;border-bottom:1px solid #e5e5ea;border-radius:0}
+#owner .owner-switch:first-of-type{border-radius:13px 13px 0 0}
+#owner .owner-switch:has(+.owner-switch){border-bottom:1px solid #e5e5ea}
+#owner .owner-switch span{order:0;flex:1;color:#1c1c1e;min-width:0;gap:4px}
+#owner .owner-switch b{font-size:14px;font-weight:650}
+#owner .owner-switch small{font-size:11px;color:#8e8e93;line-height:1.35}
+#owner .owner-switch input[type=checkbox]{order:1;flex:0 0 51px;appearance:none;-webkit-appearance:none;position:relative;width:51px;height:31px;margin:0;border-radius:20px;border:1px solid #d1d1d6;background:#e9e9eb;cursor:pointer;transition:background .18s ease,border-color .18s ease}
+#owner .owner-switch input[type=checkbox]:before{content:"";position:absolute;top:2px;left:2px;width:25px;height:25px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .18s ease}
+#owner .owner-switch input[type=checkbox]:checked{background:#34c759;border-color:#34c759}
+#owner .owner-switch input[type=checkbox]:checked:before{transform:translateX(20px)}
+#owner .owner-switch input[type=checkbox]:focus-visible{outline:3px solid #007aff7a;outline-offset:3px}
+#owner .owner-btn,#owner .owner-btn.primary{border-radius:12px;background:#007aff;color:white;border-color:#007aff;box-shadow:none;min-height:43px;padding:11px 17px;font-weight:700}
+#owner .owner-btn.soft{background:#e9e9ee;color:#007aff;border-color:transparent}
+#owner .owner-btn.danger{background:#ffeded;color:#d12b24;border-color:transparent}
+#owner .owner-metric,#owner .owner-tool-card,#owner .owner-security-grid article,#owner .owner-record,#owner .owner-audit-record{background:#fff;border-color:#e5e5ea;border-radius:18px;box-shadow:none}
+#owner .owner-metric:nth-child(n){background:#fff}
+#owner .owner-metric b{color:#1c1c1e}
+#owner .owner-setting-warning{background:#fff6dd;color:#795415;border:1px solid #ffe2a1;border-radius:12px}
+#owner .owner-security-grid p{color:#6c6c70}
+#owner .owner-security-grid h3{color:#1c1c1e}
+#owner .owner-console-hero{border-radius:23px;box-shadow:none}
+#owner .owner-console-hero .owner-hero-quick a{border-radius:11px}
+#owner :is(.owner-actions,.owner-toolbar) button:active{transform:scale(.98)}
+@media(max-width:640px){
+ header{padding-top:max(9px,env(safe-area-inset-top));padding-bottom:9px}
+ .shell{padding:17px 12px 110px}
+ .card{padding:17px}
+ .page h1{font-size:29px}
+ .action{min-height:60px}
+ #owner.page{padding:0}
+ #owner .owner-console-hero{padding:23px 19px;min-height:180px;border-radius:20px}
+ #owner .owner-console-hero h1{font-size:32px}
+ #owner .owner-tab-strip{position:relative}
+ #owner .owner-settings-grid{grid-template-columns:1fr}
+ #owner .owner-form-panel{padding:17px 13px}
+ #owner .owner-switch{padding:11px 6px}
+ #owner .owner-switch span{max-width:calc(100% - 62px)}
+ #owner .owner-tab-strip button{font-size:11px;padding:9px 11px}
+ #profile .grid .action{padding:12px 15px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}

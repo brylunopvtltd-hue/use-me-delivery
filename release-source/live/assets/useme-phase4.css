@@ -1,0 +1,207 @@
+/* USE ME Phase 4 — order management & customer lifecycle. Scoped to non-home pages only. */
+#seller .v4-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:14px 0 19px}
+#seller .v4-metric{background:linear-gradient(150deg,#f1f6ff,#ffffff);border:1px solid #e1e9f7;padding:17px 15px;border-radius:20px;display:flex;flex-direction:column;gap:6px}
+#seller .v4-metric span{font-size:12px;font-weight:750;color:#55708d}
+#seller .v4-metric strong{font-size:clamp(23px,3.3vw,32px);line-height:1.1;color:#0a214b;letter-spacing:-.5px}
+#seller .v4-orders-toolbar{display:grid;grid-template-columns:1fr minmax(140px,190px) auto;gap:10px;align-items:center;margin:14px 0 20px}
+#seller .v4-orders-toolbar input,#seller .v4-orders-toolbar select{width:100%;min-width:0;border:1px solid #dfe7f4;border-radius:14px;background:#f8fbff;padding:13px 12px;min-height:45px;font:inherit;color:#10274a}
+#seller .v4-shop-stats{font-size:13px;font-weight:900;letter-spacing:.1px;color:#174e63;margin:14px 0;padding:13px;background:#effbf5;border-radius:14px}
+#seller .v4-shop-row{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:16px 19px;border:1px solid #e5eaf3;border-radius:19px;background:#fff;margin:10px 0}
+#seller .v4-shop-row h4{font-size:16px;line-height:1.3;color:#0a2141;margin:0 0 6px}
+#seller .v4-shop-actions{display:flex;flex-wrap:wrap;gap:7px}
+#seller .v4-shop-actions .btn{font-size:12px;min-height:37px;border-radius:12px}
+:is(#seller,#orders,#owner) .v4-order-card{background:#fff;border:1px solid #e7ecf5;border-radius:23px;padding:20px 22px;margin-bottom:13px;box-shadow:0 6px 20px #192f530b}
+:is(#seller,#orders,#owner) .v4-order-heading{display:flex;align-items:start;justify-content:space-between;gap:8px;margin-bottom:15px}
+:is(#seller,#orders,#owner) .v4-order-heading h3{font-size:clamp(17px,2.9vw,21px);font-weight:900;letter-spacing:-.45px;color:#132848;margin:4px 0}
+:is(#seller,#orders,#owner) .v4-muted{font-size:11px;color:#71849a;line-height:1.45}
+:is(#seller,#orders,#owner) .v4-status{display:inline-flex;align-items:center;font-weight:900;font-size:11px;border-radius:999px;padding:7px 12px;text-transform:capitalize;letter-spacing:.2px;white-space:nowrap;background:#eff3f8;color:#425576}
+:is(#seller,#orders,#owner) .v4-status-pending{background:#fff0c7;color:#7f5300}
+:is(#seller,#orders,#owner) .v4-status-accepted{background:#dceeff;color:#09588e}
+:is(#seller,#orders,#owner) .v4-status-preparing{background:#e9e5fc;color:#6541a6}
+:is(#seller,#orders,#owner) .v4-status-ready{background:#d9f8f1;color:#0c7560}
+:is(#seller,#orders,#owner) .v4-status-out_for_delivery{background:#d9f4ff;color:#026c97}
+:is(#seller,#orders,#owner) .v4-status-delivered{background:#dff8e5;color:#157343}
+:is(#seller,#orders,#owner) .v4-status-cancelled{background:#ffe8e8;color:#a52a2a}
+:is(#seller,#orders,#owner) .v4-order-recipient{font-size:13px;line-height:1.6;color:#47566a;margin:0 0 14px;overflow-wrap:anywhere}
+:is(#seller,#orders,#owner) .v4-quote-summary{display:flex;flex-direction:column;gap:6px;background:#f5f8ff;padding:14px 16px;border-radius:16px;border:1px solid #edf2fb}
+:is(#seller,#orders,#owner) .v4-quote-summary>small:first-child{font-size:12px;font-weight:850;color:#405878}
+:is(#seller,#orders,#owner) .v4-quote-summary>strong{font-size:clamp(23px,3.6vw,30px);font-weight:950;line-height:1.15;letter-spacing:-.8px;color:#067150}
+:is(#seller,#orders,#owner) .v4-order-note{font-size:13px;background:#fff8e7;color:#685029;border-radius:12px;padding:10px 12px}
+:is(#seller,#orders,#owner) .v4-timeline{border-left:2px solid #dce6f5;margin:20px 3px 14px 11px;padding-left:16px;display:grid;gap:10px}
+:is(#seller,#orders,#owner) .v4-timeline-heading{font-size:12px;font-weight:850;color:#274363;margin-bottom:3px}
+:is(#seller,#orders,#owner) .v4-event{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 12px;position:relative;color:#34506a;font-size:12px}
+:is(#seller,#orders,#owner) .v4-event:before{content:'';position:absolute;left:-22px;top:5px;width:9px;height:9px;border:2px solid #fff;border-radius:99px;background:#13ad7a;box-shadow:0 0 0 1px #a7dcca}
+:is(#seller,#orders,#owner) .v4-event b{font-size:12px}
+:is(#seller,#orders,#owner) .v4-order-details{background:#fff;border-radius:13px;border:1px solid #e9eff8;padding:10px 13px;margin-top:13px}
+:is(#seller,#orders,#owner) .v4-order-details summary{cursor:pointer;color:#0d5f94;font-weight:850;font-size:13px}
+:is(#seller,#orders,#owner) .v4-order-details p{margin:9px 0 0;font-size:12px;color:#445873}
+:is(#seller,#orders,#owner) .v4-quote-form{margin-top:16px;background:#fef9ec;border-radius:17px;padding:17px;border:1px solid #f5e8bf}
+:is(#seller,#orders,#owner) .v4-quote-form h4{font-size:16px;color:#2c3244;margin:0 0 13px}
+:is(#seller,#orders,#owner) .v4-quote-fields{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:12px}
+:is(#seller,#orders,#owner) .v4-quote-fields label{font-size:12px;font-weight:750;color:#47546d;display:flex;gap:7px;flex-direction:column}
+:is(#seller,#orders,#owner) .v4-quote-fields input{min-width:0;width:100%;min-height:43px;padding:10px 12px;border-radius:12px;background:white;border:1px solid #d8deea;color:#153253}
+:is(#seller,#orders,#owner) .v4-quote-fields input:disabled{background:#e7e9ed;color:#52687b}
+:is(#seller,#orders,#owner) .v4-status-controls,:is(#seller,#orders,#owner) .v4-customer-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px 12px;margin-top:13px}
+:is(#seller,#orders,#owner) .v4-status-controls select{border:1px solid #dce4f0;border-radius:13px;min-height:44px;min-width:165px;padding:9px 10px;background:#fff;color:#102643}
+:is(#seller,#orders,#owner) .v4-status-controls .btn,:is(#seller,#orders,#owner) .v4-customer-actions .btn{font-weight:850;border-radius:13px;min-height:41px}
+:is(#seller,#orders,#owner) .v4-operation-status{font-size:12px;color:#a44527;overflow-wrap:anywhere}
+#orders .v4-customer-order{max-width:930px;margin-left:auto;margin-right:auto}
+#orders .v4-highlight-order{outline:3px solid #f8b933;outline-offset:2px}
+#orders .v4-customer-order>small:last-child{display:block;margin-top:15px}
+#notifications .v4-notice-actions{display:flex;justify-content:flex-end;margin:6px 3px 15px}
+#notifications .v4-notification{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;background:#fff;border:1px solid #e5ebf5;padding:17px 20px;border-radius:20px;box-shadow:0 6px 18px #142a480b;margin:11px 0}
+#notifications .v4-notification.v4-unread{border-left:5px solid #f7b928}
+#notifications .v4-notification.v4-read{opacity:.82}
+#notifications .v4-notice-content{min-width:0;flex:1}
+#notifications .v4-notice-content h3{margin:0 0 7px;font-size:16px;color:#14294b}
+#notifications .v4-notice-content p{font-size:13px;line-height:1.55;color:#53627a;margin:0 0 7px;overflow-wrap:anywhere}
+#notifications .v4-notice-buttons{display:flex;flex-wrap:wrap;gap:7px}
+#notifications .v4-notice-buttons button{min-height:36px;font-size:11px;padding:8px 11px;border-radius:12px}
+:is(#seller,#orders,#notifications) .v4-empty{padding:34px 18px;border:1px dashed #d3def0;border-radius:21px;background:#f9fbff;text-align:center}
+:is(#seller,#orders,#notifications) .v4-empty-icon{font-size:42px}
+:is(#seller,#orders,#notifications) .v4-empty h3{font-size:20px;color:#1b3655;margin:7px 0}
+:is(#seller,#orders,#notifications) .v4-empty p{font-size:13px;color:#71839a;line-height:1.5}
+:is(#seller,#orders,#notifications) .v4-empty button{margin:auto}
+@media(max-width:680px){
+ #seller .v4-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #seller .v4-orders-toolbar{grid-template-columns:1fr 1fr}
+ #seller .v4-orders-toolbar input{grid-column:1/-1}
+ #seller .v4-shop-row{align-items:stretch;flex-direction:column}
+ :is(#seller,#orders,#owner) .v4-order-card{padding:15px 13px;border-radius:18px}
+ :is(#seller,#orders,#owner) .v4-order-heading{align-items:flex-start}
+ :is(#seller,#orders,#owner) .v4-order-heading h3{font-size:15px}
+ :is(#seller,#orders,#owner) .v4-quote-fields{grid-template-columns:1fr}
+ #notifications .v4-notification{padding:13px 14px;flex-direction:column}
+ #notifications .v4-notice-buttons{justify-content:flex-start}
+}
+
+
+/* USE ME Owner-managed store pickup & order notification actions */
+#seller #shopPickupPanel{margin:14px 0 20px;padding:22px;border-radius:22px;border:1px solid #e3eaf4;background:#fff}
+#seller #shopPickupPanel h2{color:#132746;margin:0 0 10px}
+#seller #shopPickupPanel .field{margin:11px 0}
+#seller #shopPickupPanel .btn{margin-top:13px}
+#seller #shopPickupPanel #pickupShopStatus{font-size:13px;color:#215c46;margin-top:12px}
+:is(#seller,#owner) .v4-pickup-box{margin:15px 0 13px;padding:16px;border-radius:18px;background:linear-gradient(120deg,#eafaf3,#f1f7ff);border:1px solid #d3eddd;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+:is(#seller,#owner) .v4-pickup-box .v4-pickup-kicker{color:#066343;font-size:10px;letter-spacing:.8px;font-weight:950}
+:is(#seller,#owner) .v4-pickup-box h4{font-size:18px;font-weight:950;color:#16314a;margin:0}
+:is(#seller,#owner) .v4-pickup-box p{color:#38516b;font-size:13px;line-height:1.55;margin:0;overflow-wrap:anywhere}
+:is(#seller,#owner) .v4-pickup-box .v4-pickup-link{display:inline-flex;text-decoration:none;color:#0c6653;font-weight:850;font-size:12px;padding:8px 12px;border-radius:11px;background:#fff;border:1px solid #cde9df;margin-top:4px}
+:is(#seller,#owner) .v4-owner-whatsapp-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:15px 0 5px}
+:is(#seller,#owner) .v4-owner-whatsapp-tools .v4-whatsapp-share{background:#128c60;color:#fff!important;border-radius:13px;font-weight:900;min-height:40px;padding:10px 13px;display:inline-flex;align-items:center;text-decoration:none}
+:is(#seller,#owner) .v4-owner-whatsapp-tools .btn.soft{border-radius:13px;font-size:12px}
+:is(#seller,#owner) .v4-owner-whatsapp-tools small{flex:1 1 100%;font-size:11px;line-height:1.5}
+#seller .v4-shop-row .v4-shop-pickup-summary{font-size:12px;line-height:1.55;color:#36546e;margin-top:7px}
+#seller .v4-shop-row .v4-pickup-missing{color:#aa5c18;font-weight:850}
+@media(max-width:600px){#seller #shopPickupPanel{padding:15px}:is(#seller,#owner) .v4-pickup-box{padding:13px}:is(#seller,#owner) .v4-owner-whatsapp-tools .btn{font-size:11px}}
+
+
+/* USE ME V3 GPS — voluntary one-time location sharing, scoped to forms and owner route maps. */
+.useme-gps-box{margin:15px 0 17px;padding:16px;border:1px solid #d6e9ec;border-radius:18px;background:linear-gradient(122deg,#eaf8ff,#f0fff3)}
+.useme-gps-box strong{display:block;color:#0c3d56;font-size:15px;font-weight:900}
+.useme-gps-box p{font-size:12px;line-height:1.55;color:#49677c;margin:9px 0 12px}
+.useme-gps-box .useme-gps-buttons{display:flex;flex-wrap:wrap;gap:8px}
+.useme-gps-box .useme-gps-buttons button{border:1px solid #cde3e7;background:#fff;color:#134c66;min-height:39px;border-radius:12px;font-weight:850;font-size:12px;padding:9px 12px;white-space:normal}
+.useme-gps-box .useme-gps-buttons button:first-child{background:#137a8d;color:#fff;border-color:#137a8d}
+.useme-gps-box .useme-gps-buttons button:disabled{opacity:.4;cursor:not-allowed}
+.useme-gps-box .useme-gps-status{margin:12px 0 0;color:#146c50;font-weight:750;font-size:12px;overflow-wrap:anywhere}
+.useme-saved-gps-status{font-size:12px;color:#06724d;line-height:1.5;font-weight:750}
+#orders .v4-customer-location{background:#eefaef;border:1px solid #d4eadd;border-radius:17px;padding:14px 16px;margin:14px 0;display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+#orders .v4-customer-location strong{flex:1 1 100%;color:#145844;font-weight:900}
+#orders .v4-customer-location p{flex:1 1 100%;color:#396958;font-size:12px;line-height:1.5;margin:0}
+#orders .v4-customer-location button{font-size:12px;min-height:36px;padding:9px 12px;border-radius:12px}
+#seller .v4-gps-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+#seller .v4-gps-status small{background:#ebf4ff;color:#16466a;padding:7px 10px;border-radius:13px;font-weight:750;font-size:12px}
+#seller .v4-gps-status button{border-radius:13px;min-height:39px}
+body.useme-map-open{overflow:hidden}
+.useme-map-overlay{position:fixed;inset:0;z-index:99999;background:#061429d6;display:flex;align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(5px)}
+.useme-map-dialog{width:min(100%,970px);max-height:calc(100dvh - 28px);background:#fff;border-radius:23px;box-shadow:0 18px 60px #050d24bd;display:flex;flex-direction:column;overflow:hidden}
+.useme-map-dialog-top{padding:14px 17px;display:flex;gap:12px;align-items:center;justify-content:space-between;background:#071c3d;color:#fff}
+.useme-map-dialog-title{font-size:clamp(14px,2vw,19px);font-weight:950;line-height:1.3;color:#fff}
+.useme-map-close{padding:9px 12px;border-radius:11px;background:#fff;color:#12334d;font-weight:900;font-size:13px;white-space:nowrap}
+.useme-map-main{padding:12px 13px 17px;overflow-y:auto;scrollbar-width:thin}
+.useme-map-canvas{width:100%;height:clamp(270px,47vh,490px);min-height:270px;background:#e8f3f7;border-radius:16px;overflow:hidden;position:relative;z-index:0}
+.useme-map-canvas.useme-map-no-coords{display:grid;place-items:center;padding:24px;text-align:center;font-weight:800;font-size:14px;color:#355f71;line-height:1.7}
+.useme-map-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.useme-map-button{background:#f4f8fe;color:#093f65;border:1px solid #d7e5f3;padding:11px 12px;font-size:12px;font-weight:900;border-radius:12px;min-height:43px;line-height:1.4}
+.useme-map-button:first-of-type{background:#ffc421;border-color:#ffc421;color:#13213a}
+.useme-map-button:disabled{opacity:.5}
+.useme-map-details{flex:1 1 100%;background:#f3f8ff;border-radius:12px;padding:12px 14px;font-size:12px;color:#3a5873;line-height:1.6;overflow-wrap:anywhere}
+.useme-map-status{font-size:11px;line-height:1.5;color:#6b7e95;margin:12px 0 0}
+.useme-map-pin{background:transparent;border:0!important}
+.useme-map-pin span{display:grid;place-items:center;width:36px;height:36px;border:3px solid #fff;border-radius:50% 50% 50% 5%;transform:rotate(-45deg);color:#fff;font-size:17px;box-shadow:0 3px 14px #0d254f50}
+@media(max-width:560px){
+ .useme-gps-box{padding:13px;margin:12px 0}
+ .useme-gps-box .useme-gps-buttons{gap:7px}
+ .useme-gps-box .useme-gps-buttons button{font-size:11px;flex:1 1 auto}
+ .useme-map-overlay{padding:7px}
+ .useme-map-dialog{max-height:calc(100dvh - 14px);border-radius:16px}
+ .useme-map-main{padding:8px 8px 13px}
+ .useme-map-canvas{height:45vh;min-height:240px}
+ .useme-map-actions{gap:7px}
+ .useme-map-button{padding:9px 10px;font-size:11px}
+ .useme-map-dialog-top{padding:11px}
+}
+
+/* Phase 5: stock transparency and Owner availability confirmation */
+.v5-owner-availability-check{
+ display:flex!important;align-items:flex-start!important;gap:10px!important;
+ margin:13px 0 9px;padding:13px 14px;
+ border-radius:14px;border:1px solid #c6ddf7;
+ background:linear-gradient(130deg,#edf7ff,#f6faff);
+ font-size:12.5px;line-height:1.5;color:#20476b;
+}
+.v5-owner-availability-check input{
+ width:19px!important;height:19px!important;min-width:19px;
+ accent-color:#1680ee;flex-shrink:0;margin:2px 0 0;
+}
+.v5-availability-note{
+ font-size:12px;line-height:1.55;color:#30577d;
+ background:#f0f7ff;border:1px solid #d5e9fc;
+ border-radius:12px;padding:11px 13px;margin:10px 0 13px;
+}
+.v3-stock-badge{color:#355e83!important}
+
+/* Phase 5 — notification badge + safely visible unavailable products */
+html body nav.bottom.ref3-bottom > a[data-page="account"]{position:relative!important}
+html body .v5-nav-unread{
+ position:absolute;top:0;right:6px;z-index:3;
+ display:inline-grid;place-items:center;
+ min-width:18px;height:18px;padding:0 3px;box-sizing:border-box;
+ border-radius:999px;border:1.5px solid #fff;
+ background:#e63946;color:#fff;
+ font:700 10px/1 system-ui,sans-serif;
+ box-shadow:0 2px 6px #68192945;
+ pointer-events:none;
+}
+html body .v5-nav-unread[hidden]{display:none!important}
+html body .v5-unavailable-product .v3-stock-badge{color:#ad4a38!important}
+html body .v5-unavailable-product .v3-add-cart{
+ opacity:.56;cursor:not-allowed!important;pointer-events:none;
+ filter:grayscale(.3)
+}
+
+/* USE ME Owner Orders Command Center: first-class private order operations */
+#owner .v4-owner-orders-head{border-radius:21px;border:1px solid #fff;background:linear-gradient(130deg,#eaf5ff,#eef4fe,#fff);padding:17px;margin:0 0 13px;box-shadow:0 7px 20px #28578113}
+#owner .v4-owner-orders-head h2{font-size:19px;margin:0 0 8px;color:#163c68}
+#owner .v4-owner-orders-head p{font-size:12px;color:#5f7491;margin:0;line-height:1.6}
+#owner .v4-owner-order-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+#owner .v4-owner-order-stat{background:#fff;border:1px solid #dde9f8;border-radius:15px;padding:11px;display:flex;flex-direction:column;gap:4px}
+#owner .v4-owner-order-stat b{font-size:21px;color:#116ac3;font-weight:860}
+#owner .v4-owner-order-stat small{font-size:10px;color:#6f85a1}
+#owner .v4-owner-order-toolbar{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:8px;margin:14px 0}
+#owner .v4-owner-order-toolbar input,#owner .v4-owner-order-toolbar select{width:100%;min-width:0;min-height:43px;box-sizing:border-box;font-size:12px;border:1px solid #d8e5f3;border-radius:12px;background:#fff;color:#21405f;padding:9px 10px}
+#owner .v4-owner-order-toolbar button{border:1px solid #bfd9f6;border-radius:12px;background:#eaf5ff;color:#086fca;font-size:12px;font-weight:750;padding:9px 12px;cursor:pointer}
+#owner .v4-owner-order-help{font-size:12px;line-height:1.5;color:#587492;border-radius:13px;padding:10px 12px;background:#f3f8ff;border:1px solid #dceafa;margin:13px 0}
+#owner .v4-order-card{min-width:0}
+#owner .v4-order-card details[open]{background:linear-gradient(140deg,#fff,#f4faff)}
+#owner .v4-order-card .v4-quote-form,#owner .v4-order-card .v4-status-controls{max-width:100%}
+#owner .v4-order-card .v4-pickup-box{margin:13px 0}
+#owner .v4-order-card .v4-owner-whatsapp-tools .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+#owner .v4-order-card .v4-status-controls select{width:100%;min-height:43px;background:#fff;border-radius:12px;border:1px solid #dce6f1;color:#234364;padding:8px}
+#owner .v4-owner-orders-list{display:flex;flex-direction:column;gap:12px}
+#owner .v4-owner-orders-list .v4-order-card{margin-bottom:0}
+@media(max-width:640px){#owner .v4-owner-order-toolbar{grid-template-columns:1fr 1fr}#owner .v4-owner-order-toolbar input{grid-column:1/-1}#owner .v4-owner-order-toolbar button{grid-column:1/-1}#owner .v4-owner-order-stats{gap:6px}#owner .v4-owner-order-stat{padding:8px}#owner .v4-owner-order-stat b{font-size:18px}#owner .v4-owner-order-stat small{font-size:9px}}
+
+/* Owner order details incomplete: actionable safety state */
+.v4-order-data-warning{background:#fff3e8;border:1px solid #e5c4a4;border-radius:13px;color:#8a4b18;font-size:12px;line-height:1.6;margin:8px 0 13px;padding:12px 14px}

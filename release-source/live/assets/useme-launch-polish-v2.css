@@ -1,0 +1,17 @@
+/* USE ME mobile commerce cleanup — 2026-12-14 */
+/* Shop should focus on products, not legacy service promos or repeated department grids. */
+
+#buy .v7-trust{margin-top:14px}
+#buy .useme-promotions .useme-promo-ticker:empty,#buy .useme-promotions .useme-promo-carousel:empty,#buy .useme-promotions>div:empty{display:none!important}
+/* Order screen: compact, readable header without a cropped decorative image. */
+#orders .v3-stage-orders{min-height:0!important;padding:18px 18px 16px!important;display:block!important}
+#orders .v3-stage-orders .v3-stage-art{display:none!important}
+#orders .v3-stage-orders .v3-stage-copy{max-width:none!important}
+#orders .v3-stage-orders h1{font-size:clamp(25px,6vw,34px)!important;margin:0 0 7px!important}
+#orders .v3-stage-orders p{font-size:14px!important;margin:0 0 12px!important}
+#orders #v8CustomerDeliveryBlock{margin-top:14px}
+/* Keep the fixed navigation clear of the last product, order, and action. */
+.shell{padding-bottom:calc(154px + env(safe-area-inset-bottom))!important}
+.page{scroll-margin-bottom:calc(150px + env(safe-area-inset-bottom))}
+nav.bottom.ref3-bottom{padding-bottom:max(12px,env(safe-area-inset-bottom))!important}
+@media(max-width:600px){#buy .v7-live-heading{margin-top:18px}#buy .useme-shop-filterbar{gap:8px}#orders .v8-row{align-items:stretch;flex-wrap:wrap}#orders #v8CustomerOrderPick{min-width:0;width:100%}#orders #v8IssuePin{width:100%}}

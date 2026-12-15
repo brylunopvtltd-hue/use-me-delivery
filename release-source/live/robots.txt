@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Disallow: /owner
+Disallow: /seller
+Disallow: /team
+Disallow: /profile
+Disallow: /orders
+Disallow: /cart
+Disallow: /tracking
+Disallow: /map
+Disallow: /search
+Disallow: /notifications
+Disallow: /activity
+Disallow: /saved
+Disallow: /order/new
+Disallow: /owner/
+Sitemap: https://use-me-superapp-web.bryluno-zunora.workers.dev/sitemap.xml

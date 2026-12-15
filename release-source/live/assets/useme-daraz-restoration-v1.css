@@ -1,0 +1,30 @@
+/* USE ME Daraz-style marketplace restoration — existing campaigns and product features */
+#home .useme-promo-trust{display:flex!important}
+#home .useme-promo-ticker{display:flex!important}
+#home .useme-promo-carousel:not(.hidden){display:block!important}
+#home .useme-promo-shortcuts{display:grid!important}
+#home .useme-public-news{display:block!important}
+#home .ref3-promos{display:grid!important}
+#home .useme-promo-home-more{display:block!important}
+#home #v8RecommendationArea{display:block!important}
+#home .ref3-categories>a:nth-child(n+5){display:flex!important}
+#home .useme-promo-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 8px;margin:14px 0 20px}
+#home .useme-promo-shortcut{min-height:76px}
+#home .useme-promo-shortcut span{width:58px;border-radius:15px}
+#home .useme-promo-shortcut small{font-size:11px}
+#home .useme-promo-carousel{margin:10px 0 15px}
+#home .useme-promo-trust{gap:8px 12px;padding:12px 10px}
+#home .ref3-promos{grid-template-columns:1fr;gap:10px;margin:16px 0 22px}
+#home .ref3-promos img{aspect-ratio:2.8;object-fit:cover}
+#home .useme-promo-home-more:empty{display:none!important}
+#home #v8RecommendationArea:has(#v8Personalized:empty){display:none!important}
+@media(min-width:620px){#home .ref3-promos{grid-template-columns:repeat(3,minmax(0,1fr))}#home .useme-promo-shortcuts{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:390px){#home .useme-promo-shortcuts{gap:10px 5px}#home .useme-promo-shortcut span{width:52px}}
+
+/* Clear product source identity: USE ME inventory vs partner merchants */
+#buy #liveProducts .v7-shop-name{display:inline-flex;align-items:center;align-self:flex-start;max-width:100%;width:max-content;padding:3px 7px;border-radius:7px;background:#fff6d9;color:#76510a;font-weight:800;font-size:10px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#buy #liveProducts .v7-shop-name.useme-partner-store{background:#edf4ff;color:#24568e}
+#buy #liveProducts .v7-shop-name.useme-own-store{background:#fff4cf;color:#79530a}
+
+#buy .useme-shop-filterbar select{min-width:145px;min-height:38px;padding:8px 10px;border:1px solid #dce5ef;border-radius:9px;background:#f8fafc;color:#172033;font:600 13px system-ui}
+@media(max-width:600px){#buy .useme-shop-filterbar label{min-width:calc(50% - 8px)}#buy .useme-shop-filterbar select{width:100%}}

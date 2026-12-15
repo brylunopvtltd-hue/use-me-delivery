@@ -1,0 +1,218 @@
+
+/* USE ME Liquid Glass V3 — compact iOS navigation & grouped settings.
+   Preserves all app service pages, owner authorization and form handlers. */
+html body .shell{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
+html body nav.bottom.ref3-bottom{
+ width:min(calc(100vw - 28px),560px)!important;
+ max-width:560px!important;
+ bottom:calc(9px + env(safe-area-inset-bottom))!important;
+ min-height:74px!important;
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ padding:6px 9px 6px!important;
+ border-radius:25px!important;
+ gap:5px!important;
+}
+html body nav.bottom.ref3-bottom > a{
+ height:59px!important;min-height:59px!important;
+ gap:3px!important;font-size:10px!important;
+ border-radius:17px!important;
+}
+html body nav.bottom.ref3-bottom > a > strong,
+html body nav.bottom.ref3-bottom > a.active > strong{
+ width:40px!important;height:38px!important;min-height:38px!important;
+ border-radius:14px!important;
+}
+html body nav.bottom.ref3-bottom > a > strong svg{
+ width:22px!important;height:22px!important;
+}
+html body nav.bottom.ref3-bottom > a.active{
+ color:#0467da!important;
+}
+html body nav.bottom.ref3-bottom > a.active > strong{
+ box-shadow:0 3px 11px rgba(0,104,245,.36),0 0 0 2px rgba(84,165,255,.16),inset 0 1px 1px #ffffff7a!important;
+}
+html body nav.bottom.ref3-bottom > a[data-page=services] > strong{
+ color:#006bdc!important;
+}
+html body nav.bottom.ref3-bottom > a[data-page=services].active > strong{
+ color:#fff!important;
+}
+html body #owner .owner-tab-strip{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:7px!important;
+ padding:0!important;
+ margin:13px 0 22px!important;
+ border:0!important;
+ border-radius:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ overflow:visible!important;
+}
+html body #owner .owner-tab-strip button{
+ min-width:0!important;
+ min-height:50px!important;
+ white-space:normal!important;
+ text-align:left!important;
+ justify-content:flex-start!important;
+ padding:11px 12px!important;
+ font-size:12px!important;
+ font-weight:700!important;
+ border:1px solid rgba(255,255,255,.88)!important;
+ background:linear-gradient(140deg,rgba(255,255,255,.92),rgba(232,239,251,.82))!important;
+ box-shadow:0 4px 14px #17417612,inset 0 1px #fff!important;
+ border-radius:15px!important;
+ line-height:1.35!important;
+ color:#32435e!important;
+}
+html body #owner .owner-tab-strip button.selected{
+ background:linear-gradient(145deg,#e9f5ff,#d4e9ff)!important;
+ color:#0069e2!important;
+ border-color:#9acbff!important;
+ box-shadow:0 3px 12px #1478ee23,inset 0 1px #fff!important;
+}
+html body #owner .owner-form-panel label:not(.owner-checkbox):not(.owner-switch){
+ font-size:13px!important;line-height:1.45!important;margin-bottom:12px!important;
+}
+html body #owner .owner-form-panel :is(input:not([type=checkbox]),textarea,select){
+ background:#f7f9fd!important;
+ border:1px solid #d8dfe9!important;
+ color:#16243b!important;
+ min-height:47px!important;
+ border-radius:12px!important;
+}
+html body #account .useme-account-ios-links{
+ margin:15px 0 19px;
+ padding:5px 15px;
+ border-radius:19px;
+ background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(235,242,255,.87));
+ border:1px solid rgba(255,255,255,.98);
+ box-shadow:0 7px 23px #253b7412,inset 0 1px #fff;
+}
+html body #account .useme-account-ios-links > a{
+ display:flex;align-items:center;gap:12px;
+ min-height:56px;padding:11px 4px;
+ color:#25344e;text-decoration:none;
+ font-size:14px;font-weight:690;
+}
+html body #account .useme-account-ios-links > a + a{
+ border-top:1px solid #dde4ef;
+}
+html body #account .useme-account-ios-links .useme-account-icon{
+ width:33px;height:33px;flex-shrink:0;
+ border-radius:10px;background:linear-gradient(140deg,#55b8ff,#076de7);
+ color:#fff;display:grid;place-items:center;
+ font-size:19px;box-shadow:0 2px 5px #005cca22;
+}
+html body #account .useme-account-ios-links .useme-account-icon.green{
+ background:linear-gradient(140deg,#7bdc85,#18a854);
+}
+html body #account .useme-account-ios-links .useme-account-icon.violet{
+ background:linear-gradient(140deg,#ba98f9,#8051da);
+}
+html body #account .useme-account-ios-links .useme-account-chevron{
+ margin-left:auto;color:#9ba9bd;font-size:25px;font-weight:400;
+}
+html body #account .useme-account-ios-links > a:active{opacity:.63}
+.useme-sheet-overlay{
+ position:fixed;inset:0;z-index:170;
+ display:flex;align-items:flex-end;justify-content:center;
+ padding:16px 14px calc(102px + env(safe-area-inset-bottom));
+}
+.useme-sheet-overlay[hidden]{display:none!important}
+.useme-sheet-scrim{
+ position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;
+ background:rgba(15,32,63,.27);
+ -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+}
+.useme-services-sheet{
+ position:relative;z-index:1;width:min(100%,540px);
+ max-height:min(75dvh,600px);overflow-y:auto;
+ padding:15px 17px 10px;
+ border-radius:25px;
+ border:1px solid rgba(255,255,255,.91);
+ background:linear-gradient(125deg,rgba(253,254,255,.97),rgba(223,235,254,.94));
+ -webkit-backdrop-filter:blur(38px) saturate(185%);
+ backdrop-filter:blur(38px) saturate(185%);
+ box-shadow:0 25px 55px rgba(8,36,83,.32),inset 0 1px #fff;
+ animation:usemeSheetEnter .2s ease-out;
+}
+@keyframes usemeSheetEnter{
+ from{opacity:0;transform:translateY(15px) scale(.97)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+.useme-sheet-handle{
+ width:41px;height:5px;background:#abbad0;border-radius:12px;
+ margin:0 auto 14px;
+}
+.useme-sheet-head{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:0 3px 13px;
+}
+.useme-sheet-head h2{margin:0;font-size:21px;color:#172744}
+.useme-sheet-close{
+ background:#e3eaf5!important;border:1px solid #fff!important;
+ width:34px;height:34px;border-radius:50%!important;
+ color:#334968;font-size:21px;line-height:1;flex-shrink:0;
+}
+.useme-sheet-options{border-radius:16px;overflow:hidden;background:rgba(255,255,255,.8);border:1px solid #fff}
+.useme-sheet-link{
+ display:flex;align-items:center;gap:12px;padding:13px 12px;
+ min-height:67px;color:#1d304b;text-decoration:none;
+}
+.useme-sheet-link + .useme-sheet-link{border-top:1px solid #dce4f0}
+.useme-sheet-link:active{background:rgba(120,178,255,.22)}
+.useme-sheet-icon{
+ width:39px;height:39px;border-radius:12px;flex:0 0 39px;
+ display:grid;place-items:center;color:#fff;background:#007aff;font-size:20px;
+}
+.useme-sheet-icon.green{background:#25b67c}
+.useme-sheet-icon.orange{background:#ee9e26}
+.useme-sheet-icon.purple{background:#9368e8}
+.useme-sheet-copy{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.useme-sheet-copy b{font-size:14px}
+.useme-sheet-copy small{color:#677890;font-size:11px;line-height:1.3}
+.useme-sheet-link::after{content:"›";font-size:27px;font-weight:300;color:#8597ad}
+.useme-services-foot{font-size:11px;color:#63728b;text-align:center;padding:12px 5px 2px;line-height:1.4}
+@media(max-width:400px){
+ html body nav.bottom.ref3-bottom{width:calc(100vw - 18px)!important;gap:2px!important;padding:5px 7px!important}
+ html body nav.bottom.ref3-bottom > a{font-size:9.5px!important}
+ html body #owner .owner-tab-strip button{font-size:11.5px!important}
+}
+@media(max-width:340px){
+ html body nav.bottom.ref3-bottom > a{font-size:9px!important}
+ html body nav.bottom.ref3-bottom > a > strong,html body nav.bottom.ref3-bottom > a.active > strong{width:35px!important;height:36px!important;min-height:36px!important}
+}
+@media(prefers-reduced-motion:reduce){.useme-services-sheet{animation:none!important}}
+
+/* Draft editor for pending partner shops */
+#seller #sellerProductPanel .v3-seller-description-editor{
+ width:100%;resize:vertical;min-height:72px;max-height:200px;
+ border-radius:12px;border:1px solid #dbe3ee;
+ background:#f8faff;color:#29415e;
+ padding:10px 12px;font-size:12px;line-height:1.5;
+ margin:9px 0 5px;box-sizing:border-box;
+}
+#seller #sellerProductPanel .v3-seller-description-editor:focus{
+ border-color:#1683fb;outline:3px solid #1683fb22;
+}
+#seller #sellerProductPanel .v3-seller-details{
+ min-width:0;
+}
+#seller #sellerProductPanel .v3-seller-actions button{
+ border-radius:12px;min-height:40px;
+}
+
+/* Shop onboarding completion guidance */
+#seller #pickupShopStatus{line-height:1.55;color:#315577;font-size:12px;margin:12px 0}
+#seller #sellerProductPanel>.muted{line-height:1.6}
+
+/* Performance: the navigation dock itself provides Liquid Glass blur. Avoid layered GPU blur on every icon. */
+@media(max-width:760px){html body nav.bottom.ref3-bottom > a > strong,html body nav.bottom.ref3-bottom > a.active > strong,html body header a.round{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+
+.useme-push-setup{margin-top:16px!important;padding:18px!important;border-radius:18px!important}
+.useme-push-setup h3{margin:0 0 11px!important;color:#16395b}
+.useme-push-buttons{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.useme-push-buttons button{min-height:46px!important}
+.useme-push-setup #usemePushStatus{line-height:1.5;font-size:12px!important;min-height:22px}
+.useme-push-setup button[hidden]{display:none!important}

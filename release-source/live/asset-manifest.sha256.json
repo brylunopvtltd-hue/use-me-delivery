@@ -1,0 +1,373 @@
+{
+  "source": "release-source/deployed-worker-bundle.js",
+  "assetCount": 61,
+  "totalBytes": 877202,
+  "assets": [
+    {
+      "url": "/assets/buy.svg",
+      "file": "assets/buy.svg",
+      "bytes": 720,
+      "sha256": "79a69ffea4202a200173dd2a6f5b40dec8e7464db1b02b522145dee9de350e5e"
+    },
+    {
+      "url": "/assets/send.svg",
+      "file": "assets/send.svg",
+      "bytes": 721,
+      "sha256": "5a5f9ab0719de1e3be7b8fdefe6d95303f60daad03f45a15a8fb1fe33454d54f"
+    },
+    {
+      "url": "/assets/useme-core-perf1.css",
+      "file": "assets/useme-core-perf1.css",
+      "bytes": 41504,
+      "sha256": "ea701272f5a3d8713e2809dc2529a9aa0bccb6f3dd0628292f9e0c57a7fc376f"
+    },
+    {
+      "url": "/assets/useme-core-perf1.js",
+      "file": "assets/useme-core-perf1.js",
+      "bytes": 62797,
+      "sha256": "a8c6ef60fa44eb651d8cd6fad13e454d122262014aed667e00cae9bec868a576"
+    },
+    {
+      "url": "/assets/useme-customer-first-v1.css",
+      "file": "assets/useme-customer-first-v1.css",
+      "bytes": 4441,
+      "sha256": "ea89612e9eda8471bee26675123e4f0780d0086f3d423d24005acbcddb676ef8"
+    },
+    {
+      "url": "/assets/useme-daraz-mobile-grid-v10.css",
+      "file": "assets/useme-daraz-mobile-grid-v10.css",
+      "bytes": 4481,
+      "sha256": "998bfe11064eb049bfe81299a0c466eca3b2fd40070aebef701af95f3bcc94d0"
+    },
+    {
+      "url": "/assets/useme-daraz-mobile-grid-v10.js",
+      "file": "assets/useme-daraz-mobile-grid-v10.js",
+      "bytes": 3093,
+      "sha256": "ab784438894d48fd84e2fd44a8103299126565cd2a334ac34751d4f18411c92f"
+    },
+    {
+      "url": "/assets/useme-daraz-restoration-v1.css",
+      "file": "assets/useme-daraz-restoration-v1.css",
+      "bytes": 2357,
+      "sha256": "587f71beb255268c4c7c9b1b6ea4073758352299e800a11f8380ae62310cdcf5"
+    },
+    {
+      "url": "/assets/useme-finance-workflows-v1.css",
+      "file": "assets/useme-finance-workflows-v1.css",
+      "bytes": 1888,
+      "sha256": "06c5f64203df4383fb46191e37c52ecc96973515305748e805ebd6423d8c5a4b"
+    },
+    {
+      "url": "/assets/useme-finance-workflows-v1.js",
+      "file": "assets/useme-finance-workflows-v1.js",
+      "bytes": 27744,
+      "sha256": "fa5803f2684e5bb9a48cecb7ce6fbbb9e528436a5babab05917a839fc54c3548"
+    },
+    {
+      "url": "/assets/useme-guided-checkout-v1.css",
+      "file": "assets/useme-guided-checkout-v1.css",
+      "bytes": 1577,
+      "sha256": "d49d93402b84737dbfbb85d4880b0091cc1c42ebc5a203995f75c3cf0a5f50d4"
+    },
+    {
+      "url": "/assets/useme-guided-checkout-v1.js",
+      "file": "assets/useme-guided-checkout-v1.js",
+      "bytes": 9852,
+      "sha256": "179d220e2a7659b318b400fa3021288474d8a70f588977fc6ec69bf2cbe11c28"
+    },
+    {
+      "url": "/assets/useme-ios-settings.css",
+      "file": "assets/useme-ios-settings.css",
+      "bytes": 9875,
+      "sha256": "61e60750fd9effbb67e57a5222d0d05d40f26a56474404352bf01251647985a4"
+    },
+    {
+      "url": "/assets/useme-launch-clarity-v1.css",
+      "file": "assets/useme-launch-clarity-v1.css",
+      "bytes": 298,
+      "sha256": "7ea4a8f1dfaa4f4ad572503461557a33032399a01215a0765b9c90af6866dffd"
+    },
+    {
+      "url": "/assets/useme-launch-polish-v2.css",
+      "file": "assets/useme-launch-polish-v2.css",
+      "bytes": 1418,
+      "sha256": "09e2f39915d05aa0c42c12264cfaa99d611beeddf250ec57928899e0b8a66de6"
+    },
+    {
+      "url": "/assets/useme-liquid-glass-v2.css",
+      "file": "assets/useme-liquid-glass-v2.css",
+      "bytes": 9811,
+      "sha256": "40b64b0e0a3a6d2279ab0b7b4b24aa11241be2eca3a1a7a355d2904a7519a358"
+    },
+    {
+      "url": "/assets/useme-liquid-glass-v3.css",
+      "file": "assets/useme-liquid-glass-v3.css",
+      "bytes": 9077,
+      "sha256": "ca24cae18d4939eab2830df912ca723175c36d528723b18ca65603ed8149f048"
+    },
+    {
+      "url": "/assets/useme-liquid-glass-v3.js",
+      "file": "assets/useme-liquid-glass-v3.js",
+      "bytes": 1137,
+      "sha256": "6ba5fb6c959ee8d8cbdd62c7c2f1c09104ad34c08dc346e97d58de1c70619eb8"
+    },
+    {
+      "url": "/assets/useme-locations.js",
+      "file": "assets/useme-locations.js",
+      "bytes": 18054,
+      "sha256": "9624dfc60c80b2c33717cb718f2925e3ba9d6974961aec95858e9e7d1422ad22"
+    },
+    {
+      "url": "/assets/useme-marketing-gallery-v2.css",
+      "file": "assets/useme-marketing-gallery-v2.css",
+      "bytes": 4721,
+      "sha256": "d4aac214a9ff79d31213f06f8d48993c3fb309efff447eb7e86b724f02032c7c"
+    },
+    {
+      "url": "/assets/useme-owner-center.css",
+      "file": "assets/useme-owner-center.css",
+      "bytes": 16602,
+      "sha256": "83eb22106dc3048cda0eda79c81da1b0254aebacac14d86ef2b1d0d56ef9c9a8"
+    },
+    {
+      "url": "/assets/useme-owner-center.js",
+      "file": "assets/useme-owner-center.js",
+      "bytes": 31631,
+      "sha256": "8fad0777d6f521b44a82d95b1993783341d4eb83903ffffbcf55058537aedd43"
+    },
+    {
+      "url": "/assets/useme-owner-reference-v2.css",
+      "file": "assets/useme-owner-reference-v2.css",
+      "bytes": 11723,
+      "sha256": "54d925edc5423b4ba6cb926d3081de71ceac27b027ef3c06c10a3f9522fb1199"
+    },
+    {
+      "url": "/assets/useme-owner-v4-stage2.css",
+      "file": "assets/useme-owner-v4-stage2.css",
+      "bytes": 8929,
+      "sha256": "d2ad115d20b3f7155d243475deb4b8c93ed388f6c71008cd921604c00e429e6c"
+    },
+    {
+      "url": "/assets/useme-owner-v4-stage2.js",
+      "file": "assets/useme-owner-v4-stage2.js",
+      "bytes": 28292,
+      "sha256": "f02867675ef0e6629bc436204248a9484873deb66a003ab35f69d0ba872eb2e6"
+    },
+    {
+      "url": "/assets/useme-payment-receipt-v1.css",
+      "file": "assets/useme-payment-receipt-v1.css",
+      "bytes": 458,
+      "sha256": "334afbb25027cbe302a3e726a77ea0e64813779dc5b6f71efcd2ad4da59f1c14"
+    },
+    {
+      "url": "/assets/useme-phase4.css",
+      "file": "assets/useme-phase4.css",
+      "bytes": 19100,
+      "sha256": "37e0b00d59399478854bffba62b704752f02d56d3f7a28d7cb3b023e4613fe79"
+    },
+    {
+      "url": "/assets/useme-phase4.js",
+      "file": "assets/useme-phase4.js",
+      "bytes": 41965,
+      "sha256": "8d51a5b2dbbde63a4f99c9ccf99684d1ae2c0e37cfd9230b90d6d1811ff68d56"
+    },
+    {
+      "url": "/assets/useme-policy-pages-v1.css",
+      "file": "assets/useme-policy-pages-v1.css",
+      "bytes": 1089,
+      "sha256": "b67edcc8fe184e3ae996cbb769b48bdeea7e011019adba27ba56dac249fb5684"
+    },
+    {
+      "url": "/assets/useme-professional-ui-v1.css",
+      "file": "assets/useme-professional-ui-v1.css",
+      "bytes": 4857,
+      "sha256": "1f515a47919128a009b412714f0f0ed2374dac5c085684180297e29c8c8bcff4"
+    },
+    {
+      "url": "/assets/useme-promotions-v1.css",
+      "file": "assets/useme-promotions-v1.css",
+      "bytes": 19993,
+      "sha256": "2c6094e229a7ed4610c23803779a8a13bdc46d4929d5cf2c5bdae56a206166ea"
+    },
+    {
+      "url": "/assets/useme-promotions-v1.js",
+      "file": "assets/useme-promotions-v1.js",
+      "bytes": 33543,
+      "sha256": "187616de399702db54a58fee7b21167e5f6ee4ba67f1ce7c0c37aea0cf4f613e"
+    },
+    {
+      "url": "/assets/useme-qa-fixes.css",
+      "file": "assets/useme-qa-fixes.css",
+      "bytes": 1260,
+      "sha256": "78e125c824ef3edc3aff6bec4c862dd3afd0c3cbeab9d95a11e45f949cec6177"
+    },
+    {
+      "url": "/assets/useme-reference-complete-v1.css",
+      "file": "assets/useme-reference-complete-v1.css",
+      "bytes": 12889,
+      "sha256": "251b9c35d67e5f4721faee9a534e1bb731be60fc32b2ce79811280f89270c70a"
+    },
+    {
+      "url": "/assets/useme-reference-complete-v1.js",
+      "file": "assets/useme-reference-complete-v1.js",
+      "bytes": 6952,
+      "sha256": "c43c8f54478850898a50e854fe04c57837a20a16b7fde13df7281e578ca3b089"
+    },
+    {
+      "url": "/assets/useme-reference.svg",
+      "file": "assets/useme-reference.svg",
+      "bytes": 87148,
+      "sha256": "6a70dee709bbc6e67078511761a762470991a32ce91c48021c9221c775f35b56"
+    },
+    {
+      "url": "/assets/useme-side-menu-v1.css",
+      "file": "assets/useme-side-menu-v1.css",
+      "bytes": 4644,
+      "sha256": "de30cb8847bb81b7cbba7efd7f3070e261404470febd9643d8797a39b0644316"
+    },
+    {
+      "url": "/assets/useme-side-menu-v1.js",
+      "file": "assets/useme-side-menu-v1.js",
+      "bytes": 2299,
+      "sha256": "c3fc161f8f3a0ec731a5ffb4185d944d2273e1f3cb5b4d196ad9dcc417760681"
+    },
+    {
+      "url": "/assets/useme-store-v7.css",
+      "file": "assets/useme-store-v7.css",
+      "bytes": 7568,
+      "sha256": "617fab90361e52a730e4637e27f675045bd57fe6d8919891d8d9a9bcc5546ecd"
+    },
+    {
+      "url": "/assets/useme-super-admin-emerald-v1.css",
+      "file": "assets/useme-super-admin-emerald-v1.css",
+      "bytes": 5511,
+      "sha256": "be4c1c47f86cff83f776561cae33c4c210e954e72079f0fbf31809dfc1f7b974"
+    },
+    {
+      "url": "/assets/useme-super-admin-live-data-v1.css",
+      "file": "assets/useme-super-admin-live-data-v1.css",
+      "bytes": 3935,
+      "sha256": "ce89f407a40b3b746189b89b782ce6c4f889b6c6bbd03d4f72fa90d956023e82"
+    },
+    {
+      "url": "/assets/useme-super-admin-live-data-v1.js",
+      "file": "assets/useme-super-admin-live-data-v1.js",
+      "bytes": 13758,
+      "sha256": "d6b314f2699d470b9c44285ddb4480f53c81d885be9934ab9a2949b4cd4cc8a5"
+    },
+    {
+      "url": "/assets/useme-team.js",
+      "file": "assets/useme-team.js",
+      "bytes": 4935,
+      "sha256": "ecb54340ae798ea04d47e380ee4402e000b4914200dd177528f5a5a028157e2a"
+    },
+    {
+      "url": "/assets/useme-v8-new-features.css",
+      "file": "assets/useme-v8-new-features.css",
+      "bytes": 6698,
+      "sha256": "8052c78c9f2ad31a24842980cda3be0061bbd4756d1878dc3e576bb5476d29f0"
+    },
+    {
+      "url": "/assets/useme-v8-new-features.js",
+      "file": "assets/useme-v8-new-features.js",
+      "bytes": 22088,
+      "sha256": "a4ddc59618aa8ff5d1673fdbb49815bf3cc933d715ac9645a9432ad1289828f4"
+    },
+    {
+      "url": "/assets/useme-v9-auto-dispatch.css",
+      "file": "assets/useme-v9-auto-dispatch.css",
+      "bytes": 3824,
+      "sha256": "3f9d8b79e437f41068aa246e1e131fbbf91848433bcc408d29ead91a60b6ed8a"
+    },
+    {
+      "url": "/assets/useme-v9-auto-dispatch.js",
+      "file": "assets/useme-v9-auto-dispatch.js",
+      "bytes": 9486,
+      "sha256": "32064b350b4037eb09cc5d51d1f99b4863d85244448e983d58af9c46132ec5a3"
+    },
+    {
+      "url": "/assets/useme-v9-commerce-support.css",
+      "file": "assets/useme-v9-commerce-support.css",
+      "bytes": 7426,
+      "sha256": "9cdab9d8382455dd629c1d5daa0e641f31bbea3fa4b4ceb14faa16f9b8420007"
+    },
+    {
+      "url": "/assets/useme-v9-commerce-support.js",
+      "file": "assets/useme-v9-commerce-support.js",
+      "bytes": 25316,
+      "sha256": "2230eabd2f6d0146c289f66a664f52d992156909a56cd2ab159f44bed40a3b23"
+    },
+    {
+      "url": "/assets/useme-v9-maps.css",
+      "file": "assets/useme-v9-maps.css",
+      "bytes": 7740,
+      "sha256": "220d9c9b42111cc41f4320f511c9ba417dc7814aaec879691ccea4fbca68b44c"
+    },
+    {
+      "url": "/assets/useme-v9-maps.js",
+      "file": "assets/useme-v9-maps.js",
+      "bytes": 30798,
+      "sha256": "35812f6cfa4f56ca64df8a6ae3465d3eb1a213692ad271270c2ddba8f145f669"
+    },
+    {
+      "url": "/assets/useme-v9-road-fee.css",
+      "file": "assets/useme-v9-road-fee.css",
+      "bytes": 3032,
+      "sha256": "2e13b2d839a5e09c6ce872745a96225fe34b056499889cd2d6ee98c4e24c7a51"
+    },
+    {
+      "url": "/assets/useme-v9-road-fee.js",
+      "file": "assets/useme-v9-road-fee.js",
+      "bytes": 17976,
+      "sha256": "bcbf281947f54ea24a542caab19743dfea5e2f9db9a10654053f6986efe15e4e"
+    },
+    {
+      "url": "/assets/useme-v9-unified-location.css",
+      "file": "assets/useme-v9-unified-location.css",
+      "bytes": 6082,
+      "sha256": "c951c898e422739b01e9ca2cc10859deaf91bdc6409e423f3ee58211caf3fb2d"
+    },
+    {
+      "url": "/assets/useme-v9-unified-location.js",
+      "file": "assets/useme-v9-unified-location.js",
+      "bytes": 24021,
+      "sha256": "3252b07d12fd92af24e4cfd27d63105230b5d52b63743702df4b59ca33bd4c1c"
+    },
+    {
+      "url": "/icon.svg",
+      "file": "icon.svg",
+      "bytes": 1235,
+      "sha256": "1f09f6d8b360625393240147d5195b23e8a10e6a7978e769673ef5d625e249be"
+    },
+    {
+      "url": "/index.html",
+      "file": "index.html",
+      "bytes": 122442,
+      "sha256": "d0545fc98860a99b77936ffe12b54fbb204abf17d92507e9b0d48b6450aa489d"
+    },
+    {
+      "url": "/manifest.webmanifest",
+      "file": "manifest.webmanifest",
+      "bytes": 302,
+      "sha256": "d3c6ce5a1248c5521c326e26290e7ae90d0e176fe16a6b4841d3290aee6d7057"
+    },
+    {
+      "url": "/robots.txt",
+      "file": "robots.txt",
+      "bytes": 357,
+      "sha256": "ebdf3d8d78a97ed82817c3972122cd90bfcd50522401b641b8cfc6a84df31293"
+    },
+    {
+      "url": "/sitemap.xml",
+      "file": "sitemap.xml",
+      "bytes": 956,
+      "sha256": "94214f102e2acaab515f4d2bd9809a5ba47c3736744617106e79e3a0d976cfac"
+    },
+    {
+      "url": "/sw.js",
+      "file": "sw.js",
+      "bytes": 2776,
+      "sha256": "dbff130c0701fc48d14e1e860256f51ed18b1d18f6f337b9a9ad3028c69adc8f"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+/* USE ME 2026-10-18 QA: accessibility, honest cart, compact mobile views. */
+html body .shell{padding-bottom:calc(146px + env(safe-area-inset-bottom))!important}
+#notifications .useme-notice-filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+#notifications .useme-notice-filters button{appearance:none;background:#f4f7fd;border:1px solid #d8e4f5;color:#294a70;min-height:40px;border-radius:999px;padding:8px 14px;font:700 12px/1.2 inherit;cursor:pointer}
+#notifications .useme-notice-filters button[aria-pressed="true"]{background:#126ed6;color:white;border-color:#126ed6}
+#notifications .v4-notification{overflow-wrap:anywhere}
+#account #ownerAccountAccess:not(.hidden){border:2px solid #cce1ff;background:linear-gradient(120deg,#f0f7ff,#fff)}
+@media(max-width:520px){#buy .v3-page-stage{min-height:158px}#buy .v3-stage-art{min-height:158px}#buy .v3-stage-copy{padding:13px 0 13px 13px}#buy .v3-product-media{height:142px}#buy .v3-product-body{padding:12px;gap:6px}#buy .v3-product-card h3{font-size:15px}#buy .v3-product-price{font-size:17px}#buy .v3-stock-badge{border-radius:10px;font-size:10px}#notifications .order-list .card{padding:15px}}
+@media(prefers-reduced-motion:reduce){#notifications .useme-notice-filters button{transition:none}}
