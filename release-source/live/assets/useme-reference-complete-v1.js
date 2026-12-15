@@ -26,12 +26,13 @@ async function load(){
   const role=await client.rpc('my_useme_role');if(role.error||role.data!=='owner'){panel.classList.add('hidden');return}
   const days=Number($('umReportPeriod')?.value||30),startDate=new Date();startDate.setDate(startDate.getDate()-days+1);startDate.setHours(0,0,0,0);
   const since=startDate.toISOString();
-  const [ordersRes,productsRes,shopsRes,usersRes,pendingRes,processingRes,outForDeliveryRes,deliveredRes,cancelledRes,activeProductsRes,approvedShopsRes]=await Promise.all([
+  const [ordersRes,productsRes,shopsRes,usersRes,pendingRes,activeOrdersRes,processingRes,outForDeliveryRes,deliveredRes,cancelledRes,activeProductsRes,approvedShopsRes]=await Promise.all([
    client.from('orders').select('id,status,payment_status,service_type,created_at,items_subtotal_lkr,delivery_fee_lkr,final_items_subtotal_lkr,final_delivery_fee_lkr',{count:'exact'}).gte('created_at',since).order('created_at',{ascending:false}).limit(5000),
    client.from('products').select('id,active,stock,category',{count:'exact'}).limit(5000),
    client.from('shops').select('id,status',{count:'exact'}).limit(1000),
    client.from('profiles').select('id,role',{count:'exact'}).limit(5000),
    client.from('orders').select('id',{count:'exact',head:true}).gte('created_at',since).eq('status','pending'),
+   client.from('orders').select('id',{count:'exact',head:true}).gte('created_at',since).not('status','in','(delivered,cancelled)'),
    client.from('orders').select('id',{count:'exact',head:true}).gte('created_at',since).in('status',['accepted','preparing','ready']),
    client.from('orders').select('id',{count:'exact',head:true}).gte('created_at',since).eq('status','out_for_delivery'),
    client.from('orders').select('id',{count:'exact',head:true}).gte('created_at',since).eq('status','delivered'),
@@ -39,14 +40,14 @@ async function load(){
    client.from('products').select('id',{count:'exact',head:true}).eq('active',true),
    client.from('shops').select('id',{count:'exact',head:true}).eq('status','approved')
   ]);
-  for(const r of [ordersRes,productsRes,shopsRes,usersRes,pendingRes,processingRes,outForDeliveryRes,deliveredRes,cancelledRes,activeProductsRes,approvedShopsRes])if(r.error)throw r.error;
+  for(const r of [ordersRes,productsRes,shopsRes,usersRes,pendingRes,activeOrdersRes,processingRes,outForDeliveryRes,deliveredRes,cancelledRes,activeProductsRes,approvedShopsRes])if(r.error)throw r.error;
   rows=ordersRes.data||[];const orderCount=ordersRes.count??rows.length,ordersLimited=orderCount>rows.length;
   const products=productsRes.data||[],productsLimited=(productsRes.count??products.length)>products.length;
   const shops=shopsRes.data||[],users=usersRes.data||[];
   const paid=rows.filter(o=>o.payment_status==='paid');
   const paidValue=ordersLimited?null:paid.reduce((sum,o)=>sum+Number(o.final_items_subtotal_lkr??o.items_subtotal_lkr??0)+Number(o.final_delivery_fee_lkr??o.delivery_fee_lkr??0),0);
   const pending=pendingRes.count??0,processing=processingRes.count??0,outForDelivery=outForDeliveryRes.count??0,delivered=deliveredRes.count??0,cancelled=cancelledRes.count??0;
-  const activeOrders=orderCount-pending-processing-outForDelivery-delivered-cancelled;
+  const activeOrders=activeOrdersRes.count??0;
   const activeProducts=activeProductsRes.count??products.filter(p=>p.active).length;
   const approvedShops=approvedShopsRes.count??shops.filter(s=>s.status==='approved').length;
   const grid=$('umReportKpis');grid.replaceChildren();
