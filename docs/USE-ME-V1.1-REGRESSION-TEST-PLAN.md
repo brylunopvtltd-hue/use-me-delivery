@@ -190,3 +190,26 @@ Release actions still pending:
 - Review Auth dashboard settings directly in Supabase Dashboard.
 
 No live Auth flow was executed. No Auth settings, accounts, sessions, profiles, triggers, policies, grants, secrets or production data were changed.
+
+
+## Authentication & password recovery regression tests
+
+| ID | Scenario | Expected result |
+|---|---|---|
+| AUTH-01 | Sign in with valid email/password | Button disables while pending; successful sign-in refreshes account UI. |
+| AUTH-02 | Sign in with wrong password | Generic credential error; no raw account-existence disclosure; button re-enables. |
+| AUTH-03 | Sign-in network failure | Friendly retry message; button re-enables; no unhandled rejection. |
+| AUTH-04 | Open Forgot password | Reset panel appears and reuses the sign-in email if entered. |
+| AUTH-05 | Request reset with invalid email | Client validation; no request sent. |
+| AUTH-06 | Request reset for registered or unregistered email | Same neutral confirmation copy; no account enumeration. |
+| AUTH-07 | Reset redirect URL not allow-listed | Clear failure state; verify dashboard allow-list before retest. |
+| AUTH-08 | Open valid reset link | Supabase emits PASSWORD_RECOVERY and new-password panel appears. |
+| AUTH-09 | Submit password shorter than 8 characters | Client rejects; updateUser is not called. |
+| AUTH-10 | Submit mismatched password confirmation | Client rejects; updateUser is not called. |
+| AUTH-11 | Submit valid matching new password | updateUser succeeds; success message appears; no password is logged or displayed. |
+| AUTH-12 | Expired, reused or malformed recovery link | No password update; user is prompted to request a fresh link. |
+| AUTH-13 | Refresh after recovery callback | Recovery UI remains available only while valid recovery session exists; no false success. |
+| AUTH-14 | Customer/Owner role separation after reset | Password reset does not change role or permissions. |
+| AUTH-15 | Regression: signup, confirmation resend, magic link, sign-out | Existing flows continue to work. |
+
+All AUTH tests above are pending real browser/device execution in an isolated environment. Do not test against real customer accounts.
