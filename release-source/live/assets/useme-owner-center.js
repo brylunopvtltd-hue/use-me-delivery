@@ -326,8 +326,8 @@ window.usemeOwnerOpen=async function(){
   const info=await roleInfo();userRole=info.role;lastUser=info.user;
   gate.classList.toggle('hidden',info.role==='owner');
   panel.classList.toggle('hidden',info.role!=='owner');
-  const accountLink=$('ownerAccountAccess');if(accountLink)accountLink.classList.toggle('hidden',info.role!=='owner');
-  const sellerLink=$('ownerSellerAccess');if(sellerLink)sellerLink.classList.toggle('hidden',info.role!=='owner');
+
+
   if(info.role==='owner'){
    const name=$('ownerGreeting');
    if(name)name.textContent='Private Owner Control · authenticated';
