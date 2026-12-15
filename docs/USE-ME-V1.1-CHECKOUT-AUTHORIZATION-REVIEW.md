@@ -52,7 +52,7 @@ These warnings are not, by themselves, proof of exploitable vulnerabilities. Do 
 
 ## Remaining verification
 - Inspect the server-side push dispatcher implementation and prove the dispatcher key is not present in any client asset or public Worker bundle.
-- Review all remaining SECURITY DEFINER functions, especially staff/owner role boundaries and functions that return personal or location data.
+- Review all remaining SECURITY DEFINER functions, especially staff/owner role boundaries and functions that return personal or location data. The connected project currently lists four active Edge Functions; none is named as a push dispatcher, so the actual dispatcher runtime still needs to be located and inspected.
 - Test duplicate checkout, concurrent stock updates, account switching in one browser tab, payment-method failure after order creation, and retry after network loss in a non-production environment.
 - Confirm the current advisor findings after any separately approved remediation.
 
