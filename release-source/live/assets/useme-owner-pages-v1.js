@@ -31,7 +31,15 @@ const modules=[
  ['audit','🛡️','Security & Audit','Review security events and access history.'],
  ['settings','⚙️','Business Settings','Configure service and payment settings.']
 ];
-function activeTab(){const path=location.pathname;return Object.keys(route).find(k=>route[k].path===path)||'overview'}
+function activeTab(){const path=location.pathname;if(path==='/owner/overview')return 'overview';return Object.keys(route).find(k=>route[k].path===path)||null}
+function isOwnerRoute(){return activeTab()!==null}
+function notifyTab(tab){
+ if(!['promotions','b2b-v8','delivery-v8'].includes(tab))return;
+ const panel=root();if(!panel)return;
+ const button=[...panel.querySelectorAll('[data-owner-tab]')].find(x=>x.dataset.ownerTab===tab);if(!button)return;
+ const handler=button.onclick;button.onclick=null;
+ try{button.dispatchEvent(new Event('click',{bubbles:true,cancelable:true}))}finally{button.onclick=handler}
+}
 function ensureShell(){
  const panel=root();if(!panel||document.getElementById('ownerPageNav'))return;
  const nav=document.createElement('div');nav.id='ownerPageNav';nav.hidden=true;
@@ -55,7 +63,8 @@ function ensureShell(){
 }
 function syncView(){
  const panel=root();if(!panel)return;
- const key=activeTab(),info=route[key]||route.overview;
+ const key=activeTab();if(!key)return;
+ const info=route[key];
  panel.querySelectorAll('[data-owner-content]').forEach(section=>{
   const show=section.dataset.ownerContent===info.tab;
   section.classList.toggle('hidden',!show);section.hidden=!show;
@@ -75,11 +84,13 @@ function syncView(){
 function go(key){
  if(!route[key])return;
  const info=route[key];
- if(location.pathname!==info.path)history.pushState({useme:'owner',tab:info.tab},'',info.path);
- const original=window.__usemeOwnerTabV1;
+ const before=location.pathname,original=window.__usemeOwnerTabV1;
  if(original)original(info.tab);
- if(location.pathname!==info.path)history.replaceState({useme:'owner',tab:info.tab},'',info.path);
- syncView();window.scrollTo({top:0,behavior:'auto'});
+ if(location.pathname!==info.path){
+  if(location.pathname===before)history.pushState({useme:'owner',tab:info.tab},'',info.path);
+  else history.replaceState({useme:'owner',tab:info.tab},'',info.path);
+ }
+ syncView();notifyTab(info.tab);window.scrollTo({top:0,behavior:'auto'});
 }
 function install(){
  ensureShell();
@@ -92,16 +103,17 @@ function install(){
   if(event.target.closest('[data-owner-home]'))go('overview');
  });
  window.addEventListener('popstate',()=>{
-  if(typeof window.usemeOwnerOpen==='function')window.usemeOwnerOpen().then(()=>{ensureShell();syncView()});
-  else syncView();
+  if(!isOwnerRoute())return;
+  if(typeof window.usemeOwnerOpen==='function')window.usemeOwnerOpen().then(()=>{ensureShell();syncView();notifyTab(activeTab())});
+  else{syncView();notifyTab(activeTab())}
  });
  const originalOpen=window.usemeOwnerOpen;
  if(originalOpen&&!originalOpen.__ownerPagesWrapped){
-  const wrapped=async function(){const result=await originalOpen.apply(this,arguments);ensureShell();const panel=root();if(panel&&!panel.classList.contains('hidden'))syncView();return result};
+  const wrapped=async function(){const result=await originalOpen.apply(this,arguments);if(isOwnerRoute()){ensureShell();const panel=root();if(panel&&!panel.classList.contains('hidden')){syncView();notifyTab(activeTab())}}return result};
   wrapped.__ownerPagesWrapped=true;window.usemeOwnerOpen=wrapped;
  }
- if(location.pathname.startsWith('/owner')&&typeof window.usemeOwnerOpen==='function'){
-  window.usemeOwnerOpen().then(()=>{ensureShell();syncView()});
+ if(isOwnerRoute()&&typeof window.usemeOwnerOpen==='function'){
+  window.usemeOwnerOpen().then(()=>{ensureShell();syncView();notifyTab(activeTab())});
  }else if(document.getElementById('ownerControlPanel')&&!document.getElementById('ownerAccessGate')?.classList.contains('hidden')){syncView()}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
