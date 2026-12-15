@@ -10,7 +10,7 @@ const statusText=s=>String(s||'unknown').replace(/_/g,' ').replace(/\b\w/g,c=>c.
 const valid=(a,b)=>Number.isFinite(Number(a))&&Number.isFinite(Number(b))&&Math.abs(Number(a))<=90&&Math.abs(Number(b))<=180&&(Number(a)!==0||Number(b)!==0);
 const db=()=>{try{return typeof usemeDb!=='undefined'&&usemeDb?usemeDb:window.usemeDb||null}catch(_){return window.usemeDb||null}};
 let busy=false,lastFull=0,lastFast=0,lastSeenOrder='',rangeDays=7,interval=null,observer=null;
-let state={orders:[],counts:{},dispatch:[],dispatchUnavailable:false,shopPins:0,shopPinsUnavailable:false,paidValue:0,paidRows:0,rangeLimited:false,updatedAt:null};
+let state={orders:[],paidOrders:[],paidUnavailable:false,paidRangeLimited:false,counts:{},dispatch:[],dispatchUnavailable:false,shopPins:0,shopPinsUnavailable:false,paidValue:0,paidRows:0,rangeLimited:false,updatedAt:null};
 function countQuery(client,table,filter){let q=client.from(table).select('id',{count:'exact',head:true});if(filter)q=filter(q);return q.then(r=>r.error?null:r.count).catch(()=>null)}
 function setSync(label,kind){const el=$('usemeExecSync');if(!el)return;el.className='useme-exec-sync '+(kind||'');el.replaceChildren(node('i',''),node('span','',label))}
 function makeKpi(label,value,note,kind){const e=node('article','useme-exec-kpi '+(kind||''));e.append(node('small','',label),node('strong','',value===null||value===undefined?'—':value),node('span','',note));return e}
@@ -55,7 +55,7 @@ function drawBars(targetId,rows,key,color,aria){
  const svg=svgEl('svg',{viewBox:'0 0 '+width+' '+height,role:'img','aria-label':aria});
  svg.append(svgEl('line',{x1:left,x2:width-right,y1:base,y2:base,class:'useme-exec-axis'}));
  rows.forEach((r,i)=>{const v=Number(r[key])||0,h=v?Math.max(3,(v/max)*(base-top)):2,x=left+i*slot+(slot-bar)/2,y=base-h;svg.append(svgEl('rect',{x,y,width:bar,height:h,rx:Math.min(7,bar/3),fill:color,opacity:v?'.95':'.18'}));if(rows.length<=14||i%Math.ceil(rows.length/10)===0||i===rows.length-1){const t=svgEl('text',{x:x+bar/2,y:199,'text-anchor':'middle',class:'useme-exec-axis-label'});t.textContent=r.label;svg.append(t)}if(v&&rows.length<=14){const t=svgEl('text',{x:x+bar/2,y:Math.max(15,y-7),'text-anchor':'middle',class:'useme-exec-value-label'});t.textContent=key==='value'?Math.round(v).toLocaleString('en-LK'):String(v);svg.append(t)}});box.append(svg);
- const total=rows.reduce((s,r)=>s+(Number(r[key])||0),0);box.append(node('p','useme-exec-chart-note','Total in chart: '+(key==='value'?fmt(total):total.toLocaleString('en-LK'))+(state.rangeLimited?' · chart sample reached 1,500-row limit':'')))
+ const total=rows.reduce((s,r)=>s+(Number(r[key])||0),0),limited=key==='value'?state.paidRangeLimited:state.rangeLimited;box.append(node('p','useme-exec-chart-note','Total in chart: '+(key==='value'?fmt(total):total.toLocaleString('en-LK'))+(limited?' · chart sample reached 1,500-row limit':'')))
 }
 function drawPipeline(orders){
  const box=$('usemeExecPipeline');if(!box)return;box.replaceChildren();
@@ -110,9 +110,9 @@ function renderKpis(){
 function renderCharts(){
  const days=[];const start=new Date();start.setHours(0,0,0,0);start.setDate(start.getDate()-(rangeDays-1));
  for(let i=0;i<rangeDays;i++){const d=new Date(start);d.setDate(start.getDate()+i);const key=dayKey(d);days.push({key,label:rangeDays>30?(i%7===0?dayLabel(key):''):dayLabel(key),count:0,value:0})}
- const map=new Map(days.map(x=>[x.key,x]));state.orders.forEach(o=>{const d=map.get(dayKey(o.created_at));if(!d)return;d.count++;if(o.payment_status==='paid'){const amount=Number(o.final_items_subtotal_lkr??o.items_subtotal_lkr??0)+Number(o.final_delivery_fee_lkr??o.delivery_fee_lkr??0);d.value+=amount}});
+ const map=new Map(days.map(x=>[x.key,x]));state.orders.forEach(o=>{const d=map.get(dayKey(o.created_at));if(d)d.count++});state.paidOrders.forEach(o=>{const d=map.get(dayKey(o.payment_verified_at));if(!d)return;d.value+=Number(o.final_items_subtotal_lkr??o.items_subtotal_lkr??0)+Number(o.final_delivery_fee_lkr??o.delivery_fee_lkr??0)});
  drawBars('usemeExecOrdersChart',days,'count','#27dc7b','Orders created per day in selected period');
- drawBars('usemeExecPaidChart',days,'value','#b7ed69','Confirmed paid order value per day in Sri Lankan rupees')
+ drawBars('usemeExecPaidChart',days,'value','#b7ed69','Paid order value by payment verification date in Sri Lankan rupees')
 }
 function renderAll(){
  renderKpis();renderCharts();drawPipeline(state.orders);drawDispatch();drawActivity(state.orders);drawAlerts();
@@ -130,8 +130,9 @@ async function fullLoad(force){
  busy=true;const btn=root.querySelector('.useme-exec-refresh');if(btn){btn.disabled=true;btn.textContent='Syncing…'}setSync('Verifying Owner access and syncing…','loading');
  try{
   const c=await ownerClient(),since=localStart(rangeDays),today=localStart(1);
-  const [ordersRes,dispatchRes,shopPinsRes,total,todayCount,pending,active,delivered,paid,shops,products,customers,lowStock,outStock,unread]=await Promise.all([
-   c.from('orders').select('id,service_type,status,created_at,delivery_latitude,delivery_longitude,shop_id,payment_status,payment_verified_at,final_items_subtotal_lkr,final_delivery_fee_lkr,items_subtotal_lkr,delivery_fee_lkr').gte('created_at',since).order('created_at',{ascending:false}).limit(1500),
+  const [ordersRes,paidRes,dispatchRes,shopPinsRes,total,todayCount,pending,active,delivered,paid,shops,products,customers,lowStock,outStock,unread]=await Promise.all([
+   c.from('orders').select('id,service_type,status,created_at,delivery_latitude,delivery_longitude,shop_id,payment_status,final_items_subtotal_lkr,final_delivery_fee_lkr,items_subtotal_lkr,delivery_fee_lkr').gte('created_at',since).order('created_at',{ascending:false}).limit(1500),
+   c.from('orders').select('id,payment_verified_at,final_items_subtotal_lkr,final_delivery_fee_lkr,items_subtotal_lkr,delivery_fee_lkr').eq('payment_status','paid').gte('payment_verified_at',since).order('payment_verified_at',{ascending:false}).limit(1500),
    c.from('orders').select('id,status,delivery_latitude,delivery_longitude').not('status','in','(cancelled,delivered)').order('created_at',{ascending:false}).limit(500),
    c.from('shop_pickup_details').select('shop_id,latitude,longitude').limit(500),
    countQuery(c,'orders'),
@@ -148,10 +149,10 @@ async function fullLoad(force){
    countQuery(c,'notifications',q=>q.is('read_at',null))
   ]);
   if(ordersRes.error)throw ordersRes.error;
-  state.orders=ordersRes.data||[];state.rangeLimited=state.orders.length===1500;state.dispatchUnavailable=!!dispatchRes.error;state.dispatch=dispatchRes.error?[]:(dispatchRes.data||[]);state.shopPinsUnavailable=!!shopPinsRes.error;state.shopPins=shopPinsRes.error?null:new Set((shopPinsRes.data||[]).filter(p=>valid(p.latitude,p.longitude)).map(p=>p.shop_id)).size;
+  state.orders=ordersRes.data||[];state.rangeLimited=state.orders.length===1500;state.paidUnavailable=!!paidRes.error;state.paidOrders=paidRes.error?[]:(paidRes.data||[]);state.paidRangeLimited=state.paidOrders.length===1500;state.dispatchUnavailable=!!dispatchRes.error;state.dispatch=dispatchRes.error?[]:(dispatchRes.data||[]);state.shopPinsUnavailable=!!shopPinsRes.error;state.shopPins=shopPinsRes.error?null:new Set((shopPinsRes.data||[]).filter(p=>valid(p.latitude,p.longitude)).map(p=>p.shop_id)).size;
   state.counts={total:total??null,today:todayCount??null,pending:pending??null,active:active??null,delivered:delivered??null,paid:paid??null,shops:shops??null,products:products??null,customers:customers??null,lowStock:lowStock??null,outOfStock:outStock??null,unread:unread??null};
-  const paidRows=state.orders.filter(o=>o.payment_status==='paid');state.paidRows=paidRows.length;
-  state.paidValue=state.rangeLimited?null:paidRows.reduce((s,o)=>s+Number(o.final_items_subtotal_lkr??o.items_subtotal_lkr??0)+Number(o.final_delivery_fee_lkr??o.delivery_fee_lkr??0),0);
+  state.paidRows=state.paidOrders.length;
+  state.paidValue=state.paidUnavailable||state.paidRangeLimited?null:state.paidOrders.reduce((s,o)=>s+Number(o.final_items_subtotal_lkr??o.items_subtotal_lkr??0)+Number(o.final_delivery_fee_lkr??o.delivery_fee_lkr??0),0);
   state.updatedAt=new Date().toISOString();lastFull=Date.now();lastFast=lastFull;lastSeenOrder=state.orders[0]?.id||lastSeenOrder;renderAll();setSync('AUTO-SYNC ON · 15s / FULL 60s','live');
  }catch(e){setSync('Data sync needs attention','error');const a=$('usemeExecActivity');if(a)a.replaceChildren(node('p','useme-exec-error',e.message||'Could not load live dashboard data.'));}finally{busy=false;if(btn){btn.disabled=false;btn.textContent='↻ Sync now'}}
 }
