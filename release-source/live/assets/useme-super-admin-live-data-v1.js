@@ -9,7 +9,7 @@ const dayLabel=d=>new Date(d+'T12:00:00').toLocaleDateString('en-LK',{day:'numer
 const statusText=s=>String(s||'unknown').replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
 const valid=(a,b)=>Number.isFinite(Number(a))&&Number.isFinite(Number(b))&&Math.abs(Number(a))<=90&&Math.abs(Number(b))<=180&&(Number(a)!==0||Number(b)!==0);
 const db=()=>{try{return typeof usemeDb!=='undefined'&&usemeDb?usemeDb:window.usemeDb||null}catch(_){return window.usemeDb||null}};
-let busy=false,lastFull=0,lastFast=0,lastSeenOrder='',rangeDays=7,interval=null,observer=null;
+let busy=false,lastFull=0,lastFast=0,lastSeenOrder='',rangeDays=7,interval=null,observer=null,realtimeChannel=null,realtimeConnecting=false,lastRealtimeAttempt=0,realtimeDebounce=null;
 let state={orders:[],paidOrders:[],paidUnavailable:false,paidRangeLimited:false,counts:{},dispatch:[],dispatchUnavailable:false,shopPins:0,shopPinsUnavailable:false,paidValue:0,paidRows:0,rangeLimited:false,updatedAt:null};
 function countQuery(client,table,filter){let q=client.from(table).select('id',{count:'exact',head:true});if(filter)q=filter(q);return q.then(r=>r.error?null:r.count).catch(()=>null)}
 function setSync(label,kind){const el=$('usemeExecSync');if(!el)return;el.className='useme-exec-sync '+(kind||'');el.replaceChildren(node('i',''),node('span','',label))}
@@ -156,6 +156,34 @@ async function fullLoad(force){
   state.updatedAt=new Date().toISOString();lastFull=Date.now();lastFast=lastFull;lastSeenOrder=state.orders[0]?.id||lastSeenOrder;renderAll();setSync('AUTO-SYNC ON · 15s / FULL 60s','live');
  }catch(e){setSync('Data sync needs attention','error');const a=$('usemeExecActivity');if(a)a.replaceChildren(node('p','useme-exec-error',e.message||'Could not load live dashboard data.'));}finally{busy=false;if(btn){btn.disabled=false;btn.textContent='↻ Sync now'}}
 }
+
+function realtimeVisible(){const panel=document.querySelector('#owner [data-owner-content="overview"]');return !!(panel&&!panel.classList.contains('hidden')&&document.querySelector('#owner')?.classList.contains('active')&&document.visibilityState!=='hidden')}
+function stopRealtime(){if(realtimeDebounce){clearTimeout(realtimeDebounce);realtimeDebounce=null}const channel=realtimeChannel;realtimeChannel=null;if(channel){const c=db();if(c&&typeof c.removeChannel==='function')c.removeChannel(channel).catch(()=>{})}}
+function scheduleRealtimeRefresh(table){if(!realtimeVisible())return;setSync('REALTIME EVENT · '+String(table).toUpperCase(),'live');if(realtimeDebounce)clearTimeout(realtimeDebounce);realtimeDebounce=setTimeout(()=>{realtimeDebounce=null;if(realtimeVisible())fullLoad(true)},350)}
+async function connectRealtime(){
+ if(!realtimeVisible()||realtimeChannel||realtimeConnecting||Date.now()-lastRealtimeAttempt<15000)return;
+ realtimeConnecting=true;lastRealtimeAttempt=Date.now();
+ try{
+  const c=await ownerClient();
+  if(!realtimeVisible())return;
+  const channel=c.channel('useme-owner-executive-live-v1')
+   .on('postgres_changes',{event:'*',schema:'public',table:'orders'},()=>scheduleRealtimeRefresh('orders'))
+   .on('postgres_changes',{event:'*',schema:'public',table:'shops'},()=>scheduleRealtimeRefresh('shops'))
+   .on('postgres_changes',{event:'*',schema:'public',table:'products'},()=>scheduleRealtimeRefresh('products'))
+   .on('postgres_changes',{event:'*',schema:'public',table:'useme_payment_submissions'},()=>scheduleRealtimeRefresh('payments'))
+   .subscribe((status,error)=>{
+    if(status==='SUBSCRIBED'){setSync('REALTIME CONNECTED · LIVE DATA','live');}
+    else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){
+     setSync('REALTIME RECONNECTING · POLLING FALLBACK','error');
+     if(realtimeChannel===channel)realtimeChannel=null;
+     if(error)console.warn('USE ME Owner Realtime:',error.message||error);
+    }
+   });
+  realtimeChannel=channel;
+ }catch(e){setSync('REALTIME UNAVAILABLE · POLLING FALLBACK','error');console.warn('USE ME Owner Realtime connection failed:',e.message||e)}
+ finally{realtimeConnecting=false}
+}
+
 async function fastLoad(){
  if(busy||!document.querySelector('#owner')?.classList.contains('active')||document.visibilityState==='hidden')return;
  const panel=document.querySelector('#owner [data-owner-content="overview"]');if(!panel||panel.classList.contains('hidden'))return;
@@ -177,14 +205,14 @@ async function fastLoad(){
 function start(){
  const root=ensure();if(!root)return;
  const panel=document.querySelector('#owner [data-owner-content="overview"]');
- const run=()=>{if(!panel||panel.classList.contains('hidden')||!document.querySelector('#owner')?.classList.contains('active')||document.visibilityState==='hidden')return;if(Date.now()-lastFull>60000)fullLoad(false);else if(Date.now()-lastFast>14000)fastLoad()};
+ const run=()=>{if(!panel||panel.classList.contains('hidden')||!document.querySelector('#owner')?.classList.contains('active')||document.visibilityState==='hidden')return;if(!realtimeChannel)connectRealtime();if(Date.now()-lastFull>60000)fullLoad(false);else if(Date.now()-lastFast>14000)fastLoad()};
  if(observer)observer.disconnect();
- if(panel&&typeof MutationObserver!=='undefined'){observer=new MutationObserver(()=>{if(!panel.classList.contains('hidden'))fullLoad(false)});observer.observe(panel,{attributes:true,attributeFilter:['class']})}
+ if(panel&&typeof MutationObserver!=='undefined'){observer=new MutationObserver(()=>{if(!panel.classList.contains('hidden')){fullLoad(false);connectRealtime()}else stopRealtime()});observer.observe(panel,{attributes:true,attributeFilter:['class']})}
  if(interval)clearInterval(interval);interval=setInterval(run,5000);
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')fullLoad(false)});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){fullLoad(false);connectRealtime()}else stopRealtime()});
  document.querySelectorAll('#owner [data-owner-tab]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.ownerTab==='overview')setTimeout(()=>fullLoad(false),120)}));
- const owner=$('owner');if(owner&&typeof MutationObserver!=='undefined')new MutationObserver(()=>{if(owner.classList.contains('active'))fullLoad(false)}).observe(owner,{attributes:true,attributeFilter:['class']});
- setTimeout(()=>{if(panel&&!panel.classList.contains('hidden'))fullLoad(false)},500)
+ const owner=$('owner');if(owner&&typeof MutationObserver!=='undefined')new MutationObserver(()=>{if(owner.classList.contains('active')){fullLoad(false);connectRealtime()}else stopRealtime()}).observe(owner,{attributes:true,attributeFilter:['class']});
+ setTimeout(()=>{if(panel&&!panel.classList.contains('hidden')){fullLoad(false);connectRealtime()}},500)
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
