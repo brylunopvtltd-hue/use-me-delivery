@@ -412,20 +412,9 @@ function init(){
  $('ownerUserSearch')?.addEventListener('input',()=>{if(userRole==='owner')renderProfiles()});
  window.usemeLoadPublicExperience().catch(()=>{});
  if(location.pathname==='/owner')window.usemeOwnerOpen();
- db()?.auth.onAuthStateChange((_event,session)=>{
-  setTimeout(()=>{if(location.pathname==='/owner')window.usemeOwnerOpen();else{
-   const link=$('ownerAccountAccess'),seller=$('ownerSellerAccess');
-   if(!session){link?.classList.add('hidden');seller?.classList.add('hidden')}
-   else roleInfo().then(r=>{
-    link?.classList.toggle('hidden',r.role!=='owner');
-    seller?.classList.toggle('hidden',r.role!=='owner');
-   }).catch(()=>{});
-  }},0);
+ db()?.auth.onAuthStateChange(()=>{
+  setTimeout(()=>{if(location.pathname==='/owner')window.usemeOwnerOpen();},0);
  });
- roleInfo().then(r=>{
-  $('ownerAccountAccess')?.classList.toggle('hidden',r.role!=='owner');
-  $('ownerSellerAccess')?.classList.toggle('hidden',r.role!=='owner');
- }).catch(()=>{});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
