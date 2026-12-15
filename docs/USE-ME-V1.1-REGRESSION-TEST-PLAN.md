@@ -85,3 +85,14 @@ Required tests in a non-production environment:
 - Customer refund RPC, seller recommendation and owner decision flows remain functional.
 
 No exploit was executed and no production data or policy was changed.
+
+
+### Refund INSERT hardening — final prepared approach
+
+The deployed Worker bundle was checked: customer refund submission uses the validated `useme_customer_request_refund` SECURITY DEFINER RPC; no direct `.insert()` on `useme_refund_requests` was found. The table nevertheless grants INSERT to `anon` and `authenticated`, allowing callers to bypass the RPC's order/payment/status/amount checks and server-derived shop ID.
+
+The prepared migration was therefore strengthened. It now revokes direct INSERT from `anon` and `authenticated` and drops the weak customer INSERT policy, while preserving authenticated EXECUTE on the validated RPC and all read policies. The RPC is owned by `postgres` and remains executable by `authenticated`.
+
+Use the migration and review above as the authoritative fix. The earlier suggestion to replace the INSERT policy with a more detailed `WITH CHECK` is superseded.
+
+Required isolated tests now include direct INSERT denial for both roles, successful RPC refund request for an eligible order, all RPC rejection cases, and seller/owner visibility and decision workflows.
