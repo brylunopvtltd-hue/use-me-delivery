@@ -128,3 +128,27 @@ Detailed review:
 Required isolated tests: seller default product creation; reject seller-supplied non-partner source, cost/agreed metadata and non-default commission; allow ordinary listing edits; reject protected-field updates; allow Owner updates; verify order-item snapshots and settlement totals against synthetic orders.
 
 Patch is prepared only. No production database changes or product/order data changes were made. SQL execution and behavioral tests remain pending.
+
+
+## Owner / Staff RBAC and Finance security regression (2026-12-15)
+
+Read-only review completed for V4 role permissions, legacy limited staff flags, owner finance RPCs and seller settlement RLS.
+
+Detailed review:
+`docs/USE-ME-V1.1-OWNER-STAFF-FINANCE-SECURITY-REVIEW.md`
+
+Static checks found:
+- V4 permission checks enforce active membership/assignment, role status, expiry and exact resource scope.
+- V4 management tables have Owner read policies and no authenticated direct write policies in the inspected catalog.
+- Legacy catalogue/announcement actions require Owner or the corresponding staff flag.
+- Seller settlement rows are readable only by the matching shop owner; settlement write policy is Owner-only.
+- Owner settlement/refund/payment RPCs inspected include server-side Owner checks.
+- All 86 public SECURITY DEFINER functions have a fixed function-level search_path.
+- Eight RLS/no-policy internal tables have no anon/authenticated grants in the inspected catalog; advisor INFO is expected for service-only tables.
+
+Limitations and follow-up:
+- Current project has zero V4 staff memberships/assignments, so no live role-account test was possible.
+- Security advisor still reports pg_net in public schema and leaked-password protection disabled; these require separate controlled hardening review.
+- Bank transfer review currently does not branch on a cancelled order after submission. A real transfer may still need reconciliation, so define the cancelled-order payment/refund workflow before modifying the RPC. Current read-only count of bank transfers pending verification on closed orders is zero.
+
+Required isolated role and finance regression cases are listed in the detailed review. No production data, SQL, policies, grants, Auth settings or extensions were changed.
