@@ -1,7 +1,7 @@
 {
   "source": "release-source/deployed-worker-bundle.js",
-  "assetCount": 66,
-  "totalBytes": 938005,
+  "assetCount": 68,
+  "totalBytes": 973624,
   "assets": [
     {
       "url": "/assets/buy.svg",
@@ -382,6 +382,18 @@
       "sha256": "d3c6ce5a1248c5521c326e26290e7ae90d0e176fe16a6b4841d3290aee6d7057"
     },
     {
+      "url": "/owner-app.html",
+      "file": "owner-app.html",
+      "bytes": 34987,
+      "sha256": "59bb134658b85bb8a3e2836046f15558ae98d4592ebc54d92926a8cd153d8d4a"
+    },
+    {
+      "url": "/owner-manifest.webmanifest",
+      "file": "owner-manifest.webmanifest",
+      "bytes": 454,
+      "sha256": "0b2dce816120307811d617c15b4c6d3c7314cd7a3eda376d2c164351c82cb1c9"
+    },
+    {
       "url": "/robots.txt",
       "file": "robots.txt",
       "bytes": 357,
@@ -396,8 +408,8 @@
     {
       "url": "/sw.js",
       "file": "sw.js",
-      "bytes": 2773,
-      "sha256": "a8797a5e7b4a70af82decdd2c5a0c4fbd4ecd71d9777247ff1a4e3463da8aa34"
+      "bytes": 2951,
+      "sha256": "f35a715afa9877414441d162e4dc84c3078bf72f56755a9e6adee1e99279597d"
     }
   ]
 }
