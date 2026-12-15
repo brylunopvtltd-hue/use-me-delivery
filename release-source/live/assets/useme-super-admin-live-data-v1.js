@@ -10,7 +10,7 @@ const statusText=s=>String(s||'unknown').replace(/_/g,' ').replace(/\b\w/g,c=>c.
 const valid=(a,b)=>Number.isFinite(Number(a))&&Number.isFinite(Number(b))&&Math.abs(Number(a))<=90&&Math.abs(Number(b))<=180&&(Number(a)!==0||Number(b)!==0);
 const db=()=>{try{return typeof usemeDb!=='undefined'&&usemeDb?usemeDb:window.usemeDb||null}catch(_){return window.usemeDb||null}};
 let busy=false,lastFull=0,lastFast=0,lastSeenOrder='',rangeDays=7,interval=null,observer=null;
-let state={orders:[],counts:{},dispatch:[],shopPins:0,paidValue:0,paidRows:0,rangeLimited:false,updatedAt:null};
+let state={orders:[],counts:{},dispatch:[],dispatchUnavailable:false,shopPins:0,shopPinsUnavailable:false,paidValue:0,paidRows:0,rangeLimited:false,updatedAt:null};
 function countQuery(client,table,filter){let q=client.from(table).select('id',{count:'exact',head:true});if(filter)q=filter(q);return q.then(r=>r.error?null:r.count).catch(()=>null)}
 function setSync(label,kind){const el=$('usemeExecSync');if(!el)return;el.className='useme-exec-sync '+(kind||'');el.replaceChildren(node('i',''),node('span','',label))}
 function makeKpi(label,value,note,kind){const e=node('article','useme-exec-kpi '+(kind||''));e.append(node('small','',label),node('strong','',value===null||value===undefined?'—':value),node('span','',note));return e}
@@ -68,7 +68,7 @@ function drawPipeline(orders){
 function drawDispatch(){
  const box=$('usemeExecDispatch');if(!box)return;box.replaceChildren();
  const active=state.dispatch;const withPin=active.filter(o=>valid(o.delivery_latitude,o.delivery_longitude)).length;
- const stats=[[active.length,'Active orders sampled'],[withPin,'Customer GPS pins'],[state.shopPins,'Shop pickup GPS pins'],[Math.max(0,active.length-withPin),'Active orders missing GPS']];
+ const stats=[[state.dispatchUnavailable?'—':active.length,'Active orders sampled'],[state.dispatchUnavailable?'—':withPin,'Customer GPS pins'],[state.shopPinsUnavailable?'—':state.shopPins,'Shop pickup GPS pins'],[state.dispatchUnavailable?'—':Math.max(0,active.length-withPin),'Active orders missing GPS']];
  const grid=node('div','useme-exec-dispatch-grid');stats.forEach(([v,l])=>{const c=node('div','useme-exec-dispatch-stat');c.append(node('b','',v),node('small','',l));grid.append(c)});box.append(grid);
  const a=node('a','useme-exec-map-link','Open private dispatch map ↗');a.href='/owner/map';box.append(a,node('p','useme-exec-chart-note','GPS coverage only. USE ME does not claim live rider GPS tracking unless a rider tracking session is actually active.'))
 }
@@ -84,7 +84,7 @@ function drawAlerts(){
   [c.pending,'Pending orders','Review customer orders awaiting action','warning','orders'],
   [c.lowStock,'Low-stock products','Active products with 1–5 units','warning','catalogue'],
   [c.outOfStock,'Out-of-stock products','Active products with zero stock','danger','catalogue'],
-  [state.dispatch.filter(o=>!valid(o.delivery_latitude,o.delivery_longitude)).length,'Active orders missing GPS','Confirm delivery location before dispatch','warning','orders'],
+  [state.dispatchUnavailable?null:state.dispatch.filter(o=>!valid(o.delivery_latitude,o.delivery_longitude)).length,'Active orders missing GPS','Confirm delivery location before dispatch','warning','orders'],
   [c.unread,'Unread notifications','In-app notifications awaiting review','info','orders']
  ];
  items.forEach(([n,title,desc,kind,tab])=>{const a=node('button','useme-exec-alert '+kind);a.type='button';a.addEventListener('click',()=>window.usemeOwnerTab?.(tab));const count=node('strong','',n===null||n===undefined?'—':n);a.append(count,node('span','',title),node('small','',desc));box.append(a)});
@@ -116,7 +116,7 @@ function renderCharts(){
 }
 function renderAll(){
  renderKpis();renderCharts();drawPipeline(state.orders);drawDispatch();drawActivity(state.orders);drawAlerts();
- const stamp=$('usemeExecStamp');if(stamp&&state.updatedAt)stamp.textContent='Last successful sync: '+new Date(state.updatedAt).toLocaleString('en-LK')+' · Auto-sync every 15 seconds while this page is visible.';
+ const stamp=$('usemeExecStamp');if(stamp&&state.updatedAt)stamp.textContent='Last full sync: '+new Date(state.updatedAt).toLocaleString('en-LK')+' · New orders/pending every 15s · Full metrics every 60s.';
 }
 function localStart(days){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(days-1));return d.toISOString()}
 async function ownerClient(){
@@ -126,7 +126,7 @@ async function ownerClient(){
  return c
 }
 async function fullLoad(force){
- if(busy)return;const root=ensure();if(!root||!document.querySelector('#owner')?.classList.contains('active')||document.visibilityState==='hidden')return;
+ if(busy)return;const root=ensure();const overview=document.querySelector('#owner [data-owner-content="overview"]');if(!root||!overview||overview.classList.contains('hidden')||!document.querySelector('#owner')?.classList.contains('active')||document.visibilityState==='hidden')return;
  busy=true;const btn=root.querySelector('.useme-exec-refresh');if(btn){btn.disabled=true;btn.textContent='Syncing…'}setSync('Verifying Owner access and syncing…','loading');
  try{
   const c=await ownerClient(),since=localStart(rangeDays),today=localStart(1);
@@ -148,11 +148,11 @@ async function fullLoad(force){
    countQuery(c,'notifications',q=>q.is('read_at',null))
   ]);
   if(ordersRes.error)throw ordersRes.error;
-  state.orders=ordersRes.data||[];state.rangeLimited=state.orders.length===1500;state.dispatch=dispatchRes.error?[]:(dispatchRes.data||[]);state.shopPins=new Set((shopPinsRes.data||[]).filter(p=>valid(p.latitude,p.longitude)).map(p=>p.shop_id)).size;
+  state.orders=ordersRes.data||[];state.rangeLimited=state.orders.length===1500;state.dispatchUnavailable=!!dispatchRes.error;state.dispatch=dispatchRes.error?[]:(dispatchRes.data||[]);state.shopPinsUnavailable=!!shopPinsRes.error;state.shopPins=shopPinsRes.error?null:new Set((shopPinsRes.data||[]).filter(p=>valid(p.latitude,p.longitude)).map(p=>p.shop_id)).size;
   state.counts={total:total??null,today:todayCount??null,pending:pending??null,active:active??null,delivered:delivered??null,paid:paid??null,shops:shops??null,products:products??null,customers:customers??null,lowStock:lowStock??null,outOfStock:outStock??null,unread:unread??null};
   const paidRows=state.orders.filter(o=>o.payment_status==='paid');state.paidRows=paidRows.length;
   state.paidValue=state.rangeLimited?null:paidRows.reduce((s,o)=>s+Number(o.final_items_subtotal_lkr??o.items_subtotal_lkr??0)+Number(o.final_delivery_fee_lkr??o.delivery_fee_lkr??0),0);
-  state.updatedAt=new Date().toISOString();lastFull=Date.now();lastFast=lastFull;lastSeenOrder=state.orders[0]?.id||lastSeenOrder;renderAll();setSync('LIVE AUTO-SYNC ON · 15s','live');
+  state.updatedAt=new Date().toISOString();lastFull=Date.now();lastFast=lastFull;lastSeenOrder=state.orders[0]?.id||lastSeenOrder;renderAll();setSync('AUTO-SYNC ON · 15s / FULL 60s','live');
  }catch(e){setSync('Data sync needs attention','error');const a=$('usemeExecActivity');if(a)a.replaceChildren(node('p','useme-exec-error',e.message||'Could not load live dashboard data.'));}finally{busy=false;if(btn){btn.disabled=false;btn.textContent='↻ Sync now'}}
 }
 async function fastLoad(){
@@ -170,7 +170,7 @@ async function fastLoad(){
   const changed=(latest.data||[])[0]?.id&&((latest.data||[])[0].id!==lastSeenOrder);
   state.counts.pending=pending??state.counts.pending;
   if(changed){lastSeenOrder=latest.data[0].id;state.orders=[...(latest.data||[]),...state.orders.filter(o=>!(latest.data||[]).some(n=>n.id===o.id))].slice(0,1500);drawActivity(state.orders)}
-  renderKpis();drawAlerts();lastFast=Date.now();setSync(changed?'NEW ACTIVITY DETECTED · AUTO-SYNC ON':'LIVE AUTO-SYNC ON · 15s','live');
+  renderKpis();drawAlerts();lastFast=Date.now();setSync(changed?'NEW ACTIVITY DETECTED · AUTO-SYNC ON':'AUTO-SYNC ON · 15s / FULL 60s','live');
  }catch(_){setSync('Auto-sync retrying…','error')}finally{busy=false}
 }
 function start(){
