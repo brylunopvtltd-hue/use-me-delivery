@@ -45,7 +45,7 @@
 <div id="ownerAccessGate" class="owner-auth-gate">
  <div class="owner-lock-icon">🔒</div><h3>Private Owner Area</h3>
  <p>Checking Owner permissions. Only the verified USE ME platform owner can access these controls.</p>
- <a href="/profile" onclick="go('account');return false" class="owner-link">Sign in to Owner account ↗</a>
+ <p class="owner-link">Sign in using the secure form below.</p>
 </div>
 <div id="ownerLoginCard" class="owner-login-card">
  <div class="owner-login-brand"><span class="owner-login-mark">U</span><div><strong>USE ME OWNER</strong><small>SECURE ADMIN SIGN IN</small></div></div>
@@ -78,12 +78,7 @@
   <div class="owner-section-head"><h2>Business Overview</h2><p>Owner-only data from USE ME Supabase, not demo metrics.</p></div>
   <div id="ownerMetricGrid" class="owner-metric-grid"></div>
   <p id="ownerOverviewMeta" class="owner-muted"></p>
-  <div class="owner-tools-grid">
-   <article class="owner-tool-card"><div class="owner-tool-icon">📦</div><h3>All Customer Orders</h3><p>Customer details, shop pickup, item quantities, quotes, and delivery status — visible only to you.</p><a href="/owner" onclick="usemeOwnerTab('orders');return false">Open Owner Orders ↗</a></article>
-   <article class="owner-tool-card"><div class="owner-tool-icon">🗺️</div><h3>Pickup & Delivery Maps</h3><p>Navigate to shop and customer pins with private location sharing on order cards.</p><a href="/seller" onclick="go('seller');return false">View Route Maps ↗</a></article>
-   <article class="owner-tool-card"><div class="owner-tool-icon">🔔</div><h3>Order Notifications</h3><p>Real in-app customer orders and status notices. WhatsApp automatic sending requires Meta Cloud API.</p><a href="/notifications" onclick="go('notifications');return false">Open Notification Centre ↗</a></article>
-   <article class="owner-tool-card"><div class="owner-tool-icon">📥</div><h3>Private Order Export</h3><p>Export up to 500 recent order records as private CSV for offline reconciliation. This is not a payment statement.</p><button type="button" class="owner-btn primary" onclick="usemeOwnerExportOrders()">Download Orders CSV</button></article>
-  </div>
+  
  </section>
  <section data-owner-content="orders" class="owner-tab-panel hidden" aria-label="Private Owner Order Command Center"><div class="v4-owner-orders-head"><h2>📦 Owner Order Command Center</h2><p>All customer orders, purchased products, shop pickup details, private delivery instructions, final quotes and delivery status — accessible only to the verified USE ME Owner.</p></div><div id="v4OwnerOrderStats" class="v4-owner-order-stats" aria-label="Owner order statistics"></div><div class="v4-owner-order-toolbar"><input id="v4OwnerOrderSearch" type="search" placeholder="Search Order ID, customer, phone or shop" aria-label="Search Owner orders" autocomplete="off"><select id="v4OwnerOrderFilter" aria-label="Filter Owner orders"><option value="all">All orders</option><option value="pending">Pending review</option><option value="accepted">Accepted</option><option value="preparing">Purchasing</option><option value="ready">Ready to deliver</option><option value="out_for_delivery">Out for delivery</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select><button id="v4OwnerOrderRefresh" type="button" onclick="loadManagedOrders()">↻ Refresh Orders</button></div><p class="v4-owner-order-help">New orders appear in Pending Review. Confirm product availability and the final quote before acceptance. Customer payments are not collected automatically.</p><div id="v4OwnerOrdersList" class="v4-owner-orders-list" role="region" aria-label="Customer orders for platform Owner"><p>Loading Owner orders…</p></div></section>
  <section data-owner-content="shops" class="owner-tab-panel hidden">
