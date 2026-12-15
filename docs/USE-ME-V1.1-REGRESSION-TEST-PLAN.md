@@ -96,3 +96,20 @@ The prepared migration was therefore strengthened. It now revokes direct INSERT 
 Use the migration and review above as the authoritative fix. The earlier suggestion to replace the INSERT policy with a more detailed `WITH CHECK` is superseded.
 
 Required isolated tests now include direct INSERT denial for both roles, successful RPC refund request for an eligible order, all RPC rejection cases, and seller/owner visibility and decision workflows.
+
+
+## Bank-transfer lifecycle regression (2026-12-15)
+
+Review found that direct INSERT privileges on `useme_payment_submissions` bypassed the validated RPC, and the customer payment-method/submission RPCs did not consistently reject closed orders or duplicate pending submissions.
+
+Prepared migration:
+`release-source/migrations/20261215_v11_bank_transfer_hardening.sql`
+
+Detailed review:
+`docs/USE-ME-V1.1-BANK-TRANSFER-REVIEW.md`
+
+The patch restricts customer submissions to the validated RPC, rejects closed-order payment changes/submissions, requires an eligible bank-transfer state and a real private receipt object in the caller/order path, and prevents duplicate pending submissions.
+
+Required isolated regression: valid bank transfer, cancelled/delivered order denial, duplicate submission denial, wrong amount/state/method denial, missing/foreign receipt denial, retry after rejection, Owner verification, private receipt visibility, and unchanged COD flow.
+
+This patch is prepared only; no production database changes were made.
