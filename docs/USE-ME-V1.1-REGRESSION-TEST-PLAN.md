@@ -113,3 +113,18 @@ The patch restricts customer submissions to the validated RPC, rejects closed-or
 Required isolated regression: valid bank transfer, cancelled/delivered order denial, duplicate submission denial, wrong amount/state/method denial, missing/foreign receipt denial, retry after rejection, Owner verification, private receipt visibility, and unchanged COD flow.
 
 This patch is prepared only; no production database changes were made.
+
+
+## Product source and settlement metadata regression (2026-12-15)
+
+Read-only audit found that seller product RLS allows management of the seller's own products, while the existing trigger protected commission fields only. The order-item snapshot and seller settlement RPC use `useme_product_source` to determine which items enter partner settlements. Internal `purchase_cost_lkr` and `seller_agreed_lkr` metadata were also not covered by the existing trigger.
+
+Prepared migration:
+`release-source/migrations/20261215_v11_product_financial_metadata_guard.sql`
+
+Detailed review:
+`docs/USE-ME-V1.1-PRODUCT-SETTLEMENT-METADATA-REVIEW.md`
+
+Required isolated tests: seller default product creation; reject seller-supplied non-partner source, cost/agreed metadata and non-default commission; allow ordinary listing edits; reject protected-field updates; allow Owner updates; verify order-item snapshots and settlement totals against synthetic orders.
+
+Patch is prepared only. No production database changes or product/order data changes were made. SQL execution and behavioral tests remain pending.
