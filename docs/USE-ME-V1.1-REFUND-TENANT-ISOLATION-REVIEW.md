@@ -54,3 +54,18 @@ After tests pass, prepare a separate production change request with backup/rollb
 ## Safety
 
 No production database write, policy change, migration, data insert/update/delete, Worker deployment, or secret change was performed during this review.
+
+
+## Further validation — direct table INSERT bypass
+
+A deeper review confirmed this is broader than a mismatched shop reference:
+
+- `anon` and `authenticated` currently have table-level INSERT privileges on `useme_refund_requests`.
+- The original RLS INSERT policy did not enforce the RPC's full validation, and the table has no trigger to populate or validate server-managed fields.
+- The deployed customer UI calls `c.rpc('useme_customer_request_refund', ...)`; a search of the deployed Worker bundle found no direct `.insert()` call on `useme_refund_requests`.
+- The RPC is `SECURITY DEFINER`, owned by `postgres`, and executable by `authenticated`. It validates the customer's own order, delivered status, paid status, marketplace shop, requested amount bounds and duplicate pending request before inserting the actual order shop ID.
+- The table has no unique index preventing multiple pending refund rows for one order. The RPC checks this under an order row lock, but direct table inserts bypass that logic.
+
+Therefore the safer correction is **not** to expand the weak INSERT policy. The prepared patch now revokes direct INSERT from `anon` and `authenticated`, and drops the INSERT policy, leaving the validated RPC as the sole customer-facing creation path. Seller/owner/customer read policies and the RPC remain unchanged.
+
+The deployed bundle search is evidence about the current client implementation, not a substitute for isolated testing. Confirm the RPC workflow and direct-insert denial in a non-production environment before production rollout.
