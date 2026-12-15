@@ -47,6 +47,19 @@ function ensureShell(){
  nav.innerHTML='<div class="owner-page-crumb"><span>USE ME</span><span aria-hidden="true">/</span><strong id="ownerPageCurrent">Owner Dashboard</strong></div><button class="owner-page-home" type="button" data-owner-home>← Dashboard Home</button>';
  const toast=document.getElementById('usemeOwnerToast');
  if(toast)toast.insertAdjacentElement('afterend',nav);else panel.prepend(nav);
+ const strip=panel.querySelector('.owner-tab-strip');
+ if(strip&&!strip.querySelector('.owner-nav-brand')){
+  const brand=document.createElement('div');brand.className='owner-nav-brand';
+  brand.innerHTML='<span class="owner-nav-mark">U</span><span><strong>USE ME</strong><small>OWNER WORKSPACE</small></span>';
+  strip.prepend(brand);
+  const addLabel=(tab,label)=>{const button=strip.querySelector('[data-owner-tab="'+tab+'"]');if(!button)return;const el=document.createElement('div');el.className='owner-nav-label';el.textContent=label;button.before(el)};
+  addLabel('overview','DASHBOARD');
+  addLabel('orders','OPERATIONS');
+  addLabel('shops','MARKETPLACE');
+  addLabel('promotions','GROWTH & CONTENT');
+  addLabel('finance','FINANCE & LOGISTICS');
+  addLabel('settings','SYSTEM');
+ }
  const overview=panel.querySelector('[data-owner-content="overview"]');
  if(overview&&!overview.querySelector('.owner-module-grid')){
   const section=document.createElement('section');section.className='owner-module-launcher';section.innerHTML='<div class="owner-module-heading"><div><h2>Workspace Modules</h2><p>Choose a module to open its dedicated Owner workspace.</p></div></div><div class="owner-module-grid"></div>';
@@ -72,7 +85,7 @@ function syncView(){
  });
  panel.querySelectorAll('[data-owner-tab]').forEach(button=>{
   const selected=button.dataset.ownerTab===info.tab;
-  button.classList.toggle('selected',selected);button.setAttribute('aria-selected',String(selected));
+  button.classList.toggle('selected',selected);button.setAttribute('aria-selected',String(selected));if(selected)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
  });
  const nav=document.getElementById('ownerPageNav');
  if(nav){nav.hidden=false;const label=document.getElementById('ownerPageCurrent');if(label)label.textContent=info.title;
