@@ -11,6 +11,7 @@ on:
       - release-source/live/assets/useme-core-perf1.js
       - release-source/live/assets/useme-phase4.js
       - release-source/live/assets/useme-owner-center.js
+      - release-source/live/assets/useme-team.js
       - release-source/live/assets/useme-auth-simple-v1.css
       - .github/workflows/reconcile-useme-source.yml
   workflow_dispatch:
@@ -47,6 +48,7 @@ jobs:
           cp release-source/live/assets/useme-core-perf1.js /tmp/useme-release-overlays/assets/useme-core-perf1.js
           cp release-source/live/assets/useme-phase4.js /tmp/useme-release-overlays/assets/useme-phase4.js
           cp release-source/live/assets/useme-owner-center.js /tmp/useme-release-overlays/assets/useme-owner-center.js
+          cp release-source/live/assets/useme-team.js /tmp/useme-release-overlays/assets/useme-team.js
           cp release-source/live/assets/useme-reports-scoped-v1.css /tmp/useme-release-overlays/assets/useme-reports-scoped-v1.css
           cp release-source/live/assets/useme-auth-simple-v1.css /tmp/useme-release-overlays/assets/useme-auth-simple-v1.css
 
@@ -64,6 +66,7 @@ jobs:
           cp /tmp/useme-release-overlays/assets/useme-core-perf1.js release-source/live/assets/useme-core-perf1.js
           cp /tmp/useme-release-overlays/assets/useme-phase4.js release-source/live/assets/useme-phase4.js
           cp /tmp/useme-release-overlays/assets/useme-owner-center.js release-source/live/assets/useme-owner-center.js
+          cp /tmp/useme-release-overlays/assets/useme-team.js release-source/live/assets/useme-team.js
           cp /tmp/useme-release-overlays/assets/useme-reports-scoped-v1.css release-source/live/assets/useme-reports-scoped-v1.css
           cp /tmp/useme-release-overlays/assets/useme-auth-simple-v1.css release-source/live/assets/useme-auth-simple-v1.css
 
@@ -74,6 +77,7 @@ jobs:
           node --check release-source/live/assets/useme-core-perf1.js
           node --check release-source/live/assets/useme-phase4.js
           node --check release-source/live/assets/useme-owner-center.js
+          node --check release-source/live/assets/useme-team.js
           node -e "const fs=require('fs');const m=JSON.parse(fs.readFileSync('release-source/live/asset-manifest.sha256.json','utf8'));if(m.assetCount!==61)throw new Error('Expected 61 deployed assets, got '+m.assetCount);console.log('Verified '+m.assetCount+' archived assets; '+m.totalBytes+' bytes')"
           grep -q 'useme-reports-scoped-v1.css' release-source/live/index.html
           grep -q 'useme-auth-simple-v1.css' release-source/live/index.html
